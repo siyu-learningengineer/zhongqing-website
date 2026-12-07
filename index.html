@@ -358,6 +358,20 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);
 :root{--display:Georgia,"YouSheBiaoTiHei","PingFang SC","Hiragino Sans GB","Microsoft YaHei",serif}
 h1,h2,h3,h4,.hero-kicker,.logo>span:last-child{font-family:var(--display);font-weight:700;font-synthesis:none}
 .logo small{font-family:var(--mono);font-weight:400}
+
+.btn.pill i{background:#F7874B}
+.btn.pill:hover i{background:#FC542A}
+
+/* ---------- 首屏渐变：按参考色值 ---------- */
+/* 左上 #FC542A → 左中 #ED5F2A → 左下 #772E13；右中 #62181E；右下 #361011 */
+.hero-tint{z-index:0;mix-blend-mode:normal;background:
+  radial-gradient(75% 80% at 100% 100%,#361011 0%,rgba(54,16,17,0) 72%),
+  linear-gradient(90deg,rgba(98,24,30,0) 28%,rgba(98,24,30,.92) 72%,#4f161a 100%),
+  linear-gradient(180deg,#FC542A 0%,#ED5F2A 45%,#772E13 100%)}
+.hero-photo{z-index:1;mix-blend-mode:soft-light;opacity:.6;filter:grayscale(1) contrast(1.1)}
+.spot-img,.spot-glow,.hero-shade{z-index:2}
+.spot-label{z-index:3}
+.hero-shade{background:linear-gradient(to top,rgba(54,16,17,.55) 0%,rgba(54,16,17,0) 40%)}
 </style>
 </head>
 <body>
