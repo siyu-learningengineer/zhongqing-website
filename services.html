@@ -350,6 +350,12 @@ h1,h2,h3,h4,.hero-kicker,.logo>span:last-child{font-family:var(--display);font-w
 .foot-bottom{padding:22px var(--pad)}
 
 .nav{border-bottom-color:rgba(255,255,255,.22)}
+
+/* ---------- 页脚：公司 | 联系方式 | 地址 三栏并列 ---------- */
+@media(min-width:821px){.foot-top{grid-template-columns:1.4fr 1fr 1fr;gap:56px}}
+@media(min-width:561px) and (max-width:820px){.foot-top{grid-template-columns:1fr 1fr}.foot-top .about{grid-column:1/-1}}
+.foot-top .address li{font-size:15px;line-height:1.7}
+.foot-top .address li+li{color:var(--text-dim);font-size:14px}
 </style>
 </head>
 <body>
@@ -470,8 +476,10 @@ h1,h2,h3,h4,.hero-kicker,.logo>span:last-child{font-family:var(--display);font-w
       <div class="contact"><h4>联系方式</h4><ul>
         <li><button class="copy-btn" data-copy="0791-83821388">电话：0791-83821388 / 83821288<em>已复制</em></button></li>
         <li><button class="copy-btn" data-copy="0791-83821288">传真：0791-83821288<em>已复制</em></button></li>
-        <li style="color:var(--text-dim);font-size:14px">地址：江西省南昌市红谷中大道1619号国际金融中心A2902</li>
-        <li style="color:var(--text-dim);font-size:14px">邮编：330038</li>
+      </ul></div>
+      <div class="address"><h4>地址</h4><ul>
+        <li>江西省南昌市红谷中大道1619号<br>国际金融中心A2902</li>
+        <li>邮编：330038</li>
       </ul></div>
     </div>
   </div>
