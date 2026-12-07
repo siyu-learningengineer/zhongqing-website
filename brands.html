@@ -347,6 +347,12 @@ h1,h2,h3,h4,.hero-kicker,.logo>span:last-child{font-family:var(--display);font-w
 
 .btn.pill i{background:#F7874B}
 .btn.pill:hover i{background:#FC542A}
+
+/* ---------- 页脚：两栏（公司 + 联系方式） ---------- */
+.foot-top{padding:64px 0 48px;align-items:start}
+@media(min-width:821px){.foot-top{grid-template-columns:1.4fr 1fr;gap:80px}}
+.foot-top .contact h4{margin-bottom:20px}
+.foot-bottom{background:transparent}
 </style>
 </head>
 <body>
@@ -445,13 +451,7 @@ h1,h2,h3,h4,.hero-kicker,.logo>span:last-child{font-family:var(--display);font-w
           <span>江西众擎演艺科技发展有限责任公司</span></div>
         <p>集科技化、数字化、信息化于一身的专业系统集成公司。诚信 · 创新 · 超越 · 共赢。</p>
       </div>
-      <div><h4>网站导航</h4><ul>
-        <li><a href="about.html">关于众擎</a></li><li><a href="services.html">业务领域</a></li><li><a href="cases.html">工程案例</a></li><li><a href="brands.html">代理品牌</a></li>
-      </ul></div>
-      <div><h4>更多</h4><ul>
-        <li><a href="about.html#qualifications">企业资质</a></li><li><a href="#">新闻动态</a></li><li><a href="#">加入我们</a></li>
-      </ul></div>
-      <div><h4>联系方式</h4><ul>
+      <div class="contact"><h4>联系方式</h4><ul>
         <li><button class="copy-btn" data-copy="0791-83821388">电话：0791-83821388 / 83821288<em>已复制</em></button></li>
         <li><button class="copy-btn" data-copy="0791-83821288">传真：0791-83821288<em>已复制</em></button></li>
         <li style="color:var(--text-dim);font-size:14px">地址：江西省南昌市红谷中大道1619号国际金融中心A2902</li>
@@ -459,7 +459,6 @@ h1,h2,h3,h4,.hero-kicker,.logo>span:last-child{font-family:var(--display);font-w
       </ul></div>
     </div>
   </div>
-  <div class="wordmark" aria-hidden="true">ZHONGQING</div>
   <div class="foot-bottom wrap">
     <span>© 2026 江西众擎演艺科技发展有限责任公司 · 赣ICP备XXXXXXXX号</span>
     <a href="#" class="to-top" onclick="scrollTo({top:0,behavior:'smooth'});return false">回到顶部 ↑</a>
