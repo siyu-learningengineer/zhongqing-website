@@ -385,6 +385,26 @@ h1,h2,h3,h4,.hero-kicker,.logo>span:last-child{font-family:var(--display);font-w
 .hero-photo{filter:grayscale(1) contrast(1.1) brightness(1.5)}
 .hero .spot-glow{background:radial-gradient(circle at 22% 18%,rgba(255,110,50,.9),transparent 62%)}
 .hero h1{font-weight:900}
+
+.nav{border-bottom-color:rgba(255,255,255,.22)}
+
+/* ---------- 首屏：单栏 + 四个可点击入口 ---------- */
+.hero-content{grid-template-columns:1fr}
+.hero-kicker{font-size:clamp(14px,1.2vw,18px);margin-bottom:10px}
+.hero h1{font-size:clamp(40px,5.2vw,84px)}
+.hero-items{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.hero-items a{display:flex;align-items:center;gap:14px;padding:14px 14px 14px 16px;border:1px solid rgba(255,255,255,.18);border-radius:16px;
+  background:rgba(20,8,6,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .25s,border-color .25s,transform .25s}
+.hero-items a:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.45);transform:translateY(-2px)}
+.hi-ico{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(252,84,42,.2);color:#F7874B}
+.hi-ico svg{width:22px;height:22px}
+.hi-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.hi-txt b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hi-txt small{font-size:12px;color:rgba(255,255,255,.6)}
+.hi-go{flex:none;width:32px;height:32px;border-radius:50%;background:#fff;color:#1a0d0a;display:grid;place-items:center;font-style:normal;transition:background .25s,color .25s,transform .25s}
+.hero-items a:hover .hi-go{background:#F7874B;color:#fff;transform:translateX(3px)}
+@media(max-width:1100px){.hero-items{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.hero-items{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -445,17 +465,12 @@ h1,h2,h3,h4,.hero-kicker,.logo>span:last-child{font-family:var(--display);font-w
       <div class="hero-kicker reveal">江西众擎演艺科技 ·</div>
       <h1 class="reveal">幕后无声<br>台前有光</h1>
     </div>
-    <div class="hero-side reveal">
-      <h2>好的声光电，<br>观众感觉不到它的存在。</h2>
-      <p>为剧院、文化中心、体育场馆与会议空间提供音响、灯光、视频与舞台机械系统集成，从声学规划到安装调试，一站交付。</p>
-      <div class="hero-actions"><a href="services.html" class="btn pill">了解业务<i>→</i></a></div>
-    </div>
-    <ol class="hero-items reveal">
-      <li><span><em>#</em>01</span>剧院与文化艺术中心</li>
-      <li><span><em>#</em>02</span>高校与中小学</li>
-      <li><span><em>#</em>03</span>体育场馆</li>
-      <li><span><em>#</em>04</span>政企会议空间</li>
-    </ol>
+    <nav class="hero-items reveal" aria-label="按空间类型查看工程案例">
+      <a href="cases.html#theater"><span class="hi-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18M3 20h18"/><path d="M4 4v12c2.5 0 4.5-2.5 4.5-7V4"/><path d="M20 4v12c-2.5 0-4.5-2.5-4.5-7V4"/></svg></span><span class="hi-txt"><b>剧院与文化艺术中心</b><small>查看案例</small></span><i class="hi-go" aria-hidden="true">→</i></a>
+      <a href="cases.html#education"><span class="hi-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/><path d="M22 9v5"/></svg></span><span class="hi-txt"><b>高校与中小学</b><small>查看案例</small></span><i class="hi-go" aria-hidden="true">→</i></a>
+      <a href="cases.html#sports"><span class="hi-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="9.5" ry="6.5"/><ellipse cx="12" cy="12" rx="4.5" ry="2.6"/><path d="M12 5.5v3.9M12 14.6v3.9"/></svg></span><span class="hi-txt"><b>体育场馆</b><small>查看案例</small></span><i class="hi-go" aria-hidden="true">→</i></a>
+      <a href="cases.html#government"><span class="hi-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="10" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21M8.5 21h7"/></svg></span><span class="hi-txt"><b>政企会议空间</b><small>查看案例</small></span><i class="hi-go" aria-hidden="true">→</i></a>
+    </nav>
   </div>
 </section>
 
