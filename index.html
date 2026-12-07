@@ -372,6 +372,15 @@ h1,h2,h3,h4,.hero-kicker,.logo>span:last-child{font-family:var(--display);font-w
 .spot-img,.spot-glow,.hero-shade{z-index:2}
 .spot-label{z-index:3}
 .hero-shade{background:linear-gradient(to top,rgba(54,16,17,.55) 0%,rgba(54,16,17,0) 40%)}
+
+/* ---------- 首屏：按效果图（舞台插画 + 橙红渐变，multiply 叠色） ---------- */
+.hero{cursor:auto}
+.hero-photo{background-image:url('images/hero-stage.jpg');z-index:0;mix-blend-mode:normal;opacity:1;filter:grayscale(1) contrast(1.1) brightness(1.25)}
+.hero-tint{z-index:1;mix-blend-mode:multiply;background:linear-gradient(120deg,#FF5A2A 0%,#F4552B 35%,#A8321E 68%,#3A1112 100%)}
+.hero .spot-glow{left:0;top:0;width:100%;height:100%;transform:none;border-radius:0;transition:none;z-index:2;
+  background:radial-gradient(circle at 22% 18%,rgba(255,110,50,.75),transparent 60%);mix-blend-mode:screen}
+.hero .spot-img,.hero .spot-label{display:none}
+.hero-shade{z-index:2;background:linear-gradient(to top,rgba(30,8,6,.75) 0%,rgba(30,8,6,0) 45%)}
 </style>
 </head>
 <body>
