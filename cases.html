@@ -369,6 +369,47 @@ h1,h2,h3,h4,.hero-kicker,.logo>span:last-child{font-family:var(--display);font-w
 @media(min-width:561px) and (max-width:820px){.foot-top{grid-template-columns:1fr 1fr}.foot-top .about{grid-column:1/-1}}
 .foot-top .address li{font-size:15px;line-height:1.7}
 .foot-top .address li+li{color:var(--text-dim);font-size:14px}
+
+/* ---------- 工程案例：分类看板 ---------- */
+.cb-stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);margin-bottom:28px}
+.cb-stats>div{padding:22px 26px;display:flex;flex-direction:column;gap:6px}
+.cb-stats>div+div{border-left:1px solid var(--line)}
+.cb-stats b{font-family:var(--display);font-size:clamp(26px,3vw,40px);font-weight:700;color:var(--text)}
+.cb-stats span{font-size:13px;color:var(--text-dim);letter-spacing:.06em}
+.cf{position:sticky;top:73px;z-index:20;display:flex;gap:10px;overflow-x:auto;padding:14px 0;margin-bottom:12px;
+  background:linear-gradient(var(--bg) 82%,rgba(18,10,9,0));scrollbar-width:none}
+.cf::-webkit-scrollbar{display:none}
+.cf-chip{flex:none;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--line-strong);border-radius:40px;
+  font-size:14px;color:var(--text-dim);background:transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.cf-chip svg{width:16px;height:16px}
+.cf-chip i{font-style:normal;font-family:var(--mono);font-size:11px;opacity:.7}
+.cf-chip:hover{color:var(--text);border-color:rgba(255,255,255,.5)}
+.cf-chip.on{background:#fff;color:#1a0d0a;border-color:#fff}
+.cf-chip.on svg{color:var(--gold)}
+.cg{padding:clamp(28px,4vw,48px) 0;border-top:1px solid var(--line);scroll-margin-top:140px}
+.cg[hidden]{display:none}
+.cg-head{display:flex;align-items:center;gap:18px;margin-bottom:24px}
+.cg-ico{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(252,84,42,.16);color:#F7874B}
+.cg-ico svg{width:26px;height:26px}
+.cg-head h3{font-size:clamp(22px,2.2vw,32px)}
+.cg-head p{font-size:14px;color:var(--text-dim);margin-top:4px}
+.cg-count{margin-left:auto;font-family:var(--display);font-size:clamp(28px,3vw,44px);font-weight:700;color:var(--gold);line-height:1}
+.cg-count small{font-family:var(--font);font-size:13px;font-weight:400;color:var(--text-dim);margin-left:6px}
+.cg-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cc{position:relative;display:flex;flex-direction:column;gap:8px;padding:20px 20px 18px;border:1px solid var(--line);border-radius:14px;
+  background:linear-gradient(160deg,rgba(255,255,255,.035),rgba(255,255,255,0));transition:border-color .25s,transform .25s,background .25s}
+.cc::after{content:"";position:absolute;left:20px;right:20px;top:0;height:2px;background:linear-gradient(90deg,#FC542A,#F7874B);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.cc:hover{border-color:rgba(252,84,42,.55);transform:translateY(-3px);background:linear-gradient(160deg,rgba(252,84,42,.12),rgba(255,255,255,0))}
+.cc:hover::after{transform:scaleX(1)}
+.cc-top{display:flex;align-items:center;justify-content:space-between}
+.cc-no{font-family:var(--mono);font-size:12px;color:var(--text-dim)}
+.cc-badge{font-style:normal;font-size:11px;color:#1a0d0a;background:#F7874B;padding:2px 8px;border-radius:20px}
+.cc h4{font-family:var(--font);font-size:17px;font-weight:600;line-height:1.45;color:var(--text)}
+.cc p{font-size:13px;line-height:1.6;color:var(--text-dim)}
+.cc-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.cc-tags span{font-size:11px;padding:3px 9px;border-radius:20px;border:1px solid var(--line-strong);color:var(--text-dim)}
+@media(max-width:1000px){.cg-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.cg-grid{grid-template-columns:1fr}.cb-stats{grid-template-columns:1fr}.cb-stats>div+div{border-left:0;border-top:1px solid var(--line)}.cf{top:64px}}
 </style>
 </head>
 <body>
@@ -415,81 +456,47 @@ h1,h2,h3,h4,.hero-kicker,.logo>span:last-child{font-family:var(--display);font-w
   </div>
 </section>
 
-<!-- ======================= 案例分类（首页四个入口跳转到这里） ======================= -->
-<section class="section cats" style="padding-top:clamp(48px,6vw,80px)">
+<!-- ======================= 工程案例：按空间类型分类 ======================= -->
+<section class="section case-board" style="padding-top:clamp(40px,5vw,64px)">
   <div class="wrap">
-    <div class="head-row reveal"><div><span class="tag eyebrow">案例分类</span><h2 class="title">按空间类型浏览</h2></div></div>
-    <div class="cat-list"><div class="cat reveal" id="theater"><div class="cat-head"><h3>剧院与文化艺术中心</h3><span>11 项</span></div><ol><li>江西省展演中心-红谷滩大剧院声、光、电系统工程</li><li>昌南文化艺术中心大剧场声、光、电系统工程</li><li>弋阳演艺中心声、光、电系统工程</li><li>高安市文化馆采茶艺术中心剧院声、光、电系统工程</li><li>四川江油市青莲艺术中心剧院灯光、音响及舞台机械系统工程</li><li>江西新建文化演艺中心剧院声、光、电系统工程<em>在建</em></li><li>南昌市井冈山剧院声、光、电系统工程<em>在建</em></li><li>上高县艺术中心剧场灯光、音响系统工程</li><li>分宜文化艺术中心剧场灯光、音响系统工程</li><li>南昌市青少年宫小红星剧院灯光、音响及舞台机械系统工程</li><li>高安市工人文化宫、青少年宫多功能厅灯光、音响系统工程</li></ol></div><div class="cat reveal" id="education"><div class="cat-head"><h3>高校与中小学</h3><span>22 项</span></div><ol><li>南昌职业大学艺术楼-天鹅湖剧场声、光、电系统工程</li><li>鹰潭老年大学演艺厅声、光、电系统工程</li><li>江西中医药大学活动中心声、光、电系统工程</li><li>南昌航空大学科技学院剧场灯光、音响、及舞台机械系统工程</li><li>南昌大学科学技术学院礼堂灯光、音响及舞台机械系统工程</li><li>南昌航空大学音乐厅灯光、音响系统工程</li><li>江西师范大学音乐学院实验剧场灯光、音响、舞台机械系统工程</li><li>江西财经大学剧场灯光、音响及舞台机械系统工程</li><li>江西蓝天学院剧场音响及舞台机械系统工程</li><li>南昌市第三中学青山湖校区剧场音响、灯光及视频系统工程</li><li>南昌市第二十八中学剧场灯光、音响、舞台机械及视频系统工程</li><li>南昌航空大学科技学院剧场灯光、音响及舞台机械系统工程</li><li>南昌市第十九中学艺术楼剧场灯光、音响及舞台机械系统工程</li><li>江西中医药大学神曲厅灯光、音响工程</li><li>江西省高等专科学校多功能厅灯光音响及舞台机械系统工程</li><li>江西省青年职业学院演播厅灯光音响系统工程</li><li>江西省青年职业学院多功能厅、实训室系统工程</li><li>新余学院党委智能会议系统工程</li><li>江西农业大学多功能厅音响系统工程</li><li>江西理工大学剧场灯光音响系统工程</li><li>南昌市第十九中报告厅阶梯教室会议室音响灯光系统工程</li><li>南昌一中新校区艺术楼音乐厅灯光、音响及舞台机械工程</li></ol></div><div class="cat reveal" id="sports"><div class="cat-head"><h3>体育场馆</h3><span>06 项</span></div><ol><li>高安市全民健身体育中心弱电系统工程</li><li>景德镇市体育训练中心配套扩声系统工程</li><li>高安中学多功能体育馆声、光、电系统工程</li><li>新余学院多功能体育馆灯光、音响系统工程</li><li>南昌师范学院采购体育中心灯光音响系统工程</li><li>江西省奥林匹克体育中心田径馆室内体育（比赛）专用LED灯光系统工程</li></ol></div><div class="cat reveal" id="government"><div class="cat-head"><h3>政企会议空间</h3><span>05 项</span></div><ol><li>高安行政中心声光电及会议系统建设工程</li><li>高安市党校四校合一多媒体会议系统建设工程</li><li>国家开发银行江西省分行会议系统工程</li><li>江西省党政机关会议中心会议系统工程</li><li>南昌市委会议室会议系统工程</li></ol></div><div class="cat reveal" id="hotel"><div class="cat-head"><h3>酒店与会展中心</h3><span>05 项</span></div><ol><li>江西省前湖迎宾馆1500人会议中心灯光、音响、舞台机械系统工程</li><li>江西前湖迎宾馆1200人多功能厅会议系统、同声传译、视频系统及机械幕布系统工程</li><li>南昌市红谷滩会展中心西厅会议扩声系统工程</li><li>江西锦峰国际大酒店1000人多功能厅灯光音响及会议系统工程</li><li>江西洗药湖山庄会议音响系统工程</li></ol></div><div class="cat reveal" id="culture-tourism"><div class="cat-head"><h3>文旅与展陈</h3><span>01 项</span></div><ol><li>庐山东林寺新念佛堂室内扩声系统工程</li></ol></div><div class="cat reveal" id="medical"><div class="cat-head"><h3>医疗机构</h3><span>02 项</span></div><ol><li>高安市人民医院多媒体教学、会议系统工程</li><li>南昌县人民医院多功能厅、会议厅灯光音响工程</li></ol></div></div>
-  </div>
-</section>
-
-<!-- ======================= 5. 案例画廊 ======================= -->
-<section class="section" style="padding-top:clamp(48px,6vw,80px)">
-  <div class="wrap">
-    <div class="head-row reveal">
-      <div>
-        <span class="tag eyebrow">工程案例</span>
-        <h2 class="title">遍布南方诸省的<br>样板工程</h2>
-      </div>
-      <a href="#" class="btn">全部案例 <span class="arrow">→</span></a>
+    <div class="cb-stats reveal">
+      <div><b>52</b><span>项代表工程</span></div>
+      <div><b>7</b><span>类空间类型</span></div>
+      <div><b>南方诸省</b><span>项目分布</span></div>
     </div>
-    <div class="gallery">
-      <!-- 替换：每个 .media 里放 <img src="images/cases/xx.jpg" alt="项目名"> -->
-      <a href="#" class="g g1 reveal"><div class="media" data-label="替换：案例大图 1"></div><div class="cap"><span>剧院 · 南昌</span><b>江西艺术中心 · 红谷滩大剧院</b></div></a>
-      <a href="#" class="g g2 reveal"><div class="media" data-label="替换：案例 2"></div><div class="cap"><span>剧院 · 赣州</span><b>赣南文化艺术中心大剧场</b></div></a>
-      <a href="#" class="g g3 reveal"><div class="media" data-label="替换：案例 3"></div><div class="cap"><span>剧院 · 弋阳</span><b>弋阳演艺中心</b></div></a>
-      <a href="#" class="g g4 reveal"><div class="media" data-label="替换：案例 4"></div><div class="cap"><span>高校 · 南昌</span><b>江西师范大学音乐学院</b></div></a>
-      <a href="#" class="g g5 reveal"><div class="media" data-label="替换：案例 5"></div><div class="cap"><span>高校 · 南昌</span><b>江西财经大学</b></div></a>
-      <a href="#" class="g g6 reveal"><div class="media" data-label="替换：案例大图 6"></div><div class="cap"><span>体育 · 宜春</span><b>宜春体育中心</b></div></a>
-      <a href="#" class="g g7 reveal"><div class="media" data-label="替换：案例大图 7"></div><div class="cap"><span>会议 · 南昌</span><b>国家开发银行江西省分行</b></div></a>
-      <a href="#" class="g g8 reveal"><div class="media" data-label="替换：案例 8"></div><div class="cap"><span>中学 · 南昌</span><b>南昌市第二十八中学</b></div></a>
-      <a href="#" class="g g9 reveal"><div class="media" data-label="替换：案例 9"></div><div class="cap"><span>政务 · 高安</span><b>高安市工人文化宫</b></div></a>
-    </div>
-  </div>
-</section>
-
-<!-- ======================= 6. 精选案例轮播 ======================= -->
-<section class="section" style="padding-top:0">
-  <div class="wrap">
-    <div class="head-row reveal">
-      <div><span class="tag eyebrow">精选项目</span><h2 class="title">项目深度解读</h2></div>
-    </div>
-    <div class="feature brackets reveal" id="feature">
-      <div class="feature-media">
-        <div class="slide-img on"><div class="media" data-label="替换：精选项目 1 大图"></div></div>
-        <div class="slide-img"><div class="media" data-label="替换：精选项目 2 大图"></div></div>
-        <div class="slide-img"><div class="media" data-label="替换：精选项目 3 大图"></div></div>
-      </div>
-      <div class="feature-info">
-        <div class="counter"><span>FEATURED CASE</span><span><b id="fNo">01</b> / 03</span></div>
-        <div class="slide-txt on">
-          <span class="loc">江西省 · 南昌市红谷滩区</span>
-          <h3>江西艺术中心<br>红谷滩大剧院声光电工程</h3>
-          <p>（替换为项目简介：剧场规模、技术难点、采用的系统与品牌、交付成果等。）</p>
-          <div class="chips"><span>扩声系统</span><span>舞台灯光</span><span>视频系统</span></div>
-        </div>
-        <div class="slide-txt">
-          <span class="loc">江西省 · 赣州市</span>
-          <h3>赣南文化艺术中心<br>大剧场声光电工程</h3>
-          <p>（替换为项目简介。）</p>
-          <div class="chips"><span>声学设计</span><span>扩声系统</span><span>灯光系统</span></div>
-        </div>
-        <div class="slide-txt">
-          <span class="loc">四川省 · 江油市</span>
-          <h3>江油市青莲艺术中心<br>剧院灯光、音响及舞台机械</h3>
-          <p>（替换为项目简介。）</p>
-          <div class="chips"><span>舞台机械</span><span>灯光系统</span><span>音响系统</span></div>
-        </div>
-        <div class="slide-ctrl">
-          <button id="fPrev" aria-label="上一个">←</button>
-          <button id="fNext" aria-label="下一个">→</button>
-          <a href="#" class="btn view">查看项目 <span class="arrow">→</span></a>
-        </div>
-      </div>
+    <nav class="cf" aria-label="按空间类型筛选"><button class="cf-chip on" data-f="all" aria-pressed="true">全部<i>52</i></button><button class="cf-chip" data-f="theater" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18M3 20h18"/><path d="M4 4v12c2.5 0 4.5-2.5 4.5-7V4"/><path d="M20 4v12c-2.5 0-4.5-2.5-4.5-7V4"/></svg>剧院与文化艺术中心<i>11</i></button><button class="cf-chip" data-f="education" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/><path d="M22 9v5"/></svg>高校与中小学<i>22</i></button><button class="cf-chip" data-f="sports" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="9.5" ry="6.5"/><ellipse cx="12" cy="12" rx="4.5" ry="2.6"/><path d="M12 5.5v3.9M12 14.6v3.9"/></svg>体育场馆<i>06</i></button><button class="cf-chip" data-f="government" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="10" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21M8.5 21h7"/></svg>政企会议空间<i>05</i></button><button class="cf-chip" data-f="culture-tourism" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V11h14v10"/><path d="M2 11l10-7 10 7"/><path d="M9 21v-5h6v5"/></svg>文旅与展陈<i>01</i></button><button class="cf-chip" data-f="hotel" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v16"/><path d="M2 21h20"/><path d="M8 8h2M14 8h2M8 12h2M14 12h2"/><path d="M10 21v-4h4v4"/></svg>酒店与会展中心<i>05</i></button><button class="cf-chip" data-f="medical" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>医疗机构<i>02</i></button></nav>
+    <div class="cg-list">
+    <section class="cg reveal" id="theater" data-cat="theater">
+      <header class="cg-head"><span class="cg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18M3 20h18"/><path d="M4 4v12c2.5 0 4.5-2.5 4.5-7V4"/><path d="M20 4v12c-2.5 0-4.5-2.5-4.5-7V4"/></svg></span><div><h3>剧院与文化艺术中心</h3><p>大剧院、艺术中心与文化宫的声学、灯光、音响与舞台机械</p></div><span class="cg-count">11<small>项</small></span></header>
+      <ul class="cg-grid"><li class="cc"><div class="cc-top"><span class="cc-no">01</span></div><h4>江西省展演中心 · 红谷滩大剧院</h4><p>声、光、电系统工程</p><div class="cc-tags"><span>声光电</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">02</span></div><h4>昌南文化艺术中心大剧场</h4><p>声、光、电系统工程</p><div class="cc-tags"><span>声光电</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">03</span></div><h4>弋阳演艺中心</h4><p>声、光、电系统工程</p><div class="cc-tags"><span>声光电</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">04</span></div><h4>高安市文化馆采茶艺术中心剧院</h4><p>声、光、电系统工程</p><div class="cc-tags"><span>声光电</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">05</span></div><h4>四川江油市青莲艺术中心剧院</h4><p>灯光、音响及舞台机械系统工程</p><div class="cc-tags"><span>灯光</span><span>音响</span><span>舞台机械</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">06</span><em class="cc-badge">在建</em></div><h4>江西新建文化演艺中心剧院</h4><p>声、光、电系统工程</p><div class="cc-tags"><span>声光电</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">07</span><em class="cc-badge">在建</em></div><h4>南昌市井冈山剧院</h4><p>声、光、电系统工程</p><div class="cc-tags"><span>声光电</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">08</span></div><h4>上高县艺术中心剧场</h4><p>灯光、音响系统工程</p><div class="cc-tags"><span>灯光</span><span>音响</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">09</span></div><h4>分宜文化艺术中心剧场</h4><p>灯光、音响系统工程</p><div class="cc-tags"><span>灯光</span><span>音响</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">10</span></div><h4>南昌市青少年宫小红星剧院</h4><p>灯光、音响及舞台机械系统工程</p><div class="cc-tags"><span>灯光</span><span>音响</span><span>舞台机械</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">11</span></div><h4>高安市工人文化宫、青少年宫多功能厅</h4><p>灯光、音响系统工程</p><div class="cc-tags"><span>灯光</span><span>音响</span></div></li></ul>
+    </section>
+    <section class="cg reveal" id="education" data-cat="education">
+      <header class="cg-head"><span class="cg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/><path d="M22 9v5"/></svg></span><div><h3>高校与中小学</h3><p>高校剧场、礼堂、音乐厅与中小学艺术楼</p></div><span class="cg-count">22<small>项</small></span></header>
+      <ul class="cg-grid"><li class="cc"><div class="cc-top"><span class="cc-no">01</span></div><h4>南昌职业大学艺术楼 · 天鹅湖剧场</h4><p>声、光、电系统工程</p><div class="cc-tags"><span>声光电</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">02</span></div><h4>鹰潭老年大学演艺厅</h4><p>声、光、电系统工程</p><div class="cc-tags"><span>声光电</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">03</span></div><h4>江西中医药大学活动中心</h4><p>声、光、电系统工程</p><div class="cc-tags"><span>声光电</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">04</span></div><h4>南昌航空大学科技学院剧场（共青城）</h4><p>灯光、音响及舞台机械系统工程</p><div class="cc-tags"><span>灯光</span><span>音响</span><span>舞台机械</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">05</span></div><h4>南昌大学科学技术学院礼堂</h4><p>灯光、音响及舞台机械系统工程</p><div class="cc-tags"><span>灯光</span><span>音响</span><span>舞台机械</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">06</span></div><h4>南昌航空大学音乐厅</h4><p>灯光、音响系统工程</p><div class="cc-tags"><span>灯光</span><span>音响</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">07</span></div><h4>江西师范大学音乐学院实验剧场</h4><p>灯光、音响、舞台机械系统工程</p><div class="cc-tags"><span>灯光</span><span>音响</span><span>舞台机械</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">08</span></div><h4>江西财经大学剧场</h4><p>灯光、音响及舞台机械系统工程</p><div class="cc-tags"><span>灯光</span><span>音响</span><span>舞台机械</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">09</span></div><h4>江西蓝天学院剧场</h4><p>音响及舞台机械系统工程</p><div class="cc-tags"><span>音响</span><span>舞台机械</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">10</span></div><h4>南昌市第三中学青山湖校区剧场</h4><p>音响、灯光及视频系统工程</p><div class="cc-tags"><span>灯光</span><span>音响</span><span>视频</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">11</span></div><h4>南昌市第二十八中学剧场</h4><p>灯光、音响、舞台机械及视频系统工程</p><div class="cc-tags"><span>灯光</span><span>音响</span><span>舞台机械</span><span>视频</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">12</span></div><h4>南昌航空大学科技学院剧场（南昌）</h4><p>灯光、音响及舞台机械系统工程</p><div class="cc-tags"><span>灯光</span><span>音响</span><span>舞台机械</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">13</span></div><h4>南昌市第十九中学艺术楼剧场</h4><p>灯光、音响及舞台机械系统工程</p><div class="cc-tags"><span>灯光</span><span>音响</span><span>舞台机械</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">14</span></div><h4>江西中医药大学神曲厅</h4><p>灯光、音响工程</p><div class="cc-tags"><span>灯光</span><span>音响</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">15</span></div><h4>江西省高等专科学校多功能厅</h4><p>灯光音响及舞台机械系统工程</p><div class="cc-tags"><span>灯光</span><span>音响</span><span>舞台机械</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">16</span></div><h4>江西省青年职业学院演播厅</h4><p>灯光音响系统工程</p><div class="cc-tags"><span>灯光</span><span>音响</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">17</span></div><h4>江西省青年职业学院多功能厅、实训室</h4><p>系统工程</p><div class="cc-tags"><span>系统集成</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">18</span></div><h4>新余学院党委</h4><p>智能会议系统工程</p><div class="cc-tags"><span>会议系统</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">19</span></div><h4>江西农业大学多功能厅</h4><p>音响系统工程</p><div class="cc-tags"><span>音响</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">20</span></div><h4>江西理工大学剧场</h4><p>灯光音响系统工程</p><div class="cc-tags"><span>灯光</span><span>音响</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">21</span></div><h4>南昌市第十九中学报告厅、阶梯教室、会议室</h4><p>音响灯光系统工程</p><div class="cc-tags"><span>灯光</span><span>音响</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">22</span></div><h4>南昌一中新校区艺术楼音乐厅</h4><p>灯光、音响及舞台机械工程</p><div class="cc-tags"><span>灯光</span><span>音响</span><span>舞台机械</span></div></li></ul>
+    </section>
+    <section class="cg reveal" id="sports" data-cat="sports">
+      <header class="cg-head"><span class="cg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="9.5" ry="6.5"/><ellipse cx="12" cy="12" rx="4.5" ry="2.6"/><path d="M12 5.5v3.9M12 14.6v3.9"/></svg></span><div><h3>体育场馆</h3><p>体育中心、训练馆与校园体育馆的扩声与比赛照明</p></div><span class="cg-count">06<small>项</small></span></header>
+      <ul class="cg-grid"><li class="cc"><div class="cc-top"><span class="cc-no">01</span></div><h4>高安市全民健身体育中心</h4><p>弱电系统工程</p><div class="cc-tags"><span>弱电</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">02</span></div><h4>景德镇市体育训练中心</h4><p>配套扩声系统工程</p><div class="cc-tags"><span>扩声</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">03</span></div><h4>高安中学多功能体育馆</h4><p>声、光、电系统工程</p><div class="cc-tags"><span>声光电</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">04</span></div><h4>新余学院多功能体育馆</h4><p>灯光、音响系统工程</p><div class="cc-tags"><span>灯光</span><span>音响</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">05</span></div><h4>南昌师范学院体育中心</h4><p>灯光音响系统工程</p><div class="cc-tags"><span>灯光</span><span>音响</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">06</span></div><h4>江西省奥林匹克体育中心田径馆</h4><p>室内体育（比赛）专用 LED 灯光系统工程</p><div class="cc-tags"><span>灯光</span><span>LED 照明</span></div></li></ul>
+    </section>
+    <section class="cg reveal" id="government" data-cat="government">
+      <header class="cg-head"><span class="cg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="10" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21M8.5 21h7"/></svg></span><div><h3>政企会议空间</h3><p>行政中心、党校与金融机构的会议与多媒体系统</p></div><span class="cg-count">05<small>项</small></span></header>
+      <ul class="cg-grid"><li class="cc"><div class="cc-top"><span class="cc-no">01</span></div><h4>高安行政中心</h4><p>声光电及会议系统建设工程</p><div class="cc-tags"><span>声光电</span><span>会议系统</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">02</span></div><h4>高安市党校（四校合一）</h4><p>多媒体会议系统建设工程</p><div class="cc-tags"><span>会议系统</span><span>多媒体</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">03</span></div><h4>国家开发银行江西省分行</h4><p>会议系统工程</p><div class="cc-tags"><span>会议系统</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">04</span></div><h4>江西省党政机关会议中心</h4><p>会议系统工程</p><div class="cc-tags"><span>会议系统</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">05</span></div><h4>南昌市委会议室</h4><p>会议系统工程</p><div class="cc-tags"><span>会议系统</span></div></li></ul>
+    </section>
+    <section class="cg reveal" id="culture-tourism" data-cat="culture-tourism">
+      <header class="cg-head"><span class="cg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V11h14v10"/><path d="M2 11l10-7 10 7"/><path d="M9 21v-5h6v5"/></svg></span><div><h3>文旅与展陈</h3><p>景区与文化场所的空间扩声</p></div><span class="cg-count">01<small>项</small></span></header>
+      <ul class="cg-grid"><li class="cc"><div class="cc-top"><span class="cc-no">01</span></div><h4>庐山东林寺新念佛堂</h4><p>室内扩声系统工程</p><div class="cc-tags"><span>扩声</span></div></li></ul>
+    </section>
+    <section class="cg reveal" id="hotel" data-cat="hotel">
+      <header class="cg-head"><span class="cg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v16"/><path d="M2 21h20"/><path d="M8 8h2M14 8h2M8 12h2M14 12h2"/><path d="M10 21v-4h4v4"/></svg></span><div><h3>酒店与会展中心</h3><p>大型会议厅、宴会厅与会展空间</p></div><span class="cg-count">05<small>项</small></span></header>
+      <ul class="cg-grid"><li class="cc"><div class="cc-top"><span class="cc-no">01</span></div><h4>江西省前湖迎宾馆 1500 人会议中心</h4><p>灯光、音响、舞台机械系统工程</p><div class="cc-tags"><span>灯光</span><span>音响</span><span>舞台机械</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">02</span></div><h4>江西前湖迎宾馆 1200 人多功能厅</h4><p>会议系统、同声传译、视频系统及机械幕布系统工程</p><div class="cc-tags"><span>视频</span><span>同声传译</span><span>会议系统</span><span>机械幕布</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">03</span></div><h4>南昌市红谷滩会展中心西厅</h4><p>会议扩声系统工程</p><div class="cc-tags"><span>扩声</span><span>会议系统</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">04</span></div><h4>江西锦峰国际大酒店 1000 人多功能厅</h4><p>灯光音响及会议系统工程</p><div class="cc-tags"><span>灯光</span><span>音响</span><span>会议系统</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">05</span></div><h4>江西洗药湖山庄</h4><p>会议音响系统工程</p><div class="cc-tags"><span>音响</span><span>会议系统</span></div></li></ul>
+    </section>
+    <section class="cg reveal" id="medical" data-cat="medical">
+      <header class="cg-head"><span class="cg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span><div><h3>医疗机构</h3><p>医院多功能厅与教学会议空间</p></div><span class="cg-count">02<small>项</small></span></header>
+      <ul class="cg-grid"><li class="cc"><div class="cc-top"><span class="cc-no">01</span></div><h4>高安市人民医院</h4><p>多媒体教学、会议系统工程</p><div class="cc-tags"><span>会议系统</span><span>多媒体</span></div></li><li class="cc"><div class="cc-top"><span class="cc-no">02</span></div><h4>南昌县人民医院多功能厅、会议厅</h4><p>灯光音响工程</p><div class="cc-tags"><span>灯光</span><span>音响</span></div></li></ul>
+    </section>
     </div>
   </div>
 </section>
-
 
 </main>
 
@@ -638,6 +645,26 @@ h1,h2,h3,h4,.hero-kicker,.logo>span:last-child{font-family:var(--display);font-w
     try { await navigator.clipboard.writeText(b.dataset.copy); } catch (e) {}
     b.classList.add('copied'); setTimeout(() => b.classList.remove('copied'), 1600);
   }));
+})();
+</script>
+
+<script>
+/* 工程案例：分类筛选（首页入口 cases.html#类型 会自动选中对应分类） */
+(function(){
+  var chips=[].slice.call(document.querySelectorAll('.cf-chip'));
+  var groups=[].slice.call(document.querySelectorAll('.cg'));
+  if(!chips.length) return;
+  function apply(f,scroll){
+    chips.forEach(function(c){var on=c.dataset.f===f;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on);});
+    groups.forEach(function(g){g.hidden=!(f==='all'||g.dataset.cat===f);if(!g.hidden)g.classList.add('in','visible','show');});
+    if(scroll){var t=document.querySelector('.cf');var y=t.getBoundingClientRect().top+scrollY-80;scrollTo({top:y,behavior:'smooth'});}
+  }
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    var f=c.dataset.f;apply(f,true);
+    try{history.replaceState(null,'',f==='all'?location.pathname:'#'+f);}catch(e){}
+  });});
+  function fromHash(){var h=location.hash.slice(1);if(h&&document.querySelector('.cg[data-cat="'+h+'"]')){apply(h,false);setTimeout(function(){apply(h,true);},60);}}
+  fromHash();addEventListener('hashchange',fromHash);
 })();
 </script>
 </body>
