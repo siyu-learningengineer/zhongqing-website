@@ -338,6 +338,12 @@ footer{position:relative;overflow:hidden;border-top:1px solid var(--line);
 .btn.pill:hover i{background:var(--gold-hi)}
 .nav-cta .btn.pill{padding:5px 5px 5px 20px}
 .page-hero{background:radial-gradient(60% 90% at 12% 0%,rgba(255,110,50,.45),transparent 65%),linear-gradient(120deg,rgba(252,84,42,.38) 0%,rgba(168,50,30,.22) 40%,transparent 80%)}
+
+/* ---------- 标题字体：英文 Georgia 加粗 + 中文 优设标题黑 ---------- */
+@font-face{font-family:"YouSheBiaoTiHei";src:url("fonts/YouSheBiaoTiHei.woff") format("woff");font-display:swap}
+:root{--display:Georgia,"YouSheBiaoTiHei","PingFang SC","Hiragino Sans GB","Microsoft YaHei",serif}
+h1,h2,h3,h4,.hero-kicker,.logo>span:last-child{font-family:var(--display);font-weight:700;font-synthesis:none}
+.logo small{font-family:var(--mono);font-weight:400}
 </style>
 </head>
 <body>
