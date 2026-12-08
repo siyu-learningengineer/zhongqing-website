@@ -386,7 +386,12 @@ h1,h2,h3,h4,.hero-kicker,.logo>span:last-child{font-family:var(--display);font-w
 </style>
 <style id="foot-v2">
 .foot-top.foot-v2{grid-template-columns:1.15fr 1fr 1fr;gap:28px 48px}
-.foot-v2 .about p{margin-top:12px;max-width:340px}
+.foot-v2 .about p{margin-top:12px;max-width:none}
+.foot-v2 .about .fv-desc{white-space:nowrap}
+.foot-v2 .logo{align-items:flex-start}
+.foot-v2 .logo>span:last-child{line-height:1.35}
+.foot-v2 .logo small.fv-en{display:block;margin-top:5px;white-space:normal;font-family:Georgia,"Times New Roman",serif!important;font-weight:400!important;color:var(--text-dim)!important;font-size:12px;letter-spacing:.02em;line-height:1.4}
+@media (max-width:1100px){.foot-v2 .about .fv-desc{white-space:normal}}
 .foot-v2 .about .fv-motto{margin-top:8px;color:var(--text);letter-spacing:.18em;font-size:13px}
 .foot-v2 .office{border-left:1px solid var(--line);padding-left:28px}
 .foot-v2 .office h4{display:flex;align-items:baseline;gap:10px;margin-bottom:14px!important;font-family:var(--display,inherit);letter-spacing:.04em;color:var(--text);font-size:16px;font-weight:700}
@@ -553,8 +558,8 @@ h1,h2,h3,h4,.hero-kicker,.logo>span:last-child{font-family:var(--display);font-w
     <div class="foot-top foot-v2">
       <div class="about">
         <div class="logo"><span class="logo-mark"><img src="images/logo.png" alt=""></span>
-          <span>江西众擎演艺科技发展有限责任公司</span></div>
-        <p>集科技化、数字化、信息化于一身的专业系统集成公司。</p>
+          <span>江西众擎演艺科技发展有限责任公司<small class="fv-en" lang="en">Jiangxi Zhongqing Performing Arts Technology Development Co., Ltd.</small></span></div>
+        <p class="fv-desc">集科技化、数字化、信息化于一身的专业系统集成公司。</p>
         <p class="fv-motto">诚信 · 创新 · 超越 · 共赢</p>
       </div>
       <div class="office">
