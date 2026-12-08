@@ -365,6 +365,10 @@ h1,h2,h3,h4,.hero-kicker,.logo>span:last-child{font-family:var(--display);font-w
 .foot-top .address li{font-size:15px;line-height:1.7}
 .foot-top .address li+li{color:var(--text-dim);font-size:14px}
 .foot-bottom{padding:12px var(--pad)!important;background:transparent}
+.foot-top{grid-template-columns:1.5fr 1.1fr 1fr}
+.foot-top .copy-btn{white-space:nowrap}
+@media (max-width:900px){.foot-top{grid-template-columns:1fr 1fr}.foot-top .about{grid-column:1/-1}}
+@media (max-width:560px){.foot-top{grid-template-columns:1fr}.foot-top .copy-btn{white-space:normal}}
 </style>
 </head>
 <body>
