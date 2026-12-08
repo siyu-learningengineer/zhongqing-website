@@ -370,6 +370,17 @@ h1,h2,h3,h4,.hero-kicker,.logo>span:last-child{font-family:var(--display);font-w
 @media (max-width:900px){.foot-top{grid-template-columns:1fr 1fr}.foot-top .about{grid-column:1/-1}}
 @media (max-width:560px){.foot-top{grid-template-columns:1fr}.foot-top .copy-btn{white-space:normal}}
 </style>
+<style id="hero-glow-css">
+.hero-glow{position:relative;overflow:hidden}
+.hero-glow>.wrap{position:relative;z-index:1}
+.glow-spot{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .45s ease;
+  background:radial-gradient(circle var(--gr,300px) at var(--gx,50%) var(--gy,40%),rgba(255,150,95,.34) 0%,rgba(252,84,42,.18) 32%,rgba(252,84,42,.06) 58%,transparent 72%);
+  mix-blend-mode:screen}
+.glow-spot::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(circle calc(var(--gr,300px) * .9) at var(--gx,50%) var(--gy,40%),transparent 86%,rgba(255,170,120,.22) 92%,transparent 98%)}
+.hero-glow.glow-on .glow-spot{opacity:1}
+@media (hover:none){.glow-spot{display:none}}
+</style>
 </head>
 <body>
 
@@ -406,7 +417,8 @@ h1,h2,h3,h4,.hero-kicker,.logo>span:last-child{font-family:var(--display);font-w
 
 <main>
 
-<section class="page-hero">
+<section class="page-hero hero-glow">
+  <div class="glow-spot" aria-hidden="true"></div>
   <div class="wrap">
     <span class="tag reveal">ABOUT US</span>
     <h1 class="reveal">关于众擎</h1>
@@ -657,6 +669,16 @@ h1,h2,h3,h4,.hero-kicker,.logo>span:last-child{font-family:var(--display);font-w
     b.classList.add('copied'); setTimeout(() => b.classList.remove('copied'), 1600);
   }));
 })();
+</script>
+<script>
+(()=>{const h=document.querySelector('.hero-glow');if(!h||matchMedia('(hover:none)').matches)return;
+const s=h.querySelector('.glow-spot');let tx=0,ty=0,x=0,y=0,raf=0,first=true;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tick=()=>{x+=(tx-x)*(reduce?1:.18);y+=(ty-y)*(reduce?1:.18);s.style.setProperty('--gx',x+'px');s.style.setProperty('--gy',y+'px');
+ raf=(Math.abs(tx-x)>.5||Math.abs(ty-y)>.5)?requestAnimationFrame(tick):0};
+h.addEventListener('pointermove',e=>{const b=h.getBoundingClientRect();tx=e.clientX-b.left;ty=e.clientY-b.top;
+ if(first){x=tx;y=ty;first=false}h.classList.add('glow-on');if(!raf)raf=requestAnimationFrame(tick)});
+h.addEventListener('pointerleave',()=>{h.classList.remove('glow-on');first=true});})();
 </script>
 </body>
 </html>
