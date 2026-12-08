@@ -375,6 +375,24 @@ h1,h2,h3,h4,.hero-kicker,.logo>span:last-child{font-family:var(--display);font-w
 .nav-links a,.nav-cta .btn,.menu-btn,#mobileMenu a,#mobileMenu button{font-weight:700}
 .logo small{font-family:Georgia,"Times New Roman",serif!important;font-weight:700!important;color:#fff!important;font-size:11px;letter-spacing:.06em}
 </style>
+<style id="foot-v2">
+.foot-top.foot-v2{grid-template-columns:1.15fr 1fr 1fr;gap:28px 48px}
+.foot-v2 .about p{margin-top:12px;max-width:340px}
+.foot-v2 .about .fv-motto{margin-top:8px;color:var(--text);letter-spacing:.18em;font-size:13px}
+.foot-v2 .office{border-left:1px solid var(--line);padding-left:28px}
+.foot-v2 .office h4{display:flex;align-items:baseline;gap:10px;margin-bottom:14px!important;font-family:var(--display,inherit);letter-spacing:.04em;color:var(--text);font-size:16px;font-weight:700}
+.foot-v2 .office h4::before{content:"";width:6px;height:6px;border-radius:50%;background:#F7874B;align-self:center;flex:none}
+.foot-v2 .office h4 em{font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--text-dim);font-weight:400}
+.foot-v2 dl{margin:0;display:grid;gap:8px}
+.foot-v2 dl>div{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:baseline}
+.foot-v2 dt{color:var(--text-dim);font-size:13px;white-space:nowrap}
+.foot-v2 dt i{font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.08em;margin-left:6px;opacity:.75}
+.foot-v2 dd{margin:0;font-size:15px;line-height:1.6;color:var(--text)}
+.foot-v2 dd small{margin-left:10px;font-size:13px;color:var(--text-dim)}
+.foot-v2 .copy-btn{white-space:nowrap;font-size:15px;color:inherit}
+@media (max-width:980px){.foot-top.foot-v2{grid-template-columns:1fr 1fr}.foot-v2 .about{grid-column:1/-1}}
+@media (max-width:620px){.foot-top.foot-v2{grid-template-columns:1fr}.foot-v2 .office{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:20px}.foot-v2 dl>div{grid-template-columns:84px 1fr}.foot-v2 .copy-btn{white-space:normal}}
+</style>
 </head>
 <body>
 
@@ -484,20 +502,30 @@ h1,h2,h3,h4,.hero-kicker,.logo>span:last-child{font-family:var(--display);font-w
 <!-- ======================= 页脚 ======================= -->
 <footer>
   <div class="wrap">
-    <div class="foot-top">
+    <div class="foot-top foot-v2">
       <div class="about">
         <div class="logo"><span class="logo-mark"><img src="images/logo.png" alt=""></span>
           <span>江西众擎演艺科技发展有限责任公司</span></div>
-        <p>集科技化、数字化、信息化于一身的专业系统集成公司。诚信 · 创新 · 超越 · 共赢。</p>
+        <p>集科技化、数字化、信息化于一身的专业系统集成公司。</p>
+        <p class="fv-motto">诚信 · 创新 · 超越 · 共赢</p>
       </div>
-      <div class="contact"><h4>联系方式</h4><ul>
-        <li><button class="copy-btn" data-copy="0791-83821388">电话：0791-83821388 / 83821288<em>已复制</em></button></li>
-        <li><button class="copy-btn" data-copy="0791-83821288">传真：0791-83821288<em>已复制</em></button></li>
-      </ul></div>
-      <div class="address"><h4>地址</h4><ul>
-        <li>江西省南昌市红谷中大道1619号<br>国际金融中心A2902</li>
-        <li>邮编：330038</li>
-      </ul></div>
+      <div class="office">
+        <h4><span>中国大陆总部</span><em>HEADQUARTERS</em></h4>
+        <dl>
+          <div><dt>电话<i>Tel</i></dt><dd><button class="copy-btn" data-copy="0791-83821388">0791-83821388 / 83821288<em>已复制</em></button></dd></div>
+          <div><dt>传真<i>Fax</i></dt><dd><button class="copy-btn" data-copy="0791-83821288">0791-83821288<em>已复制</em></button></dd></div>
+          <div><dt>地址<i>Add</i></dt><dd>江西省南昌市红谷中大道1619号<br>国际金融中心A2902</dd></div>
+          <div><dt>邮编<i>Zipcode</i></dt><dd>330038</dd></div>
+        </dl>
+      </div>
+      <div class="office">
+        <h4><span>驻美办公室</span><em>US OFFICE</em></h4>
+        <dl>
+          <div><dt>电话<i>Phone</i></dt><dd><button class="copy-btn" data-copy="+1-919-903-1910">+1-919-903-1910<em>已复制</em></button><small>Sylvia</small></dd></div>
+          <div><dt>地址<i>Add</i></dt><dd>Rabbitbrush St, Durham, NC</dd></div>
+          <div><dt>邮编<i>Zipcode</i></dt><dd>27704</dd></div>
+        </dl>
+      </div>
     </div>
   </div>
   <div class="foot-bottom wrap">
