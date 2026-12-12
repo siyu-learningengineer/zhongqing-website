@@ -481,12 +481,14 @@ footer{background:radial-gradient(90% 130% at 70% 100%,rgba(200,96,58,.62),rgba(
 .cf-chip i{opacity:1!important}
 </style>
 <style id="hero-zq">
-/* 首页主图：取自公司展厅的配色——炭黑石墙、深红面板、金色闪电、银色桁架 */
+/* 首页主图：取自公司展厅配色——炭黑石墙、深红面板、金色闪电；打开时拼图飞入 */
 .hero{background:#120d0c!important}
-.hero-photo{background-image:url('images/hero-zq.avif')!important;background-size:cover!important;background-position:62% center!important;filter:none!important;opacity:1!important;mix-blend-mode:normal!important}
+.hero-photo{background-image:url('images/hero-zq2.avif')!important;background-size:cover!important;background-position:62% center!important;filter:none!important;opacity:1;mix-blend-mode:normal!important;transform:scale(1.05);transition:opacity .5s ease;will-change:transform}
 .hero-tint{display:none!important}
 .hero .spot-glow{background:radial-gradient(circle at 70% 40%,rgba(216,164,74,.10),transparent 55%)!important;mix-blend-mode:screen!important}
 .hero-shade{background:linear-gradient(to top,rgba(14,10,9,.88) 0%,rgba(14,10,9,.35) 30%,rgba(14,10,9,0) 55%),linear-gradient(to right,rgba(14,10,9,.6) 0%,rgba(14,10,9,0) 42%)!important}
+.hero-puzzle{position:absolute;inset:0;z-index:1;pointer-events:none;transform:scale(1.05)}
+.hero-puzzle i{position:absolute;display:block;background-repeat:no-repeat;will-change:transform,opacity;transition:transform 1.25s cubic-bezier(.16,.84,.24,1),opacity .6s ease,filter 1.25s ease}
 @media (max-width:760px){.hero-photo{background-position:66% center!important}}
 </style>
 </head>
@@ -726,6 +728,96 @@ footer{background:radial-gradient(90% 130% at 70% 100%,rgba(200,96,58,.62),rgba(
     try { await navigator.clipboard.writeText(b.dataset.copy); } catch (e) {}
     b.classList.add('copied'); setTimeout(() => b.classList.remove('copied'), 1600);
   }));
+})();
+</script>
+<script id="hero-puzzle-js">
+/* 首页主图：打开页面时，图片像拼图一样从四面八方飞入拼合；拼好后随鼠标轻微视差移动 */
+(() => {
+  const hero = document.getElementById('hero');
+  const photo = hero && hero.querySelector('.hero-photo');
+  if (!photo) return;
+  const SRC = 'images/hero-zq2.avif', IW = 1920, IH = 1040, POSX = 0.62, POSY = 0.5;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 鼠标视差 */
+  const parallax = () => {
+    if (reduce || !matchMedia('(hover: hover)').matches) return;
+    let px = 0, py = 0, tx = 0, ty = 0, raf = 0;
+    const loop = () => {
+      px += (tx - px) * 0.08; py += (ty - py) * 0.08;
+      photo.style.transform = `scale(1.05) translate(${px.toFixed(2)}px, ${py.toFixed(2)}px)`;
+      raf = (Math.abs(tx - px) > 0.1 || Math.abs(ty - py) > 0.1) ? requestAnimationFrame(loop) : 0;
+    };
+    hero.addEventListener('pointermove', e => {
+      const r = hero.getBoundingClientRect();
+      tx = -((e.clientX - r.left) / r.width - 0.5) * 26;
+      ty = -((e.clientY - r.top) / r.height - 0.5) * 16;
+      if (!raf) raf = requestAnimationFrame(loop);
+    });
+    hero.addEventListener('pointerleave', () => { tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(loop); });
+  };
+  if (reduce) return;
+
+  photo.style.opacity = '0';
+  const img = new Image();
+  img.onerror = () => { photo.style.opacity = ''; };
+  img.onload = () => {
+    const rect = photo.getBoundingClientRect();
+    const W = rect.width, H = rect.height;
+    const cols = W < 700 ? 4 : 7, rows = W < 700 ? 6 : 4;
+    const tw = W / cols, th = H / rows, m = Math.min(tw, th), p = m * 0.24;
+    const s = Math.max(W / IW, H / IH), bw = IW * s, bh = IH * s;
+    const ox = (W - bw) * POSX, oy = (H - bh) * POSY;
+    const rnd = () => (Math.random() < 0.5 ? -1 : 1);
+    const hz = [...Array(rows)].map(() => [...Array(cols)].map(rnd));
+    const vt = [...Array(rows)].map(() => [...Array(cols)].map(rnd));
+
+    const edge = (x0, y0, x1, y1, d) => {
+      if (!d) return `L${x1.toFixed(1)} ${y1.toFixed(1)}`;
+      const L = Math.hypot(x1 - x0, y1 - y0), ux = (x1 - x0) / L, uy = (y1 - y0) / L, nx = uy, ny = -ux;
+      const k = p * 0.82 * d, a = (m * 0.10) / L, b = (m * 0.20) / L;
+      const pt = (t, o) => `${(x0 + ux * L * t + nx * o).toFixed(1)} ${(y0 + uy * L * t + ny * o).toFixed(1)}`;
+      return `L${pt(0.5 - a, 0)} C${pt(0.5 - a * 0.4, k * 0.45)} ${pt(0.5 - b, k)} ${pt(0.5, k)} ` +
+             `C${pt(0.5 + b, k)} ${pt(0.5 + a * 0.4, k * 0.45)} ${pt(0.5 + a, 0)} L${x1.toFixed(1)} ${y1.toFixed(1)}`;
+    };
+
+    const box = document.createElement('div');
+    box.className = 'hero-puzzle';
+    box.setAttribute('aria-hidden', 'true');
+    photo.after(box);
+    const pieces = [];
+    let maxDelay = 0;
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const top = r === 0 ? 0 : -hz[r - 1][c], bottom = r === rows - 1 ? 0 : hz[r][c];
+      const left = c === 0 ? 0 : -vt[r][c - 1], right = c === cols - 1 ? 0 : vt[r][c];
+      const x = c * tw - p, y = r * th - p;
+      const d = `M${p.toFixed(1)} ${p.toFixed(1)} ` +
+        edge(p, p, p + tw, p, top) + ' ' + edge(p + tw, p, p + tw, p + th, right) + ' ' +
+        edge(p + tw, p + th, p, p + th, bottom) + ' ' + edge(p, p + th, p, p, left) + ' Z';
+      const el = document.createElement('i');
+      const ang = Math.random() * Math.PI * 2, dist = Math.max(W, H) * (0.75 + Math.random() * 0.5);
+      const delay = Math.random() * 0.9;
+      maxDelay = Math.max(maxDelay, delay);
+      Object.assign(el.style, {
+        left: x + 'px', top: y + 'px', width: (tw + 2 * p) + 'px', height: (th + 2 * p) + 'px',
+        backgroundImage: `url('${SRC}')`, backgroundSize: `${bw}px ${bh}px`,
+        backgroundPosition: `${ox - x}px ${oy - y}px`, clipPath: `path('${d}')`,
+        transform: `translate(${Math.cos(ang) * dist}px, ${Math.sin(ang) * dist}px) rotate(${(Math.random() - 0.5) * 140}deg) scale(0.7)`,
+        opacity: '0', filter: 'brightness(1.6)', transitionDelay: `${delay}s, ${delay}s, ${delay}s`
+      });
+      box.appendChild(el);
+      pieces.push(el);
+    }
+    box.getBoundingClientRect();
+    requestAnimationFrame(() => pieces.forEach(el => {
+      el.style.transform = 'none'; el.style.opacity = '1'; el.style.filter = 'none';
+    }));
+    setTimeout(() => {
+      photo.style.opacity = '';
+      setTimeout(() => { box.remove(); parallax(); }, 600);
+    }, (maxDelay + 1.35) * 1000);
+  };
+  img.src = SRC;
 })();
 </script>
 </body>
