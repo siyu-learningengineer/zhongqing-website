@@ -481,15 +481,26 @@ footer{background:radial-gradient(90% 130% at 70% 100%,rgba(200,96,58,.62),rgba(
 .cf-chip i{opacity:1!important}
 </style>
 <style id="hero-zq">
-/* 首页主图：取自公司展厅配色——炭黑石墙、深红面板、金色闪电；打开时拼图飞入 */
+/* 首页主图：展厅石墙 + 红色面板 + 金色闪电；打开时拼图飞入，射灯光束跟随鼠标，闪电呼吸发光 */
 .hero{background:#120d0c!important}
-.hero-photo{background-image:url('images/hero-zq2.avif')!important;background-size:cover!important;background-position:62% center!important;filter:none!important;opacity:1;mix-blend-mode:normal!important;transform:scale(1.05);transition:opacity .5s ease;will-change:transform}
+.hero-photo{background-image:url('images/hero-zq3.avif')!important;background-size:cover!important;background-position:50% 50%!important;filter:none!important;opacity:1;mix-blend-mode:normal!important;transform:none!important;transition:opacity .5s ease}
 .hero-tint{display:none!important}
-.hero .spot-glow{background:radial-gradient(circle at 70% 40%,rgba(216,164,74,.10),transparent 55%)!important;mix-blend-mode:screen!important}
-.hero-shade{background:linear-gradient(to top,rgba(14,10,9,.88) 0%,rgba(14,10,9,.35) 30%,rgba(14,10,9,0) 55%),linear-gradient(to right,rgba(14,10,9,.6) 0%,rgba(14,10,9,0) 42%)!important}
-.hero-puzzle{position:absolute;inset:0;z-index:1;pointer-events:none;transform:scale(1.05)}
+.hero .spot-glow{display:none!important}
+.hero-shade{background:linear-gradient(to top,rgba(12,8,7,.9) 0%,rgba(12,8,7,.4) 30%,rgba(12,8,7,0) 55%),linear-gradient(to right,rgba(12,8,7,.62) 0%,rgba(12,8,7,0) 40%)!important}
+.zq-stage{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .9s ease;overflow:hidden}
+.zq-stage.on{opacity:1}
+.zq-dim{position:absolute;inset:0;background:radial-gradient(circle 380px at var(--mx,50%) var(--my,50%),rgba(10,6,5,0) 0%,rgba(10,6,5,.2) 45%,rgba(10,6,5,.58) 100%)}
+.zq-box{position:absolute}
+.zq-bolt{position:absolute;inset:0;background-size:100% 100%;background-repeat:no-repeat;animation:zqBreath 3.6s ease-in-out infinite}
+.zq-boltglow{position:absolute;width:30%;height:60%;background:radial-gradient(closest-side,rgba(255,196,80,.6),rgba(255,150,40,.2) 55%,rgba(255,150,40,0));mix-blend-mode:screen;animation:zqGlow 3.6s ease-in-out infinite}
+@keyframes zqBreath{0%,100%{filter:brightness(1) saturate(1)}50%{filter:brightness(1.4) saturate(1.15)}}
+@keyframes zqGlow{0%,100%{opacity:.25;transform:translate(-50%,-50%) scale(.92)}50%{opacity:.9;transform:translate(-50%,-50%) scale(1.08)}}
+.zq-beam{position:absolute;transform-origin:50% 0;filter:blur(12px);mix-blend-mode:screen}
+.zq-beam i{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(255,228,175,.6),rgba(255,212,150,.2) 55%,rgba(255,200,140,0));clip-path:polygon(46% 0,54% 0,100% 100%,0 100%)}
+.zq-pool{position:absolute;left:var(--mx,50%);top:var(--my,50%);width:560px;height:560px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,222,170,.3),rgba(255,200,140,.1) 55%,rgba(255,200,140,0));mix-blend-mode:screen}
+.hero-puzzle{position:absolute;inset:0;z-index:1;pointer-events:none}
 .hero-puzzle i{position:absolute;display:block;background-repeat:no-repeat;will-change:transform,opacity;transition:transform 1.25s cubic-bezier(.16,.84,.24,1),opacity .6s ease,filter 1.25s ease}
-@media (max-width:760px){.hero-photo{background-position:66% center!important}}
+@media (prefers-reduced-motion:reduce){.zq-bolt,.zq-boltglow{animation:none}.zq-boltglow{opacity:.5;transform:translate(-50%,-50%)}}
 </style>
 </head>
 <body>
@@ -731,47 +742,87 @@ footer{background:radial-gradient(90% 130% at 70% 100%,rgba(200,96,58,.62),rgba(
 })();
 </script>
 <script id="hero-puzzle-js">
-/* 首页主图：打开页面时，图片像拼图一样从四面八方飞入拼合；拼好后随鼠标轻微视差移动 */
+/* 首页主图：① 打开时拼图从四面八方飞入；② 顶部射灯的光束跟随鼠标照亮墙面；③ 中间金色闪电缓慢"呼吸" */
 (() => {
   const hero = document.getElementById('hero');
   const photo = hero && hero.querySelector('.hero-photo');
   if (!photo) return;
-  const SRC = 'images/hero-zq2.avif', IW = 1920, IH = 1040, POSX = 0.62, POSY = 0.5;
+  const SRC = 'images/hero-zq3.avif', IW = 1920, IH = 1080, POSX = 0.5, POSY = 0.5;
+  const LAMPS = [[0.238, 0.085], [0.79, 0.09]];           // 两盏射灯在原图中的位置
+  const BOLT = [[54.82, 27.19], [47.76, 27.19], [45.26, 51.63], [49.12, 51.7],
+                [46.91, 74.05], [55.4, 45.29], [51.73, 44.71]];  // 闪电轮廓（原图百分比）
+  const BOLT_C = [50.3, 50.5];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canHover = matchMedia('(hover: hover)').matches;
 
-  /* 鼠标视差 */
-  const parallax = () => {
-    if (reduce || !matchMedia('(hover: hover)').matches) return;
-    let px = 0, py = 0, tx = 0, ty = 0, raf = 0;
-    const loop = () => {
-      px += (tx - px) * 0.08; py += (ty - py) * 0.08;
-      photo.style.transform = `scale(1.05) translate(${px.toFixed(2)}px, ${py.toFixed(2)}px)`;
-      raf = (Math.abs(tx - px) > 0.1 || Math.abs(ty - py) > 0.1) ? requestAnimationFrame(loop) : 0;
-    };
-    hero.addEventListener('pointermove', e => {
-      const r = hero.getBoundingClientRect();
-      tx = -((e.clientX - r.left) / r.width - 0.5) * 26;
-      ty = -((e.clientY - r.top) / r.height - 0.5) * 16;
-      if (!raf) raf = requestAnimationFrame(loop);
-    });
-    hero.addEventListener('pointerleave', () => { tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(loop); });
-  };
-  if (reduce) return;
+  /* ---------- 舞台层：暗场 + 光束 + 光斑 + 闪电 ---------- */
+  const stage = document.createElement('div');
+  stage.className = 'zq-stage';
+  stage.setAttribute('aria-hidden', 'true');
+  stage.innerHTML = '<div class="zq-dim"></div><div class="zq-box"><div class="zq-boltglow"></div><div class="zq-bolt"></div></div>' +
+    '<div class="zq-beam"><i></i></div><div class="zq-beam"><i></i></div><div class="zq-pool"></div>';
+  photo.after(stage);
+  const box = stage.querySelector('.zq-box'), bolt = stage.querySelector('.zq-bolt');
+  const glow = stage.querySelector('.zq-boltglow'), beams = [...stage.querySelectorAll('.zq-beam')];
+  bolt.style.backgroundImage = `url('${SRC}')`;
+  bolt.style.clipPath = `polygon(${BOLT.map(([x, y]) => `${x}% ${y}%`).join(',')})`;
+  glow.style.left = BOLT_C[0] + '%'; glow.style.top = BOLT_C[1] + '%';
 
-  photo.style.opacity = '0';
-  const img = new Image();
-  img.onerror = () => { photo.style.opacity = ''; };
-  img.onload = () => {
-    const rect = photo.getBoundingClientRect();
-    const W = rect.width, H = rect.height;
-    const cols = W < 700 ? 4 : 7, rows = W < 700 ? 6 : 4;
-    const tw = W / cols, th = H / rows, m = Math.min(tw, th), p = m * 0.24;
+  let geo = null;
+  const layout = () => {
+    const W = hero.clientWidth, H = hero.clientHeight;
     const s = Math.max(W / IW, H / IH), bw = IW * s, bh = IH * s;
     const ox = (W - bw) * POSX, oy = (H - bh) * POSY;
+    Object.assign(box.style, { left: ox + 'px', top: oy + 'px', width: bw + 'px', height: bh + 'px' });
+    geo = { W, H, bw, bh, ox, oy, lamps: LAMPS.map(([x, y]) => [ox + x * bw, oy + y * bh]),
+            home: [ox + BOLT_C[0] / 100 * bw, oy + BOLT_C[1] / 100 * bh] };
+  };
+  layout();
+  addEventListener('resize', layout);
+
+  /* 光束指向 (x, y) */
+  let cx = geo.home[0], cy = geo.home[1], tx = cx, ty = cy, raf = 0;
+  const aim = () => {
+    stage.style.setProperty('--mx', cx + 'px');
+    stage.style.setProperty('--my', cy + 'px');
+    geo.lamps.forEach(([lx, ly], i) => {
+      const dx = cx - lx, dy = cy - ly, len = Math.hypot(dx, dy) + 60;
+      const ang = Math.atan2(dy, dx) * 180 / Math.PI - 90;
+      const b = beams[i];
+      b.style.left = lx + 'px'; b.style.top = ly + 'px'; b.style.height = len + 'px';
+      b.style.width = Math.max(160, len * 0.55) + 'px';
+      b.style.transform = `translateX(-50%) rotate(${ang}deg)`;
+    });
+  };
+  const loop = () => {
+    cx += (tx - cx) * 0.12; cy += (ty - cy) * 0.12; aim();
+    raf = (Math.abs(tx - cx) > 0.3 || Math.abs(ty - cy) > 0.3) ? requestAnimationFrame(loop) : 0;
+  };
+  const go = (x, y) => { tx = x; ty = y; if (!raf) raf = requestAnimationFrame(loop); };
+  aim();
+  if (canHover) {
+    hero.addEventListener('pointermove', e => {
+      const r = hero.getBoundingClientRect();
+      go(e.clientX - r.left, e.clientY - r.top);
+    });
+    hero.addEventListener('pointerleave', () => go(geo.home[0], geo.home[1]));
+  }
+  addEventListener('resize', () => { cx = tx = geo.home[0]; cy = ty = geo.home[1]; aim(); });
+
+  const showStage = () => stage.classList.add('on');
+  if (reduce) { showStage(); return; }
+
+  /* ---------- 拼图飞入 ---------- */
+  photo.style.opacity = '0';
+  const img = new Image();
+  img.onerror = () => { photo.style.opacity = ''; showStage(); };
+  img.onload = () => {
+    const { W, H, bw, bh, ox, oy } = geo;
+    const cols = W < 700 ? 4 : 7, rows = W < 700 ? 6 : 4;
+    const tw = W / cols, th = H / rows, m = Math.min(tw, th), p = m * 0.24;
     const rnd = () => (Math.random() < 0.5 ? -1 : 1);
     const hz = [...Array(rows)].map(() => [...Array(cols)].map(rnd));
     const vt = [...Array(rows)].map(() => [...Array(cols)].map(rnd));
-
     const edge = (x0, y0, x1, y1, d) => {
       if (!d) return `L${x1.toFixed(1)} ${y1.toFixed(1)}`;
       const L = Math.hypot(x1 - x0, y1 - y0), ux = (x1 - x0) / L, uy = (y1 - y0) / L, nx = uy, ny = -ux;
@@ -780,11 +831,10 @@ footer{background:radial-gradient(90% 130% at 70% 100%,rgba(200,96,58,.62),rgba(
       return `L${pt(0.5 - a, 0)} C${pt(0.5 - a * 0.4, k * 0.45)} ${pt(0.5 - b, k)} ${pt(0.5, k)} ` +
              `C${pt(0.5 + b, k)} ${pt(0.5 + a * 0.4, k * 0.45)} ${pt(0.5 + a, 0)} L${x1.toFixed(1)} ${y1.toFixed(1)}`;
     };
-
-    const box = document.createElement('div');
-    box.className = 'hero-puzzle';
-    box.setAttribute('aria-hidden', 'true');
-    photo.after(box);
+    const pz = document.createElement('div');
+    pz.className = 'hero-puzzle';
+    pz.setAttribute('aria-hidden', 'true');
+    photo.after(pz);
     const pieces = [];
     let maxDelay = 0;
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
@@ -805,16 +855,17 @@ footer{background:radial-gradient(90% 130% at 70% 100%,rgba(200,96,58,.62),rgba(
         transform: `translate(${Math.cos(ang) * dist}px, ${Math.sin(ang) * dist}px) rotate(${(Math.random() - 0.5) * 140}deg) scale(0.7)`,
         opacity: '0', filter: 'brightness(1.6)', transitionDelay: `${delay}s, ${delay}s, ${delay}s`
       });
-      box.appendChild(el);
+      pz.appendChild(el);
       pieces.push(el);
     }
-    box.getBoundingClientRect();
+    pz.getBoundingClientRect();
     requestAnimationFrame(() => pieces.forEach(el => {
       el.style.transform = 'none'; el.style.opacity = '1'; el.style.filter = 'none';
     }));
     setTimeout(() => {
       photo.style.opacity = '';
-      setTimeout(() => { box.remove(); parallax(); }, 600);
+      showStage();
+      setTimeout(() => pz.remove(), 700);
     }, (maxDelay + 1.35) * 1000);
   };
   img.src = SRC;
