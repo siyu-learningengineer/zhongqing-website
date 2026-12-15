@@ -670,7 +670,7 @@ footer{background:radial-gradient(90% 130% at 70% 100%,rgba(200,96,58,.62),rgba(
 
   /* 应用场景：随滚动依次展开（仅桌面端） */
   const scroller = $('#scenesScroller'), scAcc = $('#scenesAcc'), scNo = $('#scNo'), scBar = $('#scBar');
-  const N = scAcc ? $('.acc-item', scAcc).length : 0;
+  const N = scAcc ? $$('.acc-item', scAcc).length : 0;
   const isDesktop = () => matchMedia('(min-width:821px)').matches;
   let lastIdx = 0;
   const sceneTick = () => {

@@ -471,7 +471,6 @@ footer{background:radial-gradient(90% 130% at 70% 100%,rgba(200,96,58,.62),rgba(
 
 <section class="page-hero">
   <div class="wrap">
-    <span class="tag reveal">PARTNER BRANDS</span>
     <h1 class="reveal">代理品牌</h1>
     <p class="reveal">众擎是国内外知名专业音响、灯光与显示品牌的江西代理经销商，可按项目需求推荐与配置。</p>
   </div>
@@ -606,7 +605,7 @@ footer{background:radial-gradient(90% 130% at 70% 100%,rgba(200,96,58,.62),rgba(
 
   /* 应用场景：随滚动依次展开（仅桌面端） */
   const scroller = $('#scenesScroller'), scAcc = $('#scenesAcc'), scNo = $('#scNo'), scBar = $('#scBar');
-  const N = scAcc ? $('.acc-item', scAcc).length : 0;
+  const N = scAcc ? $$('.acc-item', scAcc).length : 0;
   const isDesktop = () => matchMedia('(min-width:821px)').matches;
   let lastIdx = 0;
   const sceneTick = () => {

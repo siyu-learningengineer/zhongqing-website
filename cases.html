@@ -524,7 +524,6 @@ footer{background:radial-gradient(90% 130% at 70% 100%,rgba(200,96,58,.62),rgba(
 
 <section class="page-hero">
   <div class="wrap">
-    <span class="tag reveal">PROJECTS</span>
     <h1 class="reveal">工程案例</h1>
     <p class="reveal">剧院、文化艺术中心、高校、体育场馆与政企会议空间，遍布南方诸省的样板工程。</p>
   </div>
@@ -660,7 +659,7 @@ footer{background:radial-gradient(90% 130% at 70% 100%,rgba(200,96,58,.62),rgba(
 
   /* 应用场景：随滚动依次展开（仅桌面端） */
   const scroller = $('#scenesScroller'), scAcc = $('#scenesAcc'), scNo = $('#scNo'), scBar = $('#scBar');
-  const N = scAcc ? $('.acc-item', scAcc).length : 0;
+  const N = scAcc ? $$('.acc-item', scAcc).length : 0;
   const isDesktop = () => matchMedia('(min-width:821px)').matches;
   let lastIdx = 0;
   const sceneTick = () => {

@@ -465,7 +465,6 @@ footer{background:radial-gradient(90% 130% at 70% 100%,rgba(200,96,58,.62),rgba(
 
 <section class="page-hero">
   <div class="wrap">
-    <span class="tag reveal">SERVICES</span>
     <h1 class="reveal">业务领域</h1>
     <p class="reveal">从声学规划、系统设计到设备供应、安装调试与培训，覆盖演艺、文体与智慧会议三大板块。</p>
   </div>
@@ -619,7 +618,7 @@ footer{background:radial-gradient(90% 130% at 70% 100%,rgba(200,96,58,.62),rgba(
 
   /* 应用场景：随滚动依次展开（仅桌面端） */
   const scroller = $('#scenesScroller'), scAcc = $('#scenesAcc'), scNo = $('#scNo'), scBar = $('#scBar');
-  const N = scAcc ? $('.acc-item', scAcc).length : 0;
+  const N = scAcc ? $$('.acc-item', scAcc).length : 0;
   const isDesktop = () => matchMedia('(min-width:821px)').matches;
   let lastIdx = 0;
   const sceneTick = () => {
