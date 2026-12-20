@@ -498,6 +498,12 @@ body{background:#1a1412!important}
 ::selection{background:#5a110f;color:#f4ece2}
 footer{background:radial-gradient(120% 130% at 70% 100%,rgba(122,26,20,.55),rgba(122,26,20,.15) 42%,transparent 72%),linear-gradient(180deg,#1a1412,#221917)!important;--text-dim:#ece3dc}
 </style>
+<style id="cb-fixed-bg">
+/* 案例列表：酒红渐变底色固定不动，卡片内容在上层滚动 */
+.case-board{position:relative;isolation:isolate;clip-path:inset(0)}
+.case-board::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#6a1612 0%,#5a110f 30%,#3e0d0b 66%,#1a1412 100%)}
+.case-board .cc{background:rgba(26,20,18,.38)}
+</style>
 </head>
 <body>
 
