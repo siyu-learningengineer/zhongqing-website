@@ -541,65 +541,77 @@ footer{background:radial-gradient(120% 130% at 70% 100%,rgba(122,26,20,.55),rgba
   </div>
 </section>
 
-<!-- ======================= 卡片隧道（滚动驱动 · 精选工程） ======================= -->
-<section class="zq-tunnel" id="zqTunnel" aria-label="精选工程：卡片隧道">
-  <div class="zt-sticky">
-    <div class="zt-canvas" aria-hidden="true"></div>
-    <div class="zt-shade" aria-hidden="true"></div>
-    <div class="zt-cap on"><p class="zt-idx"><b>01</b> / <span>02</span><i></i></p><h2>每一张卡片，<br>都是一项落地的工程</h2><p>55 项代表工程 · 7 类空间类型</p></div>
-    <div class="zt-cap"><p class="zt-idx"><b>02</b> / <span>02</span><i></i></p><h2>走进众擎工程长廊</h2><p>继续向下滚动，逐一浏览精选项目</p></div>
-    <nav class="zt-list" aria-label="精选工程"></nav>
-    <div class="zt-info" aria-live="polite">
-      <p class="zt-idx"><b>01</b> / <span>09</span><i></i></p>
-      <h2 class="zt-title"></h2>
-      <p class="zt-meta"></p>
-      <div class="zt-act"><a class="zt-link" href="#">查看案例 →</a></div>
+<!-- ======================= 工程长廊（环形画廊 · 滚动/拖动前行，点击走近） ======================= -->
+<section class="zq-hall" id="zqHall" aria-label="工程长廊：沿环形长廊浏览项目照片">
+  <div class="zh-sticky">
+    <div class="zh-canvas"></div>
+    <div class="zh-veil" aria-hidden="true"></div>
+    <div class="zh-ui">
+      <div class="zh-arrows">
+        <button type="button" class="zh-prev" aria-label="上一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <button type="button" class="zh-next" aria-label="下一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      </div>
+      <p class="zh-hint"><span class="zh-m"><span>滚动或拖动，沿长廊前行</span></span><span class="zh-m"><span>点击照片，走近细看</span></span></p>
+      <div class="zh-toggle" role="group" aria-label="浏览方式"><button type="button" class="on" aria-pressed="true">长廊</button><button type="button" class="zh-tog-list" aria-pressed="false">列表</button></div>
+      <div class="zh-cap">
+        <p class="zh-kick"><span class="zh-m"><span>YOU ARE WALKING PAST · 正在走过</span></span></p>
+        <div class="zh-row">
+          <h2 class="zh-h"><span class="zh-m"><span>工程长廊</span></span></h2>
+          <a href="#" class="zh-enter"><span class="zh-m"><span>查看全部工程 →</span></span></a>
+        </div>
+      </div>
     </div>
-    <p class="zt-hint" aria-hidden="true"><span></span>向下滚动</p>
+    <div class="zh-pill" aria-hidden="true">打开案例</div>
   </div>
-  <script type="application/json" id="ztData">[{"u":"case-honggutan-theater.html","t":"江西省展演中心 · 红谷滩大剧院","c":"剧院与文化艺术中心","s":"声、光、电系统工程","img":"images/th-hongkutan-1.avif"},{"u":"case-changnan-theater.html","t":"昌南文化艺术中心大剧场","c":"剧院与文化艺术中心","s":"声、光、电系统工程","img":"images/th-changnan-1.avif"},{"u":"case-qianhu-1500.html","t":"江西省前湖迎宾馆 1500 人会议中心","c":"酒店与会展中心","s":"灯光、音响、舞台机械系统工程","img":"images/qianhu-1.avif"},{"u":"case-jingdezhen-sports.html","t":"景德镇市体育训练中心","c":"体育场馆","s":"配套扩声系统工程","img":"images/jingdezhen-sports-1.avif"},{"u":"case-ncu-music-hall.html","t":"南昌大学音乐厅","c":"高校与中小学","s":"灯光、音响系统工程","img":"images/ed-ncu-music-1.avif"},{"u":"case-jiangyou-qinglian.html","t":"四川江油市青莲艺术中心剧院","c":"剧院与文化艺术中心","s":"灯光、音响及舞台机械工程","img":"images/th-jiangyou-v2-1.avif"},{"u":"case-gaoan-admin.html","t":"高安行政中心","c":"政企会议空间","s":"声光电及会议系统建设工程","img":"images/gaoan-admin-1.avif"},{"u":"case-jxnu-music-theater.html","t":"江西师范大学音乐学院实验剧场","c":"高校与中小学","s":"灯光、音响、舞台机械系统工程","img":"images/ed-jxnu-music-1.avif"},{"u":"case-gaoan-hospital.html","t":"高安市人民医院","c":"医疗机构","s":"多媒体教学、会议系统工程","img":"images/gaoan-hospital-2.avif"}]</script>
-  <script type="application/json" id="ztWall">["images/cdb-jiangxi-1.avif","images/th-changnan-2.avif","images/th-fenyi-1.avif","images/gaoan-admin-1.avif","images/th-gaoan-caicha-1.avif","images/gaoan-hospital-2.avif","images/gaoan-party-school-1.avif","images/gaoan-school-gym-1.avif","images/gaoan-sports-1.avif","images/th-gaoan-wenhuagong-1.avif","images/th-hongkutan-1.avif","images/th-jiangyou-v2-1.avif","images/jingdezhen-sports-1.avif","images/th-jinggangshan-1.avif","images/ed-jufe-1.avif","images/ed-jxnu-music-1.avif","images/ed-tcm-center-1.avif","images/ed-jxutcm-shenqu-1.avif","images/ed-lantian-1.avif","images/ed-nc1-music-1.avif","images/ed-nc19-1.avif","images/ed-nc28-2.avif","images/ed-nc3-2.avif","images/ed-nchu-kj-1.avif","images/ed-nchu-music-2.avif","images/ncnu-sports-2-2.avif","images/ed-ncu-kj-1.avif","images/ed-ncu-music-1.avif","images/ed-ncvu-1.avif","images/ht-qianhu-1200-1.avif","images/qianhu-1.avif","images/th-shanggao-1.avif","images/th-shangyou-1.avif","images/th-xiaohongxing-2.avif","images/xinyu-gym-1.avif","images/ed-yingtan-1.avif","images/th-yiyang-1.avif","images/th-changnan-1.avif","images/logo.png","images/th-fenyi-2.avif","images/gaoan-admin-2.avif","images/th-gaoan-caicha-2.avif","images/gaoan-hospital-1.avif","images/gaoan-party-school-2.avif","images/gaoan-school-gym-2.avif","images/gaoan-sports-2.avif","images/th-gaoan-wenhuagong-2.avif","images/th-hongkutan-2.avif","images/th-jiangyou-v2-2.avif","images/jingdezhen-sports-2.avif","images/th-jinggangshan-2.avif","images/ed-jufe-2.avif","images/ed-jxnu-music-2.avif","images/ed-tcm-center-2.avif","images/ed-jxutcm-shenqu-2.avif","images/ed-lantian-3-2.avif","images/ed-nc1-music-2.avif","images/ed-nc28-1.avif","images/ed-nc3-1.avif","images/ed-nchu-gongqing-1.avif","images/ed-nchu-music-1.avif","images/ncnu-sports-1.avif","images/ed-ncnu-theater-1.avif","images/ed-ncu-kj-2.avif","images/ed-ncu-music-2.avif","images/ed-ncvu-2.avif","images/ht-qianhu-1200-2.avif","images/qianhu-2.avif","images/th-shanggao-2.avif","images/th-xiaohongxing-1.avif","images/th-xinjian-1.avif","images/xinyu-gym-2.avif","images/ed-yingtan-2.avif","images/th-yiyang-2.avif"]</script>
+  <script type="application/json" id="zhData">[{"t":"江西省展演中心 · 红谷滩大剧院","c":"剧院与文化艺术中心","s":"声、光、电系统工程","u":"case-honggutan-theater.html","img":"images/th-hongkutan-1.avif"},{"t":"昌南文化艺术中心大剧场","c":"剧院与文化艺术中心","s":"声、光、电系统工程","u":"case-changnan-theater.html","img":"images/th-changnan-1.avif"},{"t":"江西省前湖迎宾馆 1500 人会议中心","c":"酒店与会展中心","s":"灯光、音响、舞台机械系统工程","u":"case-qianhu-1500.html","img":"images/qianhu-1.avif"},{"t":"景德镇市体育训练中心","c":"体育场馆","s":"配套扩声系统工程","u":"case-jingdezhen-sports.html","img":"images/jingdezhen-sports-1.avif"},{"t":"南昌大学音乐厅","c":"高校与中小学","s":"灯光、音响系统工程","u":"case-ncu-music-hall.html","img":"images/ed-ncu-music-1.avif"},{"t":"四川江油市青莲艺术中心剧院","c":"剧院与文化艺术中心","s":"灯光、音响及舞台机械工程","u":"case-jiangyou-qinglian.html","img":"images/th-jiangyou-v2-1.avif"},{"t":"高安行政中心","c":"政企会议空间","s":"声光电及会议系统建设工程","u":"case-gaoan-admin.html","img":"images/gaoan-admin-1.avif"},{"t":"江西师范大学音乐学院实验剧场","c":"高校与中小学","s":"灯光、音响、舞台机械系统工程","u":"case-jxnu-music-theater.html","img":"images/ed-jxnu-music-1.avif"},{"t":"高安市人民医院","c":"医疗机构","s":"多媒体教学、会议系统工程","u":"case-gaoan-hospital.html","img":"images/gaoan-hospital-2.avif"},{"t":"国家开发银行江西省分行","c":"政企会议空间","s":"会议系统工程","u":"case-cdb-jiangxi.html","img":"images/cdb-jiangxi-1.avif"},{"t":"分宜文化艺术中心剧场","c":"剧院与文化艺术中心","s":"灯光、音响系统工程","u":"case-fenyi-theater.html","img":"images/th-fenyi-1.avif"},{"t":"高安中学多功能体育馆","c":"体育场馆","s":"声、光、电系统工程","u":"case-gaoan-school-gym.html","img":"images/gaoan-school-gym-1.avif"},{"t":"江西财经大学剧场","c":"高校与中小学","s":"灯光、音响及舞台机械系统工程","u":"case-jufe-theater.html","img":"images/ed-jufe-1.avif"},{"t":"江西前湖迎宾馆 1200 人多功能厅","c":"酒店与会展中心","s":"会议系统、同声传译、视频系统及机械幕布系统工程","u":"case-qianhu-1200.html","img":"images/ht-qianhu-1200-1.avif"},{"t":"高安市党校（四校合一）","c":"政企会议空间","s":"多媒体会议系统建设工程","u":"case-gaoan-party-school.html","img":"images/gaoan-party-school-1.avif"},{"t":"高安市文化馆采茶艺术中心剧院","c":"剧院与文化艺术中心","s":"声、光、电系统工程","u":"case-gaoan-caicha.html","img":"images/th-gaoan-caicha-1.avif"},{"t":"高安市全民健身体育中心","c":"体育场馆","s":"弱电系统工程","u":"case-gaoan-sports.html","img":"images/gaoan-sports-1.avif"},{"t":"江西中医药大学活动中心","c":"高校与中小学","s":"声、光、电系统工程","u":"case-jxutcm-center.html","img":"images/ed-tcm-center-1.avif"},{"t":"高安市工人文化宫、青少年宫多功能厅","c":"剧院与文化艺术中心","s":"灯光、音响系统工程","u":"case-gaoan-wenhuagong.html","img":"images/th-gaoan-wenhuagong-1.avif"},{"t":"南昌师范学院体育中心","c":"体育场馆","s":"灯光音响系统工程","u":"case-ncnu-sports.html","img":"images/ncnu-sports-1.avif"},{"t":"江西中医药大学神曲厅","c":"高校与中小学","s":"灯光、音响工程","u":"case-jxutcm-shenqu.html","img":"images/ed-jxutcm-shenqu-1.avif"},{"t":"南昌市井冈山剧院","c":"剧院与文化艺术中心","s":"声、光、电系统工程","u":"case-jinggangshan-theater.html","img":"images/th-jinggangshan-1.avif"},{"t":"新余学院多功能体育馆","c":"体育场馆","s":"灯光、音响系统工程","u":"case-xinyu-gym.html","img":"images/xinyu-gym-1.avif"},{"t":"江西蓝天学院剧场","c":"高校与中小学","s":"音响及舞台机械系统工程","u":"case-lantian-theater.html","img":"images/ed-lantian-1.avif"},{"t":"上高县艺术中心剧场","c":"剧院与文化艺术中心","s":"灯光、音响系统工程","u":"case-shanggao-theater.html","img":"images/th-shanggao-1.avif"},{"t":"南昌一中新校区艺术楼音乐厅","c":"高校与中小学","s":"灯光、音响及舞台机械工程","u":"case-nc1-music-hall.html","img":"images/ed-nc1-music-1.avif"},{"t":"上犹文体中心多功能剧场","c":"剧院与文化艺术中心","s":"音响系统工程","u":"case-shangyou-theater.html","img":"images/th-shangyou-1.avif"},{"t":"南昌市第十九中学艺术楼剧场","c":"高校与中小学","s":"灯光、音响及舞台机械系统工程","u":"case-nc19-art-theater.html","img":"images/ed-nc19-1.avif"},{"t":"南昌市青少年宫小红星剧院","c":"剧院与文化艺术中心","s":"灯光、音响及舞台机械工程","u":"case-xiaohongxing-theater.html","img":"images/th-xiaohongxing-1.avif"},{"t":"南昌市第二十八中学剧场","c":"高校与中小学","s":"灯光、音响、舞台机械及视频系统工程","u":"case-nc28-theater.html","img":"images/ed-nc28-1.avif"},{"t":"江西新建文化演艺中心剧院","c":"剧院与文化艺术中心","s":"声、光、电系统工程","u":"case-xinjian-theater.html","img":"images/th-xinjian-1.avif"},{"t":"南昌市第三中学青山湖校区剧场","c":"高校与中小学","s":"音响、灯光及视频系统工程","u":"case-nc3-qingshanhu.html","img":"images/ed-nc3-1.avif"},{"t":"弋阳演艺中心","c":"剧院与文化艺术中心","s":"声、光、电系统工程","u":"case-yiyang-center.html","img":"images/th-yiyang-1.avif"},{"t":"南昌航空大学科技学院剧场（共青城）","c":"高校与中小学","s":"灯光、音响及舞台机械系统工程","u":"case-nchu-kj-gongqing.html","img":"images/ed-nchu-gongqing-1.avif"},{"t":"南昌航空大学科技学院剧场（南昌）","c":"高校与中小学","s":"灯光、音响及舞台机械系统工程","u":"case-nchu-kj-nanchang.html","img":"images/ed-nchu-kj-1.avif"},{"t":"南昌航空大学音乐厅","c":"高校与中小学","s":"灯光、音响系统工程","u":"case-nchu-music-hall.html","img":"images/ed-nchu-music-1.avif"},{"t":"南昌师范学院剧场","c":"高校与中小学","s":"灯光、音响系统工程","u":"case-ncnu-theater.html","img":"images/ed-ncnu-theater-1.avif"},{"t":"南昌大学科学技术学院礼堂","c":"高校与中小学","s":"灯光、音响及舞台机械系统工程","u":"case-ncu-kj-auditorium.html","img":"images/ed-ncu-kj-1.avif"},{"t":"南昌职业大学艺术楼 · 天鹅湖剧场","c":"高校与中小学","s":"声、光、电系统工程","u":"case-ncvu-swanlake.html","img":"images/ed-ncvu-1.avif"},{"t":"鹰潭老年大学演艺厅","c":"高校与中小学","s":"声、光、电系统工程","u":"case-yingtan-senior-univ.html","img":"images/ed-yingtan-1.avif"}]</script>
 </section>
-<style id="zq-tunnel-css">
-.zq-tunnel{position:relative;height:560vh;background:#15100e;color:#f4ece2}
-.zt-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.zt-canvas{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
-.zq-tunnel.ready .zt-canvas{opacity:1}
-.zt-canvas canvas{display:block;width:100%!important;height:100%!important}
-.zt-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to left,rgba(21,16,14,.85) 0%,rgba(21,16,14,.4) 24%,rgba(21,16,14,0) 46%),linear-gradient(to top,rgba(21,16,14,.85) 0%,rgba(21,16,14,0) 32%)}
-.zt-idx{margin:0 0 10px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:#c4b4a8;display:flex;align-items:center;justify-content:flex-end;gap:6px}
-.zt-idx b{color:#f4ece2;font-weight:600}
-.zt-idx i{width:56px;height:1px;background:rgba(239,230,218,.4);margin-left:8px}
-.zt-cap,.zt-info{position:absolute;right:var(--pad,40px);bottom:clamp(36px,7vh,72px);width:min(560px,48%);text-align:right;z-index:2;transition:opacity .6s ease,transform .6s ease}
-.zt-cap{opacity:0;transform:translateY(16px);pointer-events:none}
-.zt-cap.on{opacity:1;transform:none}
-.zt-cap h2,.zt-title{margin:0;font-size:clamp(28px,3.6vw,52px);line-height:1.15;font-weight:700;color:#f4ece2}
-.zt-cap p:last-child{margin:12px 0 0;font-size:14px;color:#d9cdc4}
-.zt-info{opacity:0;pointer-events:none}
-.zt-list{position:absolute;top:calc(73px + clamp(20px,4vh,44px));right:var(--pad,40px);display:flex;flex-direction:column;align-items:flex-end;gap:2px;z-index:2;opacity:0;pointer-events:none;transition:opacity .6s ease}
-.zq-tunnel.feat-on .zt-info,.zq-tunnel.feat-on .zt-list{opacity:1;pointer-events:auto}
-.zt-list button{display:flex;align-items:center;gap:10px;background:none;border:0;padding:5px 0;cursor:pointer;color:#c4b4a8;font:inherit;font-size:13px;text-align:right}
-.zt-list button span{max-width:240px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.zt-list button i{width:14px;height:1px;background:currentColor;opacity:.6;transition:width .35s ease}
-.zt-list button:hover,.zt-list button:focus-visible,.zt-list button.on{color:#f4ece2}
-.zt-list button.on i{width:40px;opacity:1;background:#e88a7e}
-.zt-meta{margin:10px 0 0;font-size:14px;color:#d9cdc4}
-.zt-act{margin-top:18px;display:flex;justify-content:flex-end}
-.zt-link{color:#f4ece2;font-size:14px;font-weight:600;text-decoration:none;border-bottom:1px solid #e88a7e;padding-bottom:3px}
-.zt-link:hover{color:#e88a7e}
-.zt-info.swap .zt-title,.zt-info.swap .zt-meta{animation:ztIn .6s cubic-bezier(.2,.8,.2,1)}
-@keyframes ztIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.zt-hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);margin:0;display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:#d9cdc4;transition:opacity .4s}
-.zt-hint span{width:1px;height:22px;background:linear-gradient(#efe6da,transparent);animation:ztHint 1.6s ease-in-out infinite}
-@keyframes ztHint{0%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(.2);transform-origin:bottom}}
-.zq-tunnel.feat-on .zt-hint{opacity:0}
-@media (max-width:759px){
-  .zt-list{display:none}
-  .zt-shade{background:linear-gradient(to top,rgba(21,16,14,.95) 0%,rgba(21,16,14,.55) 36%,rgba(21,16,14,0) 58%)}
-  .zt-cap,.zt-info{left:var(--pad,20px);right:var(--pad,20px);width:auto;text-align:left;bottom:56px}
-  .zt-idx,.zt-act{justify-content:flex-start}
+<style id="zq-hall-css">
+.zq-hall{position:relative;height:420vh;background:#231c1b;color:#f4ece2}
+.zh-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.zh-canvas{position:absolute;inset:0}
+.zh-canvas canvas{display:block;width:100%!important;height:100%!important;cursor:grab}
+.zq-hall.dragging .zh-canvas canvas{cursor:grabbing}
+.zh-veil{position:absolute;inset:0;background:#231c1b;pointer-events:none;transition:opacity .9s ease-out}
+.zq-hall.ready .zh-veil{opacity:0}
+.zh-ui{position:absolute;inset:0;pointer-events:none;z-index:2}
+.zh-ui>*{pointer-events:auto}
+.zh-m{display:block;overflow:hidden}
+.zh-m>span{display:block;transform:translateY(105%)}
+.zq-hall.ready .zh-m>span{animation:zhRise 1s cubic-bezier(.2,.7,.2,1) backwards;transform:none}
+.zq-hall.ready .zh-hint .zh-m:nth-child(1)>span{animation-delay:.25s}
+.zq-hall.ready .zh-hint .zh-m:nth-child(2)>span{animation-delay:.31s}
+.zq-hall.ready .zh-kick .zh-m>span{animation-delay:.37s}
+.zq-hall.ready .zh-h .zh-m>span{animation-delay:.43s}
+.zq-hall.ready .zh-enter .zh-m>span{animation-delay:.49s}
+@keyframes zhRise{from{transform:translateY(105%)}to{transform:none}}
+.zh-arrows{position:absolute;left:27px;top:calc(73px + 22vh);display:flex;flex-direction:column;gap:10px}
+.zh-arrows button{width:50px;height:50px;border-radius:50%;border:1.5px solid #f4ece2;background:transparent;color:#f4ece2;display:grid;place-items:center;cursor:pointer;transition:background .25s,color .25s}
+.zh-arrows button:hover,.zh-arrows button:focus-visible{background:#f4ece2;color:#231c1b}
+.zh-arrows svg{width:20px;height:20px}
+.zh-hint{position:absolute;right:28px;bottom:178px;margin:0;text-align:right;font-family:var(--mono);font-size:12px;letter-spacing:.12em;line-height:1.75;color:#f4ece2}
+.zh-toggle{position:absolute;right:29px;bottom:126px;display:flex;gap:2px;padding:2px;border:1px solid rgba(244,236,226,.35);border-radius:99px}
+.zh-toggle button{height:26px;padding:0 16px;border-radius:99px;border:0;background:transparent;color:#f4ece2;font-family:var(--mono);font-size:12px;letter-spacing:.12em;cursor:pointer}
+.zh-toggle button.on{background:#efe6da;color:#3e0d0b}
+.zh-toggle button:not(.on):hover{background:rgba(244,236,226,.12)}
+.zh-cap{position:absolute;left:25px;bottom:30px}
+.zh-kick{margin:0 0 10px 3px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:#f4ece2}
+.zh-row{display:flex;align-items:flex-end;gap:26px;flex-wrap:wrap}
+.zh-h{margin:0;font-size:clamp(64px,10.5vw,170px);line-height:.92;font-weight:800;letter-spacing:.01em;white-space:nowrap;color:#f4ece2}
+.zh-enter{margin-bottom:12px;font-family:var(--mono);font-size:13px;letter-spacing:.12em;color:#f4ece2;text-decoration:none;border-bottom:1px solid #f4ece2;padding-bottom:3px;min-height:24px;display:inline-flex;align-items:flex-end}
+.zh-enter:hover{color:#e88a7e;border-color:#e88a7e}
+.zh-pill{position:absolute;left:0;top:0;z-index:3;pointer-events:none;background:#efe6da;color:#3e0d0b;font-family:var(--mono);font-size:12px;letter-spacing:.14em;padding:7px 14px;border-radius:99px;opacity:0;transition:opacity .12s}
+.zh-pill.on{opacity:1}
+@media (max-width:819px),(orientation:portrait) and (max-width:1100px),(orientation:landscape) and (max-height:500px){
+  .zh-hint{top:70px;left:16px;right:16px;bottom:auto;text-align:left;font-size:11px}
+  .zh-cap{left:14px;bottom:96px}
+  .zh-row{flex-direction:column;align-items:flex-start;gap:12px}
+  .zh-h{font-size:min(23.5vw,19vh)}
+  .zh-arrows{left:16px;top:auto;bottom:24px;flex-direction:row}
+  .zh-arrows button{width:44px;height:44px}
+  .zh-toggle{right:16px;bottom:30px}
 }
-@media (prefers-reduced-motion:reduce){.zt-info.swap .zt-title,.zt-info.swap .zt-meta,.zt-hint span{animation:none}}
+@media (orientation:landscape) and (max-height:500px){.zh-hint{display:none}.zh-h{font-size:min(13vw,26vh)}.zh-cap{bottom:18px}.zh-arrows{left:auto;right:16px;bottom:18px}.zh-toggle{top:60px;bottom:auto}}
+@media (prefers-reduced-motion:reduce){.zh-veil,.zh-arrows button,.zh-pill{transition:none}.zq-hall.ready .zh-m>span{animation:none}}
 </style>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
@@ -825,289 +837,317 @@ footer{background:radial-gradient(120% 130% at 70% 100%,rgba(122,26,20,.55),rgba
   fromHash();addEventListener('hashchange',fromHash);
 })();
 </script>
-<script type="module" id="zq-tunnel-js">
-
+<script type="module" id="zq-hall-js">
 import * as THREE from 'three';
 
-/* 工程案例页：卡片隧道（滚动驱动）
-   ① 从入口看一条向右弯曲、内壁铺满项目照片的隧道
-   ② 向下滚动，镜头沿隧道飞入，地面亮起
-   ③ 停在隧道内，左侧浮出精选项目大卡片，右侧是项目列表；继续滚动逐个切换 */
-const host = document.getElementById('zqTunnel');
-const stage = host && host.querySelector('.zt-canvas');
+/* 工程案例页 · 工程长廊
+   第一人称走在一条环形长廊里，两侧墙上挂着带框的项目照片，每张上方有一盏暖光。
+   滚动页面或左右拖动 = 沿弧线前行；点照片 = 镜头滑到它面前；再点一次 = 打开该项目案例页。 */
+const host = document.getElementById('zqHall');
+const stage = host && host.querySelector('.zh-canvas');
 if (stage) {
-  const FEAT = JSON.parse(host.querySelector('#ztData').textContent);
-  const WALL = JSON.parse(host.querySelector('#ztWall').textContent);
+  const P = JSON.parse(host.querySelector('#zhData').textContent);  // [{t,c,s,u,img}]
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const BG = 0x15100e;
+  const smallQ = matchMedia('(max-width: 819px), (orientation: portrait) and (max-width: 1100px), (orientation: landscape) and (max-height: 500px)');
+  const TAU = Math.PI * 2;
 
+  /* ---------- 渲染器 / 场景 ---------- */
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.setClearColor(BG, 1);
+  renderer.toneMapping = THREE.NoToneMapping;
   stage.appendChild(renderer.domElement);
+  const BG = 0x231c1b;
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(BG, 14, 70);
-  const camera = new THREE.PerspectiveCamera(55, 1, 0.05, 200);
-  scene.add(camera);
+  scene.background = new THREE.Color(BG);
+  scene.fog = new THREE.Fog(BG, 10, 46);
+  const camera = new THREE.PerspectiveCamera(56, 1, 0.05, 100);
+  const maxAniso = renderer.capabilities.getMaxAnisotropy();
 
-  /* ---------- 隧道路径：先直行，再向右弯 ---------- */
-  const curve = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(0, 0, 4), new THREE.Vector3(0, 0, -6), new THREE.Vector3(5, 0, -15),
-    new THREE.Vector3(16, 0, -21), new THREE.Vector3(32, 0, -24), new THREE.Vector3(55, 0, -25), new THREE.Vector3(85, 0, -25)
-  ], false, 'centripetal');
-  const L = curve.getLength();
-  const UP = new THREE.Vector3(0, 1, 0);
-  const frameAt = (u) => {
-    const P = curve.getPointAt(u), T = curve.getTangentAt(u).normalize();
-    const S = new THREE.Vector3().crossVectors(T, UP).normalize();
-    return { P, T, S };
+  const canvasTex = (w, h, draw) => {
+    const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), c);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
   };
-
-  /* ---------- 照片图集（一张大贴图装下所有项目照片） ---------- */
-  const COLS = 8, ROWS = 10, TW = 256, TH = 160, PAD = 5;
-  const atlasCanvas = document.createElement('canvas'); atlasCanvas.width = COLS * TW; atlasCanvas.height = ROWS * TH;
-  const ax = atlasCanvas.getContext('2d');
-  ax.fillStyle = '#0d0a09'; ax.fillRect(0, 0, atlasCanvas.width, atlasCanvas.height);
-  for (let i = 0; i < COLS * ROWS; i++) { ax.fillStyle = '#2a201c'; ax.fillRect((i % COLS) * TW + PAD, Math.floor(i / COLS) * TH + PAD, TW - PAD * 2, TH - PAD * 2); }
-  const atlas = new THREE.CanvasTexture(atlasCanvas);
-  atlas.colorSpace = THREE.SRGBColorSpace; atlas.anisotropy = 4;
-  const NT = Math.min(WALL.length, COLS * ROWS);
-  let pendingUp = 0;
-  const loadAtlas = () => WALL.slice(0, NT).forEach((src, i) => {
-    const im = new Image(); im.decoding = 'async';
-    im.onload = () => {
-      const w = TW - PAD * 2, h = TH - PAD * 2, a = im.width / im.height, ta = w / h;
-      let sw = im.width, sh = im.height, sx = 0, sy = 0;
-      if (a > ta) { sw = im.height * ta; sx = (im.width - sw) / 2; } else { sh = im.width / ta; sy = (im.height - sh) / 2; }
-      ax.drawImage(im, sx, sy, sw, sh, (i % COLS) * TW + PAD, Math.floor(i / COLS) * TH + PAD, w, h);
-      if (!pendingUp) pendingUp = setTimeout(() => { atlas.needsUpdate = true; pendingUp = 0; }, 120);
-    };
-    im.src = src;
+  const vgrad = (stops) => canvasTex(4, 256, (x) => {
+    const g = x.createLinearGradient(0, 0, 0, 256); stops.forEach(([o, c]) => g.addColorStop(o, c)); x.fillStyle = g; x.fillRect(0, 0, 4, 256);
   });
 
-  /* ---------- 卡片墙（实例化，一次绘制几百张） ---------- */
-  const R = 3.3, CW = 1.62, CH = 1.0;
-  const A0 = -38 * Math.PI / 180, A1 = 218 * Math.PI / 180;
-  const rowsN = Math.floor((A1 - A0) * R / CH);
-  const colsN = Math.floor(L / CW);
-  const count = rowsN * colsN;
-  const mat = new THREE.MeshBasicMaterial({ map: atlas, color: 0xffffff });
-  const tileScale = new THREE.Vector2(1 / COLS, 1 / ROWS);
-  mat.onBeforeCompile = (sh) => {
-    sh.uniforms.uTileScale = { value: tileScale };
-    sh.vertexShader = sh.vertexShader
-      .replace('#include <common>', '#include <common>\nattribute vec2 aTile;\nuniform vec2 uTileScale;')
-      .replace('#include <uv_vertex>', '#include <uv_vertex>\n#ifdef USE_MAP\n vMapUv = uv * uTileScale + aTile;\n#endif');
-  };
-  const geo = new THREE.PlaneGeometry(CW, CH);
-  const cards = new THREE.InstancedMesh(geo, mat, count);
-  const aTile = new Float32Array(count * 2);
-  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(1, 1, 1), col = new THREE.Color();
-  let n = 0;
-  for (let c = 0; c < colsN; c++) {
-    const { P, T, S } = frameAt((c + 0.5) / colsN);
-    for (let r = 0; r < rowsN; r++) {
-      const a = A0 + (r + 0.5) * (A1 - A0) / rowsN;
-      const ca = Math.cos(a), sa = Math.sin(a);
-      const radial = new THREE.Vector3().addScaledVector(S, ca).addScaledVector(UP, sa);
-      const pos = P.clone().addScaledVector(radial, R);
-      const flip = ca < -0.01 ? -1 : 1;
-      const Y = new THREE.Vector3().addScaledVector(S, -sa * flip).addScaledVector(UP, ca * flip).normalize();
-      const Z = radial.clone().negate();
-      const X = new THREE.Vector3().crossVectors(Y, Z);
-      m4.makeBasis(X, Y, Z); q.setFromRotationMatrix(m4);
-      m4.compose(pos, q, sc);
-      cards.setMatrixAt(n, m4);
-      const t = (c * 7 + r * 13) % NT;
-      aTile[n * 2] = (t % COLS) / COLS;
-      aTile[n * 2 + 1] = 1 - (Math.floor(t / COLS) + 1) / ROWS;
-      const b = 0.72 + ((c * 31 + r * 17) % 10) / 36;
-      cards.setColorAt(n, col.setRGB(b, b * 0.97, b * 0.95));
-      n++;
-    }
-  }
-  geo.setAttribute('aTile', new THREE.InstancedBufferAttribute(aTile, 2));
-  scene.add(cards);
+  /* ---------- 环形长廊（单位：米，圆心在原点） ---------- */
+  const R = 18, RIN = 12.2, H = 6.2;
+  const outer = new THREE.Mesh(new THREE.CylinderGeometry(R, R, H, 160, 1, true),
+    new THREE.MeshBasicMaterial({ map: vgrad([[0, '#1d1716'], [0.2, '#2c2423'], [0.6, '#2c2423'], [0.86, '#261f1e'], [1, '#191413']]), side: THREE.BackSide }));
+  outer.position.y = H / 2; scene.add(outer);
+  const inner = new THREE.Mesh(new THREE.CylinderGeometry(RIN, RIN, H, 120, 1, true),
+    new THREE.MeshBasicMaterial({ map: vgrad([[0, '#1f1918'], [0.3, '#302827'], [0.8, '#2c2423'], [1, '#1b1615']]), side: THREE.FrontSide }));
+  inner.position.y = H / 2; scene.add(inner);
+  const floorTex = canvasTex(1024, 1024, (x) => {
+    const g = x.createRadialGradient(512, 512, 512 * RIN / R, 512, 512, 512);
+    g.addColorStop(0, '#171211'); g.addColorStop(0.55, '#211b1a'); g.addColorStop(1, '#191413');
+    x.fillStyle = g; x.fillRect(0, 0, 1024, 1024);
+  });
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(R, 160), new THREE.MeshBasicMaterial({ map: floorTex }));
+  floor.rotation.x = -Math.PI / 2; scene.add(floor);
+  const ceil = new THREE.Mesh(new THREE.CircleGeometry(R, 160), new THREE.MeshBasicMaterial({ color: 0x201a19, side: THREE.BackSide }));
+  ceil.rotation.x = -Math.PI / 2; ceil.position.y = H; scene.add(ceil);
 
-  /* ---------- 地面：沿隧道铺一条带，停靠处有一圈暖白光 ---------- */
-  const floorY = Math.sin(A0) * R + 0.02;
-  const ribbon = (() => {
-    const segs = 220, half = Math.cos(A0) * R + 0.2, pos = [], idx = [];
-    for (let i = 0; i <= segs; i++) {
-      const { P, S } = frameAt(i / segs);
-      pos.push(P.x - S.x * half, floorY, P.z - S.z * half, P.x + S.x * half, floorY, P.z + S.z * half);
-      if (i < segs) { const k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); }
-    }
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
-    return new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0x2b211d, side: THREE.DoubleSide }));
-  })();
-  scene.add(ribbon);
-  const glowTex = (() => {
-    const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
+  /* ---------- 共用贴图：顶光、阴影 ---------- */
+  const glowTex = canvasTex(256, 512, (x) => {
+    x.save(); x.translate(128, 186); x.scale(1, 1.3);
+    const g = x.createRadialGradient(0, 0, 0, 0, 0, 128);
+    g.addColorStop(0, 'rgba(255,196,120,0.95)'); g.addColorStop(0.32, 'rgba(255,196,120,0.59)'); g.addColorStop(0.66, 'rgba(255,196,120,0.19)'); g.addColorStop(1, 'rgba(255,196,120,0)');
+    x.fillStyle = g; x.fillRect(-128, -186 / 1.3, 256, 512 / 1.3); x.restore();
+    x.globalCompositeOperation = 'destination-in';
+    const m = x.createLinearGradient(0, 0, 0, 512);
+    m.addColorStop(0, 'rgba(0,0,0,1)'); m.addColorStop(0.4, 'rgba(0,0,0,1)'); m.addColorStop(0.7, 'rgba(0,0,0,0.16)'); m.addColorStop(0.9, 'rgba(0,0,0,0)');
+    x.fillStyle = m; x.fillRect(0, 0, 256, 512);
+  });
+  const shadowTex = canvasTex(256, 256, (x) => {
     const g = x.createRadialGradient(128, 128, 0, 128, 128, 128);
-    g.addColorStop(0, 'rgba(239,230,218,.85)'); g.addColorStop(0.35, 'rgba(239,230,218,.35)'); g.addColorStop(1, 'rgba(239,230,218,0)');
-    x.fillStyle = g; x.fillRect(0, 0, 256, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
-  })();
-  const U_STOP = 0.18;
-  const glow = new THREE.Mesh(new THREE.PlaneGeometry(7, 7), new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, depthWrite: false, opacity: 0 }));
-  glow.rotation.x = -Math.PI / 2;
-  { const { P } = frameAt(U_STOP + 0.035); glow.position.set(P.x, floorY + 0.01, P.z); }
-  scene.add(glow);
+    g.addColorStop(0, 'rgba(0,0,0,0.5)'); g.addColorStop(0.25, 'rgba(0,0,0,0.5)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = g; x.fillRect(0, 0, 256, 256);
+  });
 
-  /* ---------- 精选大卡片（挂在相机上） ---------- */
-  const feat = new THREE.Group(); camera.add(feat);
-  const frame = new THREE.Mesh(new THREE.PlaneGeometry(6.9, 4.32), new THREE.MeshBasicMaterial({ color: 0xefe6da, fog: false, transparent: true, opacity: 0 }));
-  const photo = new THREE.Mesh(new THREE.PlaneGeometry(6.7, 4.12), new THREE.MeshBasicMaterial({ color: 0xffffff, fog: false, transparent: true, opacity: 0 }));
-  photo.position.z = 0.01; feat.add(frame, photo);
-  let narrow = false;
-  const layoutFeat = () => {
-    if (narrow) { feat.position.set(0, 0.5, -4.4); feat.rotation.set(0, 0, 0); feat.scale.setScalar(0.34); }
-    else { feat.position.set(-1.3, -0.02, -3.8); feat.rotation.set(0, 0.3, 0); feat.scale.setScalar(0.42); }
+  /* ---------- 照片与标签 ---------- */
+  const PW = 2.1, PH = 1.4, PY = 1.95;                    // 项目照片是横幅，用 3:2 画框
+  const loader = new THREE.TextureLoader();
+  const photoTex = P.map(p => {
+    const t = loader.load(p.img, (tt) => {
+      const a = tt.image.width / tt.image.height, pa = PW / PH;
+      if (a > pa) { tt.repeat.set(pa / a, 1); tt.offset.set((1 - pa / a) / 2, 0); } else { tt.repeat.set(1, a / pa); tt.offset.set(0, (1 - a / pa) / 2); }
+    });
+    t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso; return t;
+  });
+  const FONT = getComputedStyle(document.body).fontFamily || 'sans-serif';
+  const labelTex = P.map(() => null);
+  const makeLabel = (i) => canvasTex(640, 260, (x) => {
+    const p = P[i];
+    x.fillStyle = '#f4ece2';
+    x.font = `600 50px ${FONT}`; x.fillText(p.t.length > 13 ? p.t.slice(0, 12) + '…' : p.t, 30, 78);
+    x.font = `400 38px ${FONT}`; x.globalAlpha = 0.85; x.fillText(p.c, 30, 146);
+    x.font = `400 28px ui-monospace, Menlo, monospace`; x.globalAlpha = 0.7; x.fillText(p.s, 30, 212);
+  });
+  const labelMats = P.map(() => new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false }));
+  const drawLabels = () => P.forEach((_, i) => { labelTex[i] = makeLabel(i); labelMats[i].map = labelTex[i]; labelMats[i].needsUpdate = true; });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(drawLabels);
+
+  const photoMats = photoTex.map(t => new THREE.MeshBasicMaterial({ map: t }));
+  const frameMat = new THREE.MeshBasicMaterial({ color: 0x9c7a50 });
+  const glowMat = new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, depthWrite: false });
+  const shadowMat = new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false });
+  const bentGlow = (rr, sign) => {
+    const g = new THREE.PlaneGeometry(1.75 * PW, 1.6 * PH * 1.2, 32, 1);
+    const pos = g.attributes.position;
+    for (let i = 0; i < pos.count; i++) { const x = pos.getX(i); pos.setZ(i, sign * (rr - Math.sqrt(rr * rr - x * x))); }
+    g.computeVertexNormals(); return g;
   };
-  const loader = new THREE.TextureLoader(), cache = new Map();
-  const tex = (url) => {
-    if (!cache.has(url)) cache.set(url, new Promise(res => loader.load(url, t => {
-      t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
-      const a = t.image.width / t.image.height, pa = 6.7 / 4.12;
-      if (a > pa) { t.repeat.set(pa / a, 1); t.offset.set((1 - pa / a) / 2, 0); } else { t.repeat.set(1, a / pa); t.offset.set(0, (1 - a / pa) / 2); }
-      res(t);
-    }, undefined, () => res(null))));
-    return cache.get(url);
+  const glowOuter = bentGlow(17.98, 1), glowInner = bentGlow(12.22, -1);
+  const shadowGeo = new THREE.PlaneGeometry(1.25 * PW, 1.18 * PH);
+  const frameGeo = new THREE.BoxGeometry(PW + 0.08, PH + 0.08, 0.06);
+  const photoGeo = new THREE.PlaneGeometry(PW, PH);
+  const labelGeo = new THREE.PlaneGeometry(1.0, 1.0 * 260 / 640);
+
+  const prints = [];                                       // 可点击的照片面
+  const addPrint = (ang, rad, idx, outerWall) => {
+    const g = new THREE.Group();
+    g.position.set(rad * Math.cos(ang), 0, rad * Math.sin(ang));
+    if (outerWall) g.lookAt(0, 0, 0); else g.lookAt(g.position.x * 2, 0, g.position.z * 2);
+    const glow = new THREE.Mesh(outerWall ? glowOuter : glowInner, glowMat); glow.position.set(0, PY + 0.33 * PH, 0.005);
+    const sh = new THREE.Mesh(shadowGeo, shadowMat); sh.position.set(0.05, PY - 0.06, 0.01);
+    const fr = new THREE.Mesh(frameGeo, frameMat); fr.position.set(0, PY, 0.045);
+    const ph = new THREE.Mesh(photoGeo, photoMats[idx]); ph.position.set(0, PY, 0.077);
+    const lb = new THREE.Mesh(labelGeo, labelMats[idx]); lb.position.set(-PW / 2 + 0.5, PY - PH / 2 - 0.36, 0.02);
+    g.add(glow, sh, fr, ph, lb); scene.add(g);
+    ph.userData = { idx, ang, outerWall };
+    prints.push(ph);
+  };
+  const NO = 36, NI = 24;
+  for (let s = 0; s < NO; s++) addPrint(s * TAU / NO, 17.98, s % P.length, true);
+  for (let k = 0; k < NI; k++) addPrint((k + 0.5) * TAU / NI, 12.22, (NO + k * 2 + 1) % P.length, false);
+
+  /* ---------- 相机姿态 (th, r, yaw, y, pitch) ---------- */
+  let small = smallQ.matches, portrait = false;
+  const STEP = TAU / NO;
+  let D = 0.14;
+  const walkPose = () => portrait ? { r: 15.4, yaw: -0.42, y: 1.9, pitch: -0.1 } : { r: 15.6, yaw: -0.30, y: 1.92, pitch: -0.12 };
+  const focusPose = (outerWall) => {
+    const d = portrait ? 5.2 : 4.26, y = PY - (portrait ? 1.05 : 0.52);
+    return outerWall ? { r: R - d, yaw: Math.PI / 2, y, pitch: 0 } : { r: RIN + d, yaw: -Math.PI / 2, y, pitch: 0 };
+  };
+  const cur = { th: D, ...walkPose() };
+  const apply = (p) => {
+    const tx = Math.sin(p.th), tz = -Math.cos(p.th), nx = Math.cos(p.th), nz = Math.sin(p.th);
+    camera.position.set(p.r * nx, p.y, p.r * nz);
+    const dx = Math.cos(p.yaw) * tx + Math.sin(p.yaw) * nx, dz = Math.cos(p.yaw) * tz + Math.sin(p.yaw) * nz;
+    camera.lookAt(camera.position.x + dx, p.y + p.pitch, camera.position.z + dz);
   };
 
   /* ---------- 文字层 ---------- */
-  const list = host.querySelector('.zt-list');
-  const intro = [...host.querySelectorAll('.zt-cap')];
-  const info = host.querySelector('.zt-info');
-  const idxEl = info.querySelector('.zt-idx b'), totEl = info.querySelector('.zt-idx span');
-  const titleEl = host.querySelector('.zt-title'), metaEl = host.querySelector('.zt-meta'), linkEl = host.querySelector('.zt-link');
-  totEl.textContent = String(FEAT.length).padStart(2, '0');
-  const P_IN = 0.18, P_FLY = 0.42;                 // ①看隧道 ②飞入 ③精选
-  const featStart = (i) => P_FLY + (1 - P_FLY) * (i + 0.5) / FEAT.length;
-  const scrollToP = (p) => {
+  const hint = host.querySelectorAll('.zh-hint span span');
+  const pill = host.querySelector('.zh-pill');
+  const setHint = (focus) => {
+    hint[0].textContent = focus ? '再点一次，打开这个案例' : '滚动或拖动，沿长廊前行';
+    hint[1].textContent = focus ? 'Esc 或点击空白处返回' : '点击照片，走近细看';
+  };
+
+  /* ---------- 状态 ---------- */
+  let mode = 'walk';                                       // walk | glide | focus
+  let target = D, dragOff = 0, scrollTh = D;
+  let glide = null, focused = null;
+  const glideTo = (to, onEnd) => {
+    glide = { from: { ...cur }, to, t0: performance.now(), dur: reduce ? 0 : 950, onEnd };
+    mode = 'glide';
+  };
+  const nearest = (a) => { let x = a; while (x - cur.th > Math.PI) x -= TAU; while (x - cur.th < -Math.PI) x += TAU; return x; };
+  const focusOn = (ph) => {
+    const { ang, outerWall } = ph.userData;
+    focused = ph; setHint(true);
+    glideTo({ th: nearest(ang), ...focusPose(outerWall) }, () => { mode = 'focus'; });
+  };
+  const stepBack = () => {
+    if (mode === 'walk' || !focused) return;
+    focused = null; setHint(false); pill.classList.remove('on');
+    dragOff = cur.th + D - scrollTh;                       // 退回后从当前位置继续走
+    target = scrollTh + dragOff;
+    glideTo({ th: target, ...walkPose() }, () => { mode = 'walk'; });
+  };
+
+  /* 页面滚动 → 前行角度 */
+  const WALK = TAU * 0.85;
+  let lastP = -1;
+  const progress = () => {
     const r = host.getBoundingClientRect(), total = host.offsetHeight - innerHeight;
-    scrollTo({ top: scrollY + r.top + total * p, behavior: reduce ? 'auto' : 'smooth' });
-  };
-  FEAT.forEach((f, i) => {
-    const b = document.createElement('button'); b.type = 'button';
-    b.innerHTML = '<span></span><i></i>'; b.querySelector('span').textContent = f.t;
-    b.addEventListener('click', () => scrollToP(featStart(i)));
-    list.appendChild(b);
-  });
-  const items = [...list.children];
-
-  let cur = -1, fade = 0, fadeDir = 0;
-  const setFeat = (i) => {
-    if (i === cur) return;
-    cur = i; fadeDir = -1;
-    items.forEach((b, k) => b.classList.toggle('on', k === i));
-    const f = FEAT[i];
-    info.classList.remove('swap'); void info.offsetWidth; info.classList.add('swap');
-    idxEl.textContent = String(i + 1).padStart(2, '0');
-    titleEl.textContent = f.t; metaEl.textContent = `${f.c} · ${f.s}`; linkEl.href = f.u;
-    tex(f.img);
+    return total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
   };
 
-  /* 点大卡片进入案例 */
-  const ray = new THREE.Raycaster(), v2 = new THREE.Vector2(), el = renderer.domElement;
-  const hitFeat = (e) => {
-    if (photo.material.opacity < 0.5) return false;
+  /* 拖动 / 点击 */
+  const el = renderer.domElement;
+  el.style.touchAction = 'pan-y';
+  const ray = new THREE.Raycaster(), v2 = new THREE.Vector2();
+  const pick = (e) => {
     const r = el.getBoundingClientRect();
     v2.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
-    ray.setFromCamera(v2, camera); return ray.intersectObject(photo).length > 0;
+    ray.setFromCamera(v2, camera);
+    const h = ray.intersectObjects(prints, false)[0];
+    return h && h.distance < 30 ? h.object : null;
   };
-  let mx = 0, my = 0;
+  let down = null;
+  el.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, off: dragOff, moved: false, id: e.pointerId, type: e.pointerType }; });
   el.addEventListener('pointermove', e => {
-    const r = el.getBoundingClientRect();
-    mx = ((e.clientX - r.left) / r.width) * 2 - 1; my = ((e.clientY - r.top) / r.height) * 2 - 1;
-    if (e.pointerType === 'mouse') el.style.cursor = hitFeat(e) ? 'pointer' : 'default';
+    if (down) {
+      const dx = e.clientX - down.x, dy = e.clientY - down.y;
+      if (!down.moved && Math.hypot(dx, dy) > 6) {
+        down.moved = true;
+        if (down.type === 'mouse') { el.setPointerCapture(down.id); host.classList.add('dragging'); }
+        if (mode !== 'walk') stepBack();
+      }
+      if (down.moved && mode === 'walk') {
+        const k = small ? 0.0042 : 0.0022;
+        const d = down.type === 'mouse' ? (Math.abs(dx) > Math.abs(dy) ? dx : dy) : dx;
+        if (down.type === 'mouse' || Math.abs(dx) > Math.abs(dy)) dragOff = down.off + d * k;
+      }
+      return;
+    }
+    if (e.pointerType !== 'mouse') return;
+    const ph = pick(e);
+    el.style.cursor = ph ? 'pointer' : 'grab';
+    const over = mode === 'focus' && ph && ph === focused;
+    pill.classList.toggle('on', over);
+    if (over) { const r = host.getBoundingClientRect(); pill.style.transform = `translate(${e.clientX - r.left}px, ${e.clientY - r.top}px) translate(-50%,-50%)`; }
   });
-  el.addEventListener('pointerleave', () => { mx = my = 0; });
-  el.addEventListener('click', e => { if (hitFeat(e) && cur >= 0) location.href = FEAT[cur].u; });
+  const up = (e) => {
+    if (!down) return;
+    const wasDrag = down.moved; down = null; host.classList.remove('dragging');
+    if (wasDrag) return;
+    const ph = pick(e);
+    if (mode === 'focus' && ph === focused) { location.href = P[ph.userData.idx].u; return; }
+    if (ph) { focusOn(ph); return; }
+    stepBack();
+  };
+  el.addEventListener('pointerup', up);
+  el.addEventListener('pointercancel', () => { down = null; host.classList.remove('dragging'); });
+  el.addEventListener('pointerleave', () => pill.classList.remove('on'));
+
+  /* 箭头按钮 + 键盘 */
+  const snap = (d) => {
+    if (mode !== 'walk') { stepBack(); return; }
+    const t = scrollTh + dragOff;
+    const nt = (Math.round((t - D) / STEP) - d) * STEP + D;
+    dragOff = nt - scrollTh;
+  };
+  host.querySelector('.zh-next').addEventListener('click', () => snap(1));
+  host.querySelector('.zh-prev').addEventListener('click', () => snap(-1));
+  let inView = false;
+  addEventListener('keydown', e => {
+    if (!inView || /input|textarea|select/i.test(e.target.tagName)) return;
+    if (e.key === 'Escape') stepBack();
+    else if (e.key === 'ArrowRight') { snap(1); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft') { snap(-1); e.preventDefault(); }
+  });
+  /* 长廊 / 列表 切换 */
+  host.querySelector('.zh-tog-list').addEventListener('click', () => {
+    const b = document.querySelector('.case-board'); if (b) scrollTo({ top: b.getBoundingClientRect().top + scrollY - 70, behavior: reduce ? 'auto' : 'smooth' });
+  });
+  host.querySelector('.zh-enter').addEventListener('click', (e) => {
+    e.preventDefault(); const b = document.querySelector('.case-board'); if (b) scrollTo({ top: b.getBoundingClientRect().top + scrollY - 70, behavior: reduce ? 'auto' : 'smooth' });
+  });
 
   /* ---------- 尺寸 ---------- */
   const resize = () => {
     const w = stage.clientWidth, h = stage.clientHeight;
-    renderer.setSize(w, h, false); camera.aspect = w / h;
-    narrow = w < 760; camera.fov = narrow ? 72 : 55; camera.updateProjectionMatrix();
-    layoutFeat();
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h; portrait = w < h; small = smallQ.matches;
+    camera.fov = w >= h ? 56 : 70; camera.updateProjectionMatrix();
+    D = portrait && small ? 0.14 + 0.9 * STEP : 0.14;
+    if (mode === 'walk') Object.assign(cur, walkPose());
   };
   new ResizeObserver(resize).observe(stage); resize();
 
-  /* ---------- 相机路线 ---------- */
-  const ease = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-  const clamp01 = (x) => Math.min(1, Math.max(0, x));
-  const camPos = new THREE.Vector3(), camLook = new THREE.Vector3();
-  const tgtPos = new THREE.Vector3(), tgtLook = new THREE.Vector3();
-  const bez = (out, a, b, c, t) => out.set(0, 0, 0).addScaledVector(a, (1 - t) * (1 - t)).addScaledVector(b, 2 * t * (1 - t)).addScaledVector(c, t * t);
-  const K = (() => {
-    const f0 = frameAt(0.08), f1 = frameAt(0), f2 = frameAt(U_STOP), fl = frameAt(U_STOP + 0.05), fa = frameAt(0.2);
-    return {
-      pA: f0.P.clone().addScaledVector(f0.T, -4).addScaledVector(f0.S, 6.5).addScaledVector(UP, 0.4),
-      pE: f1.P.clone().addScaledVector(f1.T, -7).addScaledVector(f1.S, 0.6).addScaledVector(UP, -0.2),
-      pB: f2.P.clone().addScaledVector(f2.S, -0.15).addScaledVector(UP, -0.8),
-      lA: fa.P.clone().addScaledVector(fa.S, -2.5).addScaledVector(UP, -0.5),
-      lE: frameAt(0.1).P.clone(),
-      lB: fl.P.clone().addScaledVector(fl.S, -0.8).addScaledVector(UP, -0.55)
-    };
-  })();
-  const place = (s, outPos, outLook) => {
-    const e = ease(s);
-    bez(outPos, K.pA, K.pE, K.pB, e);
-    bez(outLook, K.lA, K.lE, K.lB, e);
-  };
-  place(0, camPos, camLook);
-
   /* ---------- 动画 ---------- */
-  let visible = false, raf = 0, started = false, last = performance.now();
-  const progress = () => {
-    const r = host.getBoundingClientRect(), total = host.offsetHeight - innerHeight;
-    return total > 0 ? clamp01(-r.top / total) : 0;
-  };
+  const eq4 = t => 1 - Math.pow(1 - t, 4), eq2 = t => 1 - Math.pow(1 - t, 2), eq3 = t => 1 - Math.pow(1 - t, 3), expo = t => t >= 1 ? 1 : 1 - Math.pow(2, -10 * t);
+  let intro = null, visible = false, raf = 0, last = performance.now(), started = false;
   const loop = (now) => {
     const dt = Math.min((now - last) / 1000, 0.05); last = now;
+    // 滚动驱动前行
     const p = progress();
-    const s = clamp01((p - P_IN) / (P_FLY - P_IN));
-    place(s, tgtPos, tgtLook);
-    const k = reduce ? 1 : 1 - Math.pow(0.0015, dt);
-    camPos.lerp(tgtPos, k); camLook.lerp(tgtLook, k);
-    camera.position.copy(camPos).addScaledVector(UP, -my * 0.08);
-    camera.lookAt(camLook.x + mx * 0.6, camLook.y - my * 0.25, camLook.z);
-    // 文字层
-    intro[0].classList.toggle('on', p < P_IN * 0.9);
-    intro[1].classList.toggle('on', p >= P_IN * 0.9 && p < P_FLY - 0.03);
-    const featOn = p >= P_FLY - 0.03;
-    host.classList.toggle('feat-on', featOn);
-    if (featOn) setFeat(Math.min(FEAT.length - 1, Math.floor(clamp01((p - P_FLY) / (1 - P_FLY)) * FEAT.length)));
-    // 地面光与墙面明暗
-    const fv = clamp01((p - P_FLY + 0.04) / 0.06);
-    glow.material.opacity = 0.9 * s; ribbon.material.transparent = true; ribbon.material.opacity = Math.min(1, s * 1.5);
-    mat.color.setScalar(1 - 0.42 * fv);
-    // 精选卡片：淡出 → 换图 → 淡入
-    let target = featOn ? 1 : 0;
-    if (fadeDir < 0) {
-      fade -= dt * (reduce ? 99 : 5);
-      if (fade <= 0) { fade = 0; fadeDir = 1; const want = cur; tex(FEAT[cur].img).then(t => { if (t && want === cur) { photo.material.map = t; photo.material.needsUpdate = true; } }); }
-    } else if (photo.material.map) {
-      fade += (target - fade) * (reduce ? 1 : Math.min(1, dt * 5));
-    }
-    const vis = Math.min(fade, fv);
-    photo.material.opacity = frame.material.opacity = vis;
-    feat.visible = vis > 0.01;
-    photo.position.x = frame.position.x = (1 - vis) * 0.9;
+    scrollTh = D - p * WALK;
+    if (lastP >= 0 && Math.abs(p - lastP) > 0.0005 && mode !== 'walk') stepBack();
+    lastP = p;
+    if (mode === 'walk') {
+      target = scrollTh + dragOff;
+      const k = reduce ? 1 : 1 - Math.exp(-dt / 0.36);
+      cur.th += (target - cur.th) * k;
+      const w = walkPose(); cur.r = w.r; cur.yaw = w.yaw; cur.y = w.y; cur.pitch = w.pitch;
+      if (intro) {
+        const t = Math.min(1, (now - intro) / (reduce ? 1 : 1400)), e = expo(t);
+        cur.r = w.r - 0.35 * (1 - e); apply({ ...cur, th: cur.th + 0.16 * (1 - e) });
+        if (t >= 1) intro = null;
+      } else apply(cur);
+    } else if (mode === 'glide' && glide) {
+      const t = glide.dur ? Math.min(1, (now - glide.t0) / glide.dur) : 1;
+      const a = glide.from, b = glide.to;
+      cur.th = a.th + (b.th - a.th) * eq4(t);
+      cur.yaw = a.yaw + (b.yaw - a.yaw) * eq2(t);
+      const e3 = eq3(t);
+      cur.r = a.r + (b.r - a.r) * e3; cur.y = a.y + (b.y - a.y) * e3; cur.pitch = a.pitch + (b.pitch - a.pitch) * e3;
+      apply(cur);
+      if (t >= 1) { const f = glide.onEnd; glide = null; f && f(); }
+    } else apply(cur);
     renderer.render(scene, camera);
     raf = visible && !document.hidden ? requestAnimationFrame(loop) : 0;
   };
   const wake = () => { if (!raf && visible && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(loop); } };
+  const start = () => {
+    if (started) return; started = true;
+    host.classList.add('ready');
+    intro = performance.now();
+  };
   new IntersectionObserver(es => {
-    visible = es[0].isIntersecting;
-    if (visible && !started) { started = true; loadAtlas(); FEAT.slice(0, 2).forEach(f => tex(f.img)); }
+    visible = es[0].isIntersecting; inView = visible;
+    if (visible) { start(); }
     wake();
-  }, { rootMargin: '300px' }).observe(host);
+  }, { rootMargin: '200px' }).observe(host);
   document.addEventListener('visibilitychange', wake);
-  requestAnimationFrame(() => host.classList.add('ready'));
+  setHint(false);
 }
 </script>
 </body>
