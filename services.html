@@ -482,15 +482,13 @@ footer{background:radial-gradient(120% 130% at 70% 100%,rgba(122,26,20,.55),rgba
   </div>
 </section>
 
-<!-- ======================= 声音胶片（滚动驱动 · 唱针落下，声音实时合成） ======================= -->
+<!-- ======================= 唱机胶片（滚动驱动 · 唱针落下） ======================= -->
 <section class="zq-rille" id="zqRille" aria-label="滚动影片：唱针落下">
   <div class="rl-stage">
     <canvas class="rl-film" role="img" aria-label="唱臂悬停在一张黑胶唱片上方；随着页面滚动，唱针缓缓落下，镜头推近唱针、潜入声槽，再拉远，露出放在灰色背景上的整台黑色唱机。"></canvas>
-    <button class="rl-sound" type="button" aria-pressed="false"><span class="rl-sound-t">声音 关</span><span class="rl-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button>
 
     <div class="rl-say rl-top rl-shade" data-out=".35,.6">
       <h2 class="rl-h"><span class="rl-m"><span>房间里，</span></span><span class="rl-m"><span>最安静的那一刻。</span></span></h2>
-      <button class="rl-line rl-on rl-fade" type="button">打开声音</button>
       <p class="rl-note rl-fade">唱针落下之前。</p>
     </div>
     <div class="rl-say rl-top rl-shade" data-in="1.25,1.5" data-out="1.95,2.15">
@@ -526,15 +524,9 @@ footer{background:radial-gradient(120% 130% at 70% 100%,rgba(122,26,20,.55),rgba
 .rl-fade{opacity:0}
 .rl-mid{background:linear-gradient(180deg,rgba(0,0,0,0) 62%,rgba(0,0,0,.73) 100%)}
 .rl-mid .rl-h{position:absolute;left:0;right:0;bottom:8%;margin:0;text-align:center;padding:0 var(--rpad)}
-.rl-line{position:absolute;left:var(--rpad);bottom:30px;display:inline-block;padding:8px 0 3px;min-height:44px;background:none;border:0;border-bottom:1.5px solid #fff8;color:#fff;font:inherit;font-size:17px;cursor:pointer;transition:border-color .2s}
-.rl-line:hover{border-color:var(--red)}
 .rl-note{position:absolute;right:var(--rpad);bottom:33px;margin:0;font-size:17px;color:#ffffffd9}
 .rl-btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;margin-top:26px;background:var(--red);color:#fff;border:0;border-radius:999px;font:inherit;font-size:18px;cursor:pointer;transition:background .2s}
 .rl-btn:hover{background:#b30f14}
-.rl-sound{position:absolute;z-index:3;top:calc(73px + 14px);right:var(--rpad);display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.18);border-radius:999px;color:#fff;font:inherit;font-size:15px;cursor:pointer}
-.rl-bars{display:flex;align-items:flex-end;gap:3px;height:14px}
-.rl-bars i{display:block;width:2px;height:14px;background:#fff;transform:scaleY(.15);transform-origin:bottom}
-.sound-on .rl-bars i{background:var(--red)}
 .zq-rille button:focus-visible{outline:2px solid #fff;outline-offset:6px}
 @media (max-width:760px),(orientation:portrait){
   .rl-top .rl-h,.rl-top .rl-p,.rl-top .rl-btn{left:20px;max-width:calc(100% - 40px)}
@@ -544,8 +536,6 @@ footer{background:radial-gradient(120% 130% at 70% 100%,rgba(122,26,20,.55),rgba
   .rl-note{display:none}
   .rl-shade,.rl-end{background:linear-gradient(180deg,rgba(0,0,0,.67) 0%,rgba(0,0,0,0) 42%)}
   .rl-mid .rl-h{bottom:11%;padding:0 20px}
-  .rl-sound{top:auto;bottom:24px;right:20px}
-  .rl-line{left:20px;bottom:24px}
 }
 @media (prefers-reduced-motion:reduce){.rl-m>span{will-change:auto}}
 </style>
@@ -771,9 +761,8 @@ footer{background:radial-gradient(120% 130% at 70% 100%,rgba(122,26,20,.55),rgba
 })();
 </script>
 <script id="zq-rille-js">
-/* 业务领域 · 声音胶片（滚动驱动）
-   一段 15 秒的唱机镜头，随页面滚动逐帧播放：唱针落下 → 镜头潜入声槽 → 拉远露出整台唱机。
-   声音全部在浏览器里实时合成（Web Audio，无音频文件），跟随滚动位置变化；访客点“打开声音”后才会发声。 */
+/* 业务领域 · 唱机胶片（滚动驱动，无声音）
+   一段 15 秒的唱机镜头，随页面滚动逐帧播放：唱针落下 → 镜头潜入声槽 → 拉远露出整台唱机。 */
 (function () {
   const host = document.getElementById('zqRille');
   if (!host) return;
@@ -782,7 +771,7 @@ footer{background:radial-gradient(120% 130% at 70% 100%,rgba(122,26,20,.55),rgba
   const cx = cv.getContext('2d');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const phoneQ = matchMedia('(max-width: 760px), (orientation: portrait)');
-  const S_MAX = 6.6, FILM_END = 15, TOUCH = 4.5;
+  const S_MAX = 6.6;
 
   /* ---------- 帧序列 ---------- */
   const BASE = 'https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/';
@@ -971,187 +960,7 @@ footer{background:radial-gradient(120% 130% at 70% 100%,rgba(122,26,20,.55),rgba
   };
   host.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => jumpTo(+b.dataset.jump)));
 
-  /* ======================= 声音（全部实时合成） ======================= */
-  const A = { on: false, ready: false };
-  const soundBtn = host.querySelector('.rl-sound');
-  const soundTxt = soundBtn.querySelector('.rl-sound-t');
-  const bars = [...soundBtn.querySelectorAll('.rl-bars i')];
-  const onBtn = host.querySelector('.rl-on');
-  const rng = (seed) => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-
-  const makeCrackle = (ac) => {
-    const sr = ac.sampleRate, len = Math.floor(sr * 9), b = ac.createBuffer(2, len, sr);
-    const L = b.getChannelData(0), R = b.getChannelData(1), r = rng(20241226);
-    let lp = 0;
-    for (let i = 0; i < len; i++) { lp += (r() * 2 - 1 - lp) * .08; L[i] = R[i] = lp * .02; }
-    for (let k = 0; k < 210; k++) {
-      const big = r() < .06, at = Math.floor(r() * len), pan = r();
-      const amp = big ? .45 + r() * .45 : .05 + r() * .22;
-      const n = Math.floor(sr * (big ? .002 + r() * .004 : .0003 + r() * .0012));
-      for (let j = 0; j < n * 4; j++) {
-        const v = (r() * 2 - 1) * amp * Math.exp(-j / n), p = (at + j) % len;
-        L[p] += v * (1 - pan); R[p] += v * pan;
-      }
-    }
-    return b;
-  };
-  const makeIR = (ac, sec) => {
-    const sr = ac.sampleRate, len = Math.floor(sr * sec), b = ac.createBuffer(2, len, sr), r = rng(77);
-    for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (r() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
-    return b;
-  };
-
-  /* 曲子：74 bpm，8 小节，轻微摇摆；离线渲染两遍，保留第二遍（循环自带尾音） */
-  const renderTune = async () => {
-    const SR = 44100, BEAT = 60 / 74, BAR = BEAT * 4, LOOP = BAR * 8;
-    const oc = new OfflineAudioContext(2, Math.ceil(SR * LOOP * 2), SR);
-    const bus = oc.createGain(); bus.gain.value = .9;
-    const sat = oc.createWaveShaper(); const curve = new Float32Array(1024);
-    for (let i = 0; i < 1024; i++) { const x = i / 511.5 - 1; curve[i] = Math.tanh(1.6 * x) / Math.tanh(1.6); }
-    sat.curve = curve;
-    const lp = oc.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 8500;
-    bus.connect(sat); sat.connect(lp); lp.connect(oc.destination);
-    const noise = oc.createBuffer(1, SR, SR); { const d = noise.getChannelData(0), r = rng(5); for (let i = 0; i < SR; i++) d[i] = r() * 2 - 1; }
-    const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
-    const at = (pass, bar, beat) => {
-      const fl = Math.floor(beat), fr = beat - fl;
-      return pass * LOOP + bar * BAR + (fl + (fr === .5 ? .62 : fr)) * BEAT;
-    };
-    const ep = (t, m, vel, dur) => {               // 电钢琴：正弦载波 + 快速衰减的调频，带钟声般的起音
-      const f = hz(m), car = oc.createOscillator(), mod = oc.createOscillator(), mg = oc.createGain(), g = oc.createGain(), p = oc.createStereoPanner();
-      car.frequency.value = f; mod.frequency.value = m > 74 ? f * 2 : f;
-      mg.gain.setValueAtTime(f * 2.4, t); mg.gain.exponentialRampToValueAtTime(f * .12, t + .4);
-      mod.connect(mg); mg.connect(car.frequency);
-      const end = t + dur + .45;
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vel, t + .006);
-      g.gain.exponentialRampToValueAtTime(vel * .35, t + Math.min(dur, 1.2));
-      g.gain.setTargetAtTime(0, t + dur, .14);
-      p.pan.value = Math.max(-.6, Math.min(.6, (m - 64) / 22));
-      car.connect(g); g.connect(p); p.connect(bus);
-      car.start(t); mod.start(t); car.stop(end); mod.stop(end);
-    };
-    const bass = (t, m, dur) => {
-      const o = oc.createOscillator(), f = oc.createBiquadFilter(), g = oc.createGain();
-      o.type = 'triangle'; o.frequency.value = hz(m); f.type = 'lowpass'; f.frequency.value = 420;
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.42, t + .01);
-      g.gain.setTargetAtTime(.25, t + .05, .2); g.gain.setTargetAtTime(0, t + dur, .06);
-      o.connect(f); f.connect(g); g.connect(bus); o.start(t); o.stop(t + dur + .4);
-    };
-    const kick = (t) => {
-      const o = oc.createOscillator(), g = oc.createGain();
-      o.frequency.setValueAtTime(105, t); o.frequency.exponentialRampToValueAtTime(46, t + .12);
-      g.gain.setValueAtTime(.5, t); g.gain.exponentialRampToValueAtTime(.001, t + .32);
-      o.connect(g); g.connect(bus); o.start(t); o.stop(t + .35);
-    };
-    const hiss = (t, freq, q, type, vel, dec) => {
-      const s = oc.createBufferSource(), f = oc.createBiquadFilter(), g = oc.createGain();
-      s.buffer = noise; f.type = type; f.frequency.value = freq; f.Q.value = q;
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vel, t + .008); g.gain.exponentialRampToValueAtTime(.0008, t + dec);
-      s.connect(f); f.connect(g); g.connect(bus); s.start(t, (t * 7.31) % .8); s.stop(t + dec + .02);
-    };
-    const CH = [[41, [57, 60, 64, 67]], [40, [55, 59, 62, 67]], [38, [53, 57, 60, 64]], [36, [52, 55, 59, 62]],
-                [41, [57, 60, 64, 69]], [43, [53, 57, 59, 64]], [40, [55, 59, 62, 66]], [45, [55, 60, 61, 64]]];
-    const MEL = [[0, 2.5, 76, 1], [0, 3.5, 79, 1.5], [1, 1.5, 74, 2], [2, .5, 72, 1], [2, 1.5, 76, 1], [2, 2.5, 77, 2], [3, 2, 74, 2.5],
-                 [4, 1.5, 81, 1], [4, 2.5, 79, 1], [4, 3.5, 76, 1.5], [5, 1.5, 77, 2], [6, .5, 74, 1], [6, 1.5, 78, 1.5], [7, 0, 76, 3]];
-    for (let pass = 0; pass < 2; pass++) {
-      CH.forEach(([root, notes], bar) => {
-        notes.forEach((m, k) => ep(at(pass, bar, 0) + k * .013, m, .16, BEAT * 2.4));
-        notes.forEach((m, k) => ep(at(pass, bar, 2.5) + k * .013, m, .085, BEAT * 1.2));
-        bass(at(pass, bar, 0), root, BEAT * 2.2); bass(at(pass, bar, 2.5), root, BEAT * .3); bass(at(pass, bar, 3), root, BEAT * .85);
-        kick(at(pass, bar, 0)); kick(at(pass, bar, 2.5));
-        hiss(at(pass, bar, 1), 2600, .8, 'bandpass', .11, .22); hiss(at(pass, bar, 3), 2600, .8, 'bandpass', .11, .22);
-        for (let e = 0; e < 8; e++) hiss(at(pass, bar, e / 2), 7500, .7, 'highpass', e % 2 ? .028 : .04, .035);
-      });
-      MEL.forEach(([bar, beat, m, len]) => ep(at(pass, bar, beat), m, .2, BEAT * len));
-    }
-    const full = await oc.startRendering();
-    const loopLen = Math.floor(SR * LOOP), out = new AudioBuffer({ numberOfChannels: 2, length: loopLen, sampleRate: SR });
-    for (let c = 0; c < 2; c++) out.copyToChannel(full.getChannelData(c).subarray(loopLen, loopLen * 2), c);
-    return out;
-  };
-
-  const initAudio = () => {
-    const ac = new (window.AudioContext || window.webkitAudioContext)();
-    const master = ac.createGain(); master.gain.value = 0;
-    const comp = ac.createDynamicsCompressor(); comp.threshold.value = -8; comp.ratio.value = 8;
-    const an = ac.createAnalyser(); an.fftSize = 64; an.smoothingTimeConstant = .7;
-    master.connect(comp); comp.connect(an); an.connect(ac.destination);
-    const hum = ac.createGain(); hum.gain.value = 0; hum.connect(master);
-    [[50, 1], [100, .5], [150, .16]].forEach(([f, l]) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; g.gain.value = l; o.connect(g); g.connect(hum); o.start(); });
-    const crack = ac.createGain(); crack.gain.value = 0; crack.connect(master);
-    const cs = ac.createBufferSource(); cs.buffer = makeCrackle(ac); cs.loop = true; cs.connect(crack); cs.start();
-    const tone = ac.createBiquadFilter(); tone.type = 'lowpass'; tone.Q.value = .4; tone.frequency.value = 380;
-    const music = ac.createGain(); music.gain.value = 0;
-    const send = ac.createGain(); send.gain.value = 0;
-    const rev = ac.createConvolver(); rev.buffer = makeIR(ac, 3.2);
-    tone.connect(music); music.connect(master); music.connect(send); send.connect(rev); rev.connect(master);
-    Object.assign(A, { ac, master, an, hum, crack, tone, music, send, bins: new Uint8Array(32) });
-    renderTune().then(buf => {
-      const src = ac.createBufferSource(); src.buffer = buf; src.loop = true; src.connect(tone); src.start();
-      A.ready = true;
-    }).catch(() => {});
-  };
-  const thump = (landing) => {
-    const { ac, master } = A, t = ac.currentTime;
-    const o = ac.createOscillator(), g = ac.createGain();
-    o.frequency.setValueAtTime(landing ? 120 : 80, t); o.frequency.exponentialRampToValueAtTime(38, t + .14);
-    g.gain.setValueAtTime(landing ? .9 : .45, t); g.gain.exponentialRampToValueAtTime(.001, t + .28);
-    o.connect(g); g.connect(master); o.start(t); o.stop(t + .3);
-    const len = Math.floor(ac.sampleRate * .06), b = ac.createBuffer(1, len, ac.sampleRate), d = b.getChannelData(0), r = rng(landing ? 3 : 4);
-    for (let i = 0; i < len; i++) d[i] = (r() * 2 - 1) * Math.exp(-i / (len / 6));
-    const n = ac.createBufferSource(), ng = ac.createGain(); n.buffer = b; ng.gain.value = landing ? .35 : .18;
-    n.connect(ng); ng.connect(master); n.start(t);
-  };
-  const MUSIC = linear([[4.5, 0], [5.4, .5], [6.9, 1], [10.2, 1], [11.8, .72], [13, .66], [15, .5]]);
-  const TONE = linear([[4.5, 380], [5.4, 900], [6.9, 15000], [10.2, 15000], [11.8, 7000], [15, 5200]]);
-  const SEND = linear([[5.4, 0], [7.2, .34], [10, .34], [11.8, .06], [15, .03]]);
-  let lastT = 0, inView = false;
-  const mix = (t) => {
-    if (!A.ac) return;
-    const now = A.ac.currentTime, down = t >= TOUCH, k = .05;
-    if (A.on && (lastT < TOUCH) !== (t < TOUCH)) thump(down);
-    A.hum.gain.setTargetAtTime(down ? .012 : .03, now, k);
-    A.crack.gain.setTargetAtTime(down ? (t < 6 ? .55 : t < 7 ? .55 - .25 * (t - 6) : .3) : 0, now, k);
-    A.music.gain.setTargetAtTime(down ? MUSIC(t) : 0, now, k);
-    A.tone.frequency.setTargetAtTime(down ? TONE(t) : 380, now, k);
-    A.send.gain.setTargetAtTime(down ? SEND(t) : 0, now, k);
-    A.master.gain.setTargetAtTime(A.on && inView ? .85 : 0, now, .08);
-  };
-  const paintBars = () => {
-    if (A.on && A.an) {
-      A.an.getByteFrequencyData(A.bins);
-      [1, 2, 4, 7, 12].forEach((b, i) => { bars[i].style.transform = `scaleY(${Math.max(.15, A.bins[b] / 235).toFixed(3)})`; });
-    }
-  };
-  const setSound = (on) => {
-    if (on && !A.ac) initAudio();
-    A.on = on;
-    host.classList.toggle('sound-on', on);
-    soundBtn.setAttribute('aria-pressed', String(on));
-    soundTxt.textContent = on ? '声音 开' : '声音 关';
-    if (onBtn) onBtn.textContent = on ? '声音已开启，向下滚动' : '打开声音';
-    if (!on) bars.forEach(b => { b.style.transform = ''; });
-    const { ac } = A; if (!ac) return;
-    const now = ac.currentTime;
-    if (on) {
-      ac.resume();
-      A.master.gain.cancelScheduledValues(now); A.master.gain.setValueAtTime(A.master.gain.value, now);
-      A.master.gain.linearRampToValueAtTime(inView ? .85 : 0, now + .25);
-      lastT = sToT(s); mix(lastT);
-    } else {
-      A.master.gain.cancelScheduledValues(now); A.master.gain.setValueAtTime(A.master.gain.value, now);
-      A.master.gain.linearRampToValueAtTime(0, now + .25);
-      setTimeout(() => { if (!A.on) ac.suspend(); }, 320);
-    }
-    wake();
-  };
-  soundBtn.addEventListener('click', () => setSound(!A.on));
-  if (onBtn) onBtn.addEventListener('click', () => setSound(!A.on));
-  document.addEventListener('visibilitychange', () => {
-    if (!A.ac) return;
-    if (document.hidden) A.ac.suspend(); else if (A.on) A.ac.resume();
-    wake();
-  });
+  let inView = false;
 
   /* ---------- 主循环 ---------- */
   let raf = 0, last = performance.now(), drawnS = -1;
@@ -1162,15 +971,12 @@ footer{background:radial-gradient(120% 130% at 70% 100%,rgba(122,26,20,.55),rgba
     else { s += (goal - s) * (1 - Math.exp(-dt / .1)); if (Math.abs(goal - s) < .0003) s = goal; }
     const t = sToT(s);
     if (dirty || s !== drawnS) { draw(t); paintSays(s); drawnS = s; dirty = false; }
-    if (A.on) { mix(t); paintBars(); }
-    lastT = t;
     raf = !document.hidden && (inView || s !== goal || dirty) ? requestAnimationFrame(loop) : 0;
   };
   function wake() { if (!raf && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(loop); } }
   new IntersectionObserver(es => { if (es[0].isIntersecting) startLoading(); }, { rootMargin: '150% 0px' }).observe(host);
   new IntersectionObserver(es => {
     inView = es[0].isIntersecting;
-    if (A.ac) A.master.gain.setTargetAtTime(A.on && inView ? .85 : 0, A.ac.currentTime, .08);
     wake();
   }).observe(host);
   addEventListener('scroll', wake, { passive: true });
