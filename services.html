@@ -918,8 +918,9 @@ footer{background:radial-gradient(120% 130% at 70% 100%,rgba(122,26,20,.55),rgba
   const easeOut = (x) => 1 - Math.pow(1 - x, 3);
   const c01 = (x) => Math.min(1, Math.max(0, x));
   const SAYS = [...host.querySelectorAll('.rl-say')].map(el => {
-    const [a, b] = (el.dataset.in || '').split(',').map(Number);
-    const [c, d] = (el.dataset.out || '').split(',').map(Number);
+    const pr = (v) => v ? v.split(',').map(Number) : [NaN, NaN];
+    const [a, b] = pr(el.dataset.in);
+    const [c, d] = pr(el.dataset.out);
     return { el, a, b, c, d, lines: [...el.querySelectorAll('.rl-m > span')], fades: [...el.querySelectorAll('.rl-fade')], last: '' };
   });
   const paintSays = (s) => {
