@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>成功案例2 | 众擎演艺科技</title>
+<link rel="icon" href="images/logo.png">
+<meta name="description" content="江西众擎演艺科技发展有限责任公司：剧场、文化中心、体育场馆、会议室的音响、灯光、视频与舞台机械系统集成。">
+<style>
+/* ================================================================
+   众擎演艺科技 · 首页框架
+   - 颜色、字体、间距都在 :root 里，改这里即可全站生效
+   - 所有图片位置都是 .media 占位框：在里面放 <img src="..."> 就会自动替换占位
+   ================================================================ */
+:root{
+  --bg:#151110;            /* 主背景：暖调近黑 */
+  --bg-2:#1e1715;          /* 次级背景 */
+  --panel:#261d1a;         /* 卡片 / 面板 */
+  --line:rgba(255,255,255,.12);
+  --line-strong:rgba(255,255,255,.28);
+  --text:#f4ece2;
+  --text-dim:#c4b4a8;
+  --gold:#db6457;          /* 强调色：日落橙红 */
+  --gold-hi:#e88a7e;
+  --signal:#7ed38a;        /* 状态灯绿色 */
+  --radius:4px;
+  --pad:clamp(20px,4vw,56px);
+  --font:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{padding:0 var(--pad);max-width:1600px;margin:0 auto}
+.mono{font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase}
+
+/* ---------- 通用组件 ---------- */
+.tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;
+  padding:6px 10px;border:1px solid var(--line-strong);color:var(--text-dim);position:relative}
+.tag::before{content:"";width:6px;height:6px;background:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;font-size:15px;
+  border:1px solid var(--line-strong);transition:.25s;white-space:nowrap}
+.btn:hover{border-color:var(--gold);color:var(--gold-hi)}
+.btn.solid{background:var(--gold);border-color:var(--gold);color:#121212;font-weight:600}
+.btn.solid:hover{background:var(--gold-hi);color:#121212}
+.btn .arrow{transition:transform .25s}
+.btn:hover .arrow{transform:translateX(4px)}
+
+/* 四角括号框：工业仪表感 */
+.brackets{position:relative}
+.brackets::before,.brackets::after{content:"";position:absolute;width:14px;height:14px;pointer-events:none;border-color:var(--gold)}
+.brackets::before{top:-1px;left:-1px;border-top:1px solid;border-left:1px solid}
+.brackets::after{bottom:-1px;right:-1px;border-bottom:1px solid;border-right:1px solid}
+
+/* 图片占位：放入 <img> 后自动覆盖 */
+.media{position:relative;overflow:hidden;background:
+  repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 2px,transparent 2px 14px),
+  linear-gradient(160deg,#262626,#141414);}
+.media::after{content:attr(data-label);position:absolute;left:12px;bottom:10px;font-family:var(--mono);font-size:11px;
+  letter-spacing:.08em;color:rgba(245,243,240,.45);pointer-events:none}
+.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:transform .8s ease}
+.media:hover img{transform:scale(1.04)}
+
+.section{padding:clamp(80px,12vw,160px) 0}
+.eyebrow{margin-bottom:22px}
+h2.title{font-size:clamp(32px,4.6vw,64px);font-weight:500;line-height:1.15;letter-spacing:-.01em}
+.lead{color:var(--text-dim);max-width:560px;margin-top:18px;font-size:16px}
+.head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:56px}
+
+/* 进场动画 */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- 导航栏 ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(14,14,14,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:.06em}
+.logo-mark{width:34px;height:34px;display:block;flex:none}
+.logo-mark img{width:100%;height:100%;display:block}
+.logo small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:var(--text-dim);font-weight:400}
+.nav-links{display:flex;gap:40px;font-size:16px;margin-left:auto;margin-right:36px}
+.nav-links a{position:relative;color:var(--text-dim);transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--text)}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;height:1px;width:0;background:var(--gold);transition:width .25s}
+.nav-links a:hover::after{width:100%}
+.nav-cta{display:flex;align-items:center;gap:14px}
+.nav-cta .btn{padding:10px 18px;font-size:14px}
+.menu-btn{display:none;font-family:var(--mono);font-size:13px;letter-spacing:.1em}
+
+/* 移动端全屏菜单 */
+.mobile-menu{position:fixed;inset:0;z-index:49;background:var(--bg);display:flex;flex-direction:column;justify-content:center;
+  padding:0 var(--pad);clip-path:circle(0 at calc(100% - 40px) 36px);transition:clip-path .6s cubic-bezier(.7,0,.2,1)}
+.mobile-menu.open{clip-path:circle(150% at calc(100% - 40px) 36px)}
+.mobile-menu a{font-size:34px;padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+.mobile-menu a span{font-family:var(--mono);font-size:12px;color:var(--text-dim)}
+
+/* ---------- Hero：探照灯交互 ---------- */
+/* 页面整体是暗的，鼠标所在位置会亮起一圈，露出下面的照片 */
+.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden;background:#0b0b0b;cursor:none}
+.hero a,.hero button{cursor:pointer}
+/* 照片层：用 mask 只露出光圈里的部分。--x/--y/--r 由脚本实时更新 */
+.spot-img{position:absolute;inset:0;background:center/cover no-repeat;
+  -webkit-mask-image:radial-gradient(circle var(--r,260px) at var(--x,62%) var(--y,52%),#000 0%,#000 55%,rgba(0,0,0,.35) 78%,transparent 100%);
+          mask-image:radial-gradient(circle var(--r,260px) at var(--x,62%) var(--y,52%),#000 0%,#000 55%,rgba(0,0,0,.35) 78%,transparent 100%)}
+/* 光圈外缘的暖色辉光 */
+.spot-glow{position:absolute;left:0;top:0;width:calc(var(--r,260px)*2.3);height:calc(var(--r,260px)*2.3);border-radius:50%;pointer-events:none;
+  transform:translate(calc(var(--px,62vw) - 50%),calc(var(--py,52vh) - 50%));
+  background:radial-gradient(circle,rgba(176,42,32,0) 38%,rgba(176,42,32,.16) 46%,rgba(176,42,32,.06) 58%,transparent 68%);
+  mix-blend-mode:screen;transition:width .5s cubic-bezier(.2,.7,.2,1),height .5s cubic-bezier(.2,.7,.2,1)}
+/* 跟随鼠标的小标签 */
+.spot-label{position:absolute;left:0;top:0;pointer-events:none;font-family:var(--mono);font-size:12px;letter-spacing:.14em;
+  color:rgba(255,255,255,.88);padding:6px 10px;white-space:nowrap;transform:translate(calc(var(--px,62vw) - 50%),calc(var(--py,52vh) - 50%));
+  transition:opacity .3s}
+.spot-label::before,.spot-label::after{content:"";position:absolute;width:6px;height:6px;border-color:rgba(255,255,255,.85)}
+.spot-label::before{left:0;top:0;border-top:1px solid;border-left:1px solid}
+.spot-label::after{right:0;bottom:0;border-bottom:1px solid;border-right:1px solid}
+.hero.on-ui .spot-label{opacity:0}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(10,10,10,.85) 0%,rgba(10,10,10,0) 40%)}
+.hero-content{position:relative;z-index:2;width:100%;padding-bottom:clamp(48px,8vh,96px);pointer-events:none}
+.hero-content a{pointer-events:auto}
+.status{position:absolute;right:var(--pad);top:120px;z-index:2;font-family:var(--mono);font-size:13px;letter-spacing:.14em;
+  display:grid;grid-template-columns:auto auto auto;gap:14px 26px;align-items:center}
+.status .k{color:var(--text)}
+.status .dot{width:9px;height:6px;background:var(--signal);box-shadow:0 0 8px rgba(126,211,138,.7);animation:blink 2.4s infinite}
+.status .v{color:var(--text)}
+.status .dot.d2{animation-delay:.6s}.status .dot.d3{animation-delay:1.2s}.status .dot.d4{animation-delay:1.8s}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+.hero h1{font-size:clamp(40px,5.6vw,92px);font-weight:500;line-height:1.08;letter-spacing:-.02em}
+.hero p{color:var(--text-dim);font-size:clamp(15px,1.25vw,19px);max-width:620px;margin:22px 0 36px}
+.hero-actions{display:flex;gap:18px;flex-wrap:wrap}
+.btn.dark{background:#242424;border-color:var(--line-strong)}
+.btn.light{background:#b3b3b3;border-color:#d6d6d6;color:#121212}
+.btn.light:hover{background:#d6d6d6;color:#121212}
+.btn.lg{padding:16px 44px;font-size:17px}
+.scroll-hint{position:absolute;right:var(--pad);bottom:clamp(48px,8vh,96px);z-index:2;font-family:var(--mono);font-size:11px;
+  letter-spacing:.2em;color:var(--text-dim);writing-mode:vertical-rl;display:flex;align-items:center;gap:12px}
+.scroll-hint::after{content:"";width:1px;height:60px;background:linear-gradient(var(--gold),transparent);animation:drip 2s infinite}
+@keyframes drip{from{transform:scaleY(0);transform-origin:top}to{transform:scaleY(1);transform-origin:top}}
+
+/* ---------- 品牌跑马灯 ---------- */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:26px 0;background:var(--bg-2)}
+.marquee-track{display:flex;gap:64px;width:max-content;animation:scroll 40s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{font-family:var(--mono);font-size:15px;letter-spacing:.14em;color:var(--text-dim);white-space:nowrap;
+  display:flex;align-items:center;gap:64px}
+.marquee-track span::after{content:"✦";color:var(--gold);font-size:10px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.marquee-track{align-items:center;gap:72px}
+.brand{display:block;flex:none;height:32px;width:calc(var(--w)*1px);opacity:.6;transition:opacity .3s;
+  background:url('images/brands.webp') 0 calc(var(--i)*-32px)/128px auto no-repeat}
+.brand:hover{opacity:1}
+
+/* ---------- 应用场景：滚动驱动手风琴 ---------- */
+.scenes{position:relative}
+.scenes-scroller{height:420vh}      /* 滚动距离：越大展开越慢 */
+.scenes-sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center}
+.scenes-grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,5vw,80px);width:100%;align-items:center}
+.scenes-progress{margin-top:40px;font-family:var(--mono);font-size:13px;color:var(--text-dim);display:flex;align-items:center;gap:14px}
+.scenes-progress .bar{flex:0 0 160px;height:1px;background:var(--line-strong);position:relative}
+.scenes-progress .bar i{position:absolute;left:0;top:0;height:1px;background:var(--gold);width:0;transition:width .3s}
+.acc{border:1px solid var(--line-strong);background:var(--panel)}
+.acc-item{border-bottom:1px solid var(--line)}
+.acc-item:last-child{border-bottom:0}
+.acc-head{display:flex;justify-content:space-between;align-items:center;width:100%;padding:18px 22px;font-size:clamp(17px,1.5vw,21px);text-align:left;transition:color .3s}
+.acc-head .no{font-family:var(--mono);font-size:12px;color:var(--text-dim);margin-right:16px}
+.acc-head .plus{font-family:var(--mono);transition:transform .4s;color:var(--text-dim)}
+.acc-item.active .acc-head{color:var(--gold-hi)}
+.acc-item.active .plus{transform:rotate(45deg);color:var(--gold)}
+.acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.2,.7,.2,1)}
+.acc-item.active .acc-body{grid-template-rows:1fr}
+.acc-body>div{overflow:hidden}
+.acc-inner{display:grid;grid-template-columns:200px 1fr;gap:22px;padding:4px 22px 24px;align-items:end}
+.acc-inner .media{aspect-ratio:1}
+.acc-inner p{color:var(--text-dim);font-size:15px}
+.acc-inner p a{display:inline-block;margin-top:12px;color:var(--gold);font-size:14px}
+
+/* ---------- 业务领域：三卡片 ---------- */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.svc{background:var(--bg);padding:clamp(26px,2.6vw,40px);display:flex;flex-direction:column;gap:22px;min-height:520px;transition:background .3s;position:relative}
+.svc:hover{background:var(--bg-2)}
+.svc-top{display:flex;justify-content:space-between;align-items:flex-start}
+.svc .idx{font-family:var(--mono);font-size:48px;color:var(--gold);line-height:1;font-weight:300}
+.svc .media{aspect-ratio:16/10}
+.svc h3{font-size:24px;font-weight:500}
+.svc p{color:var(--text-dim);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.chips span{font-size:13px;padding:6px 12px;border:1px solid var(--line-strong);color:var(--text-dim);transition:.2s}
+.svc:hover .chips span{border-color:rgba(176,42,32,.5);color:var(--text)}
+
+/* ---------- 案例画廊 ---------- */
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(90px,9vw,140px);gap:10px}
+.g{position:relative}
+.g .media{position:absolute;inset:0}
+.g .cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:16px;background:linear-gradient(transparent,rgba(8,8,8,.85));
+  opacity:0;transform:translateY(8px);transition:.35s}
+.g:hover .cap{opacity:1;transform:none}
+.g .cap b{display:block;font-weight:500;font-size:15px}
+.g .cap span{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.08em}
+.g1{grid-column:1/8;grid-row:span 4}.g2{grid-column:8/13;grid-row:span 2}.g3{grid-column:8/13;grid-row:span 2}
+.g4{grid-column:1/4;grid-row:span 2}.g5{grid-column:4/7;grid-row:span 2}.g6{grid-column:7/13;grid-row:span 3}
+.g7{grid-column:1/7;grid-row:span 3}.g8{grid-column:7/10;grid-row:span 2}.g9{grid-column:10/13;grid-row:span 2}
+
+/* ---------- 精选案例轮播 ---------- */
+.feature{border:1px solid var(--line-strong);display:grid;grid-template-columns:1.25fr 1fr;min-height:560px;background:var(--bg-2)}
+.feature-media{position:relative;overflow:hidden}
+.slide-img{position:absolute;inset:0;opacity:0;transition:opacity .8s}
+.slide-img.on{opacity:1}
+.slide-img .media{position:absolute;inset:0}
+.feature-info{padding:clamp(28px,3.4vw,56px);display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.feature-info .counter{font-family:var(--mono);font-size:13px;color:var(--text-dim);display:flex;justify-content:space-between;align-items:center}
+.feature-info .counter b{color:var(--gold);font-weight:400;font-size:15px}
+.slide-txt{display:none;margin-top:auto}
+.slide-txt.on{display:block;animation:fadeUp .7s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.slide-txt .loc{font-family:var(--mono);font-size:12px;color:var(--gold);letter-spacing:.08em}
+.slide-txt h3{font-size:clamp(24px,2.4vw,34px);font-weight:500;line-height:1.3;margin:14px 0 16px}
+.slide-txt p{color:var(--text-dim);font-size:15px}
+.slide-txt .chips{margin-top:22px}
+.slide-ctrl{display:flex;gap:10px;margin-top:36px}
+.slide-ctrl button{width:52px;height:52px;border:1px solid var(--line-strong);font-size:18px;transition:.2s}
+.slide-ctrl button:hover{border-color:var(--gold);color:var(--gold)}
+.slide-ctrl .view{margin-left:auto}
+
+/* ---------- 资质 + 数字 ---------- */
+.trust{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.trust div{padding:40px 28px;border-right:1px solid var(--line)}
+.trust div:last-child{border-right:0}
+.trust b{font-size:clamp(36px,4vw,60px);font-weight:400;display:block;line-height:1;color:var(--text)}
+.trust b sup{font-size:.4em;color:var(--gold);margin-left:4px}
+.trust span{display:block;margin-top:14px;color:var(--text-dim);font-size:14px}
+.certs{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
+.certs span{font-size:14px;padding:10px 16px;background:var(--panel);border-left:2px solid var(--gold)}
+
+/* ---------- FAQ ---------- */
+.faq-grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,5vw,80px)}
+.faq .acc-head{padding:22px 24px}
+.faq .acc-body p{padding:0 24px 24px;color:var(--text-dim);font-size:15px}
+
+/* ---------- CTA + 页脚 ---------- */
+.cta{text-align:center;padding:clamp(90px,12vw,150px) 0 clamp(60px,8vw,100px)}
+.cta h2{font-size:clamp(34px,5.6vw,84px);font-weight:500;line-height:1.1}
+.cta p{color:var(--text-dim);margin:22px auto 36px;max-width:520px}
+.cta .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+footer{position:relative;overflow:hidden;border-top:1px solid var(--line);
+  background:radial-gradient(90% 120% at 70% 100%,rgba(176,42,32,.45),rgba(176,42,32,.12) 40%,transparent 70%),var(--bg)}
+.foot-top{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:40px;padding:70px 0 40px}
+.foot-top h4{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--text-dim);font-weight:400;margin-bottom:18px}
+.foot-top li{list-style:none;margin-bottom:10px;font-size:15px}
+.foot-top li a:hover{color:var(--gold-hi)}
+.foot-top .about p{color:var(--text-dim);font-size:14px;max-width:360px;margin-top:16px}
+.copy-btn{text-align:left;transition:color .2s}
+.copy-btn:hover{color:var(--gold-hi)}
+.copy-btn em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--signal);margin-left:8px;opacity:0;transition:opacity .2s}
+.copy-btn.copied em{opacity:1}
+.wordmark{font-weight:600;font-size:clamp(80px,17vw,280px);line-height:.8;letter-spacing:-.04em;white-space:nowrap;
+  background:linear-gradient(to bottom,rgba(245,243,240,.9),rgba(245,243,240,.05));-webkit-background-clip:text;background-clip:text;color:transparent;
+  transform:translateY(12%);user-select:none}
+.foot-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:22px 0;border-top:1px solid var(--line);
+  font-size:13px;color:var(--text-dim);position:relative;z-index:2;background:rgba(14,14,14,.5)}
+.to-top:hover{color:var(--gold-hi)}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1080px){
+  .nav-links,.nav-cta .btn{display:none}
+  .menu-btn{display:block}
+  .services{grid-template-columns:1fr}
+  .svc{min-height:auto}
+  .feature{grid-template-columns:1fr}
+  .feature-media{aspect-ratio:16/10}
+  .feature-info{border-left:0;border-top:1px solid var(--line)}
+  .trust{grid-template-columns:repeat(2,1fr)}
+  .trust div:nth-child(2){border-right:0}
+  .trust div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .foot-top{grid-template-columns:1fr 1fr}
+}
+@media (max-width:820px){
+  .status{display:none}
+  .hero{cursor:auto}
+  .spot-label{display:none}
+  .scroll-hint{display:none}
+  /* 移动端：手风琴改为点击展开，不做滚动驱动 */
+  .scenes-scroller{height:auto}
+  .scenes-sticky{position:static;height:auto;padding:100px 0}
+  .scenes-grid,.faq-grid{grid-template-columns:1fr}
+  .scenes-progress{display:none}
+  .acc-inner{grid-template-columns:1fr}
+  .acc-inner .media{aspect-ratio:16/10}
+  .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px}
+  .gallery .g{grid-column:auto!important;grid-row:span 1!important}
+  .gallery .g1,.gallery .g6{grid-column:1/-1!important;grid-row:span 2!important}
+  .g .cap{opacity:1;transform:none}
+  .foot-top{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+
+/* ---------- 多页面结构 ---------- */
+.home{height:100vh;min-height:620px;display:flex;flex-direction:column}
+.home .hero{min-height:0;flex:1}
+.home .hero-content{padding-bottom:clamp(28px,5vh,64px)}
+.home .marquee{flex:none}
+.page-hero{padding:clamp(140px,18vh,200px) 0 clamp(40px,6vw,72px);border-bottom:1px solid var(--line);
+  background:radial-gradient(70% 120% at 80% 0%,rgba(176,42,32,.16),transparent 60%)}
+.page-hero h1{font-size:clamp(40px,6vw,88px);font-weight:500;line-height:1.08;letter-spacing:-.02em;margin-top:22px}
+.page-hero p{color:var(--text-dim);max-width:640px;margin-top:20px;font-size:17px}
+.crumb{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--text-dim);margin-top:28px}
+.crumb a:hover{color:var(--gold-hi)}
+.brand-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.brand-cell{background:var(--bg);height:128px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:background .3s}
+.brand-cell:hover{background:var(--bg-2)}
+.brand-cell .brand{opacity:.8}
+.brand-cell:hover .brand{opacity:1}
+.brand-cell span{font-size:12px;color:var(--text-dim)}
+.contact-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:56px;text-align:left}
+.contact-cards div{background:var(--bg);padding:28px}
+.contact-cards h4{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--gold);font-weight:400;margin-bottom:12px}
+.contact-cards p{margin:0!important;color:var(--text)!important;font-size:16px}
+@media (max-width:900px){.contact-cards{grid-template-columns:1fr 1fr}}
+@media (max-width:820px){.home{height:auto;min-height:100vh}.home .hero{min-height:calc(100vh - 86px)}}
+
+/* ---------- 橙红渐变主题 ---------- */
+.btn.pill{background:#fff;color:#3e0d0b;border:0;border-radius:40px;padding:6px 6px 6px 22px;font-weight:700;gap:12px}
+.btn.pill i{width:34px;height:34px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-style:normal;transition:background .25s}
+.btn.pill:hover{color:#3e0d0b;background:#fff}
+.btn.pill:hover i{background:var(--gold-hi)}
+.nav-cta .btn.pill{padding:5px 5px 5px 20px}
+.page-hero{background:radial-gradient(60% 90% at 12% 0%,rgba(176,42,32,.45),transparent 65%),linear-gradient(120deg,rgba(176,42,32,.38) 0%,rgba(176,42,32,.22) 40%,transparent 80%)}
+
+/* ---------- 标题字体：英文 Georgia 加粗 + 中文 优设标题黑 ---------- */
+@font-face{font-family:"YouSheBiaoTiHei";src:url("fonts/YouSheBiaoTiHei.woff") format("woff");font-display:swap}
+:root{--display:Georgia,"YouSheBiaoTiHei","PingFang SC","Hiragino Sans GB","Microsoft YaHei",serif}
+h1,h2,h3,h4,.hero-kicker,.logo>span:last-child{font-family:var(--display);font-weight:700;font-synthesis:none}
+.logo small{font-family:var(--mono);font-weight:400}
+
+.btn.pill i{background:#e88a7e}
+.btn.pill:hover i{background:#db6457}
+
+/* ---------- 页脚：两栏（公司 + 联系方式） ---------- */
+.foot-top{padding:64px 0 48px;align-items:start}
+@media(min-width:821px){.foot-top{grid-template-columns:1.4fr 1fr;gap:80px}}
+.foot-top .contact h4{margin-bottom:20px}
+.foot-bottom{background:transparent}
+.foot-bottom{padding:22px var(--pad)}
+
+.nav{border-bottom-color:rgba(255,255,255,.22)}
+
+/* ---------- 案例分类 ---------- */
+.cat-list{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.cat{background:var(--bg);padding:clamp(24px,3vw,40px);scroll-margin-top:96px;transition:background .4s,box-shadow .4s}
+.cat:target{background:#261d1a;box-shadow:inset 3px 0 0 var(--gold)}
+.cat-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:18px}
+.cat-head h3{font-size:clamp(20px,1.8vw,26px)}
+.cat-head span{font-family:var(--mono);font-size:12px;color:var(--gold);letter-spacing:.1em;white-space:nowrap}
+.cat ol{list-style:none;counter-reset:c;margin:0;padding:0}
+.cat li{counter-increment:c;padding:11px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.6;color:var(--text-dim);display:flex;align-items:baseline;gap:14px}
+.cat li::before{content:counter(c,decimal-leading-zero);flex:none;font-family:var(--mono);font-size:12px;opacity:.6}
+.cat li em{flex:none;font-style:normal;font-size:11px;color:var(--gold);border:1px solid var(--gold);padding:0 6px;border-radius:3px}
+@media(max-width:820px){.cat-list{grid-template-columns:1fr}}
+
+/* ---------- 页脚：公司 | 联系方式 | 地址 三栏并列 ---------- */
+@media(min-width:821px){.foot-top{grid-template-columns:1.4fr 1fr 1fr;gap:56px}}
+@media(min-width:561px) and (max-width:820px){.foot-top{grid-template-columns:1fr 1fr}.foot-top .about{grid-column:1/-1}}
+.foot-top .address li{font-size:15px;line-height:1.7}
+.foot-top .address li+li{color:var(--text-dim);font-size:14px}
+
+/* ---------- 工程案例：分类看板 ---------- */
+.cb-stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);margin-bottom:28px}
+.cb-stats>div{padding:22px 26px;display:flex;flex-direction:column;gap:6px}
+.cb-stats>div+div{border-left:1px solid var(--line)}
+.cb-stats b{font-family:var(--display);font-size:clamp(26px,3vw,40px);font-weight:700;color:var(--text)}
+.cb-stats span{font-size:13px;color:var(--text-dim);letter-spacing:.06em}
+.cf{position:sticky;top:73px;z-index:20;display:flex;gap:10px;overflow-x:auto;padding:14px 0;margin-bottom:12px;
+  background:linear-gradient(var(--bg) 82%,rgba(18,10,9,0));scrollbar-width:none}
+.cf::-webkit-scrollbar{display:none}
+.cf-chip{flex:none;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--line-strong);border-radius:40px;
+  font-size:14px;color:var(--text-dim);background:transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.cf-chip svg{width:16px;height:16px}
+.cf-chip i{font-style:normal;font-family:var(--mono);font-size:11px;opacity:.7}
+.cf-chip:hover{color:var(--text);border-color:rgba(255,255,255,.5)}
+.cf-chip.on{background:#fff;color:#3e0d0b;border-color:#fff}
+.cf-chip.on svg{color:var(--gold)}
+.cg{padding:clamp(28px,4vw,48px) 0;border-top:1px solid var(--line);scroll-margin-top:140px}
+.cg[hidden]{display:none}
+.cg-head{display:flex;align-items:center;gap:18px;margin-bottom:24px}
+.cg-ico{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(176,42,32,.16);color:#e88a7e}
+.cg-ico svg{width:26px;height:26px}
+.cg-head h3{font-size:clamp(22px,2.2vw,32px)}
+.cg-head p{font-size:14px;color:var(--text-dim);margin-top:4px}
+.cg-count{margin-left:auto;font-family:var(--display);font-size:clamp(28px,3vw,44px);font-weight:700;color:var(--gold);line-height:1}
+.cg-count small{font-family:var(--font);font-size:13px;font-weight:400;color:var(--text-dim);margin-left:6px}
+.cg-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cc{position:relative;display:flex;flex-direction:column;gap:8px;padding:20px 20px 18px;border:1px solid var(--line);border-radius:14px;
+  background:linear-gradient(160deg,rgba(255,255,255,.035),rgba(255,255,255,0));transition:border-color .25s,transform .25s,background .25s}
+.cc::after{content:"";position:absolute;left:20px;right:20px;top:0;height:2px;background:linear-gradient(90deg,#db6457,#e88a7e);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.cc:hover{border-color:rgba(176,42,32,.55);transform:translateY(-3px);background:linear-gradient(160deg,rgba(176,42,32,.12),rgba(255,255,255,0))}
+.cc:hover::after{transform:scaleX(1)}
+.cc-top{display:flex;align-items:center;justify-content:space-between}
+.cc-no{font-family:var(--mono);font-size:12px;color:var(--text-dim)}
+.cc-badge{font-style:normal;font-size:11px;color:#3e0d0b;background:#e88a7e;padding:2px 8px;border-radius:20px}
+.cc h4{font-family:var(--font);font-size:17px;font-weight:600;line-height:1.45;color:var(--text)}
+.cc p{font-size:13px;line-height:1.6;color:var(--text-dim)}
+.cc-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.cc-tags span{font-size:11px;padding:3px 9px;border-radius:20px;border:1px solid var(--line-strong);color:var(--text-dim)}
+@media(max-width:1000px){.cg-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.cg-grid{grid-template-columns:1fr}.cb-stats{grid-template-columns:1fr}.cb-stats>div+div{border-left:0;border-top:1px solid var(--line)}.cf{top:64px}}
+
+.cc-a{position:absolute;inset:0;z-index:1;border-radius:14px}
+.cc-more{font-size:12px;color:#e88a7e;opacity:.85;transition:opacity .2s,transform .2s}
+.cc-link{cursor:pointer}
+.cc-link:hover .cc-more{opacity:1;transform:translateX(3px)}
+</style>
+<style id="foot-compact">
+.foot-top{padding:30px 0 20px!important;gap:24px 40px;align-items:start}
+.foot-top h4{margin-bottom:10px!important}
+.foot-top li{margin-bottom:6px}
+.foot-top .about p{margin-top:10px}
+.foot-top .address li{font-size:15px;line-height:1.7}
+.foot-top .address li+li{color:var(--text-dim);font-size:14px}
+.foot-bottom{padding:12px var(--pad)!important;background:transparent}
+.foot-top{grid-template-columns:1.5fr 1.1fr 1fr}
+.foot-top .copy-btn{white-space:nowrap}
+@media (max-width:900px){.foot-top{grid-template-columns:1fr 1fr}.foot-top .about{grid-column:1/-1}}
+@media (max-width:560px){.foot-top{grid-template-columns:1fr}.foot-top .copy-btn{white-space:normal}}
+</style>
+<style id="nav-tune">
+.nav,.nav.scrolled{background:rgba(14,14,14,.7)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nav-links a,.nav-cta .btn,.menu-btn,#mobileMenu a,#mobileMenu button{font-weight:700}
+.logo small{font-family:Georgia,"Times New Roman",serif!important;font-weight:700!important;color:#fff!important;font-size:11px;letter-spacing:.06em}
+</style>
+<style id="foot-v2">
+.foot-top.foot-v2{grid-template-columns:1.15fr 1fr 1fr;gap:28px 48px}
+.foot-v2 .about p{margin-top:12px;max-width:none}
+.foot-v2 .about .fv-desc{white-space:nowrap}
+.foot-v2 .logo{align-items:flex-start}
+.foot-v2 .logo>span:last-child{line-height:1.35}
+.foot-v2 .logo small.fv-en{display:block;margin-top:5px;white-space:normal;font-family:Georgia,"Times New Roman",serif!important;font-weight:400!important;color:var(--text-dim)!important;font-size:12px;letter-spacing:.02em;line-height:1.4}
+@media (max-width:1100px){.foot-v2 .about .fv-desc{white-space:normal}}
+.foot-v2 .about .fv-motto{margin-top:8px;color:var(--text);letter-spacing:.18em;font-size:13px}
+.foot-v2 .office{border-left:1px solid var(--line);padding-left:28px}
+.foot-v2 .office h4{display:flex;align-items:baseline;gap:10px;margin-bottom:14px!important;font-family:var(--display,inherit);letter-spacing:.04em;color:var(--text);font-size:16px;font-weight:700}
+.foot-v2 .office h4::before{content:"";width:6px;height:6px;border-radius:50%;background:#e88a7e;align-self:center;flex:none}
+.foot-v2 .office h4 em{font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--text-dim);font-weight:400}
+.foot-v2 dl{margin:0;display:grid;gap:8px}
+.foot-v2 dl>div{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:baseline}
+.foot-v2 dt{color:var(--text-dim);font-size:13px;white-space:nowrap}
+.foot-v2 dt i{font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.08em;margin-left:6px;opacity:.75}
+.foot-v2 dd{margin:0;font-size:15px;line-height:1.6;color:var(--text)}
+.foot-v2 dd small{margin-left:10px;font-size:13px;color:var(--text-dim)}
+.foot-v2 .copy-btn{white-space:nowrap;font-size:15px;color:inherit}
+.foot-v2 .office h4 em,.foot-v2 dt i{font-family:Georgia,"Times New Roman",serif;font-weight:700}
+.foot-v2 .office h4 em{font-size:12px;letter-spacing:.08em}
+.foot-v2 dt i{font-size:12px;letter-spacing:.02em;opacity:.9}
+.foot-v2 dl>div{grid-template-columns:108px 1fr}
+@media (max-width:980px){.foot-top.foot-v2{grid-template-columns:1fr 1fr}.foot-v2 .about{grid-column:1/-1}}
+@media (max-width:620px){.foot-top.foot-v2{grid-template-columns:1fr}.foot-v2 .office{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:20px}.foot-v2 dl>div{grid-template-columns:84px 1fr}.foot-v2 .copy-btn{white-space:normal}}
+</style>
+<style id="theme-warm">
+:root{--bg:#1a1412;--bg-2:#1e1715;--panel:#261d1a;--claude:#5a110f}
+body{background:linear-gradient(180deg,#241a17 0,#1a1412 1100px) var(--bg)}
+.page-hero{background:
+  radial-gradient(70% 120% at 8% 0%,rgba(176,42,32,.5),rgba(176,42,32,0) 60%),
+  linear-gradient(165deg,#5a110f 0%,#4e100e 26%,#3a0e0c 52%,#26120f 78%,#1a1412 100%)!important}
+.hero-tint{background:linear-gradient(120deg,#7a1a14 0%,#5a110f 30%,#45100d 60%,#2a1210 100%)!important}
+.hero .spot-glow{opacity:1}
+.page-hero p,.page-hero .tag{color:rgba(255,255,255,.92)}
+.page-hero .tag{border-color:rgba(255,255,255,.45)}
+.hero .spot-glow{background:radial-gradient(circle at 22% 18%,rgba(176,42,32,.85),transparent 62%)!important}
+footer{background:radial-gradient(90% 130% at 70% 100%,rgba(176,42,32,.62),rgba(176,42,32,.18) 42%,transparent 72%),linear-gradient(180deg,#1a1412,#221917)!important}
+</style>
+<style id="a11y-contrast">
+/* WCAG 2.2 AA 对比度修正 */
+.page-hero{background:linear-gradient(165deg,#6a1612 0%,#5a110f 26%,#3e0d0b 52%,#26120f 78%,#1a1412 100%)!important}
+.page-hero p,.page-hero .tag,.page-hero .ab-body p{color:#fff!important}
+.page-hero .tag{border-color:rgba(255,255,255,.6)}
+.pd-hero,footer{--text-dim:#d9cdc4}
+.foot-v2 dt i{opacity:1}
+.btn.pill i{color:#1a1412}
+.cf-chip i{color:#d9cdc4}
+.cf-chip.on i{color:#5a110f}
+.cf-chip i{opacity:1!important}
+</style>
+<style id="theme-wine">
+/* 配色：酒红面板（取自首页主图）——底色炭红黑、页头酒红、按钮象牙白 */
+:root{--bg:#1a1412;--bg-2:#1e1715;--panel:#261d1a;--line:rgba(239,230,218,.12);--line-strong:rgba(239,230,218,.28);--text:#f4ece2;--text-dim:#c4b4a8;--gold:#db6457;--gold-hi:#e88a7e;--claude:#5a110f}
+body{background:#1a1412!important}
+.page-hero{background:linear-gradient(180deg,#6a1612 0%,#5a110f 30%,#3e0d0b 66%,#1a1412 100%)!important}
+.nav,.nav.scrolled{background:rgba(26,20,18,.78)!important}
+.btn.pill{background:#efe6da!important;color:#3e0d0b!important}
+.btn.pill i{background:#5a110f!important;color:#f4ece2!important}
+.cf-chip.on{background:#efe6da!important;color:#3e0d0b!important;border-color:#efe6da!important}
+::selection{background:#5a110f;color:#f4ece2}
+footer{background:radial-gradient(120% 130% at 70% 100%,rgba(122,26,20,.55),rgba(122,26,20,.15) 42%,transparent 72%),linear-gradient(180deg,#1a1412,#221917)!important;--text-dim:#ece3dc}
+</style>
+</head>
+<body>
+
+<!-- ======================= 导航栏 ======================= -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="index.html" class="logo" aria-label="众擎演艺科技 首页">
+      <span class="logo-mark"><img src="images/logo.png" alt=""></span>
+      <span>众擎演艺<small>ZQ Performing Arts Tech</small></span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="about.html">关于众擎</a>
+      <a href="services.html">业务领域</a>
+      <a href="cases.html" class="active">工程案例</a>
+      <a href="brands.html">代理品牌</a>
+      <a href="contact.html">联系我们</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="contact.html" class="btn pill">项目咨询<i>→</i></a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu">菜单</button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <a href="index.html">首页 <span>01</span></a>
+  <a href="about.html">关于众擎 <span>02</span></a>
+  <a href="services.html">业务领域 <span>03</span></a>
+  <a href="cases.html">工程案例 <span>04</span></a>
+  <a href="brands.html">代理品牌 <span>05</span></a>
+  <a href="contact.html">联系我们 <span>06</span></a>
+</div>
+
+<main>
+
+<!-- ======================= 成功案例2 · 卡片隧道框架（滚动驱动，暂不放图片） ======================= -->
+<section class="zq-tunnel" id="zqTunnel" aria-label="成功案例2：卡片隧道">
+  <div class="zt-sticky">
+    <div class="zt-canvas" aria-hidden="true"></div>
+    <div class="zt-shade" aria-hidden="true"></div>
+    <div class="zt-cap on"><p class="zt-idx"><b>01</b> / <span>02</span><i></i></p><h2>每一张卡片，<br>都是一项落地的工程</h2><p>55 项代表工程 · 7 类空间类型</p></div>
+    <div class="zt-cap"><p class="zt-idx"><b>02</b> / <span>02</span><i></i></p><h2>走进众擎工程长廊</h2><p>继续向下滚动，逐一浏览精选项目</p></div>
+    <nav class="zt-list" aria-label="精选工程"></nav>
+    <div class="zt-info" aria-live="polite">
+      <p class="zt-idx"><b>01</b> / <span>09</span><i></i></p>
+      <h2 class="zt-title"></h2>
+      <p class="zt-meta"></p>
+      <div class="zt-act"><a class="zt-link" href="#">查看案例 →</a></div>
+    </div>
+    <p class="zt-hint" aria-hidden="true"><span></span>向下滚动</p>
+  </div>
+  <script type="application/json" id="ztData">[{"u":"case-honggutan-theater.html","t":"江西省展演中心 · 红谷滩大剧院","c":"剧院与文化艺术中心","s":"声、光、电系统工程"},{"u":"case-changnan-theater.html","t":"昌南文化艺术中心大剧场","c":"剧院与文化艺术中心","s":"声、光、电系统工程"},{"u":"case-qianhu-1500.html","t":"江西省前湖迎宾馆 1500 人会议中心","c":"酒店与会展中心","s":"灯光、音响、舞台机械系统工程"},{"u":"case-jingdezhen-sports.html","t":"景德镇市体育训练中心","c":"体育场馆","s":"配套扩声系统工程"},{"u":"case-ncu-music-hall.html","t":"南昌大学音乐厅","c":"高校与中小学","s":"灯光、音响系统工程"},{"u":"case-jiangyou-qinglian.html","t":"四川江油市青莲艺术中心剧院","c":"剧院与文化艺术中心","s":"灯光、音响及舞台机械工程"},{"u":"case-gaoan-admin.html","t":"高安行政中心","c":"政企会议空间","s":"声光电及会议系统建设工程"},{"u":"case-jxnu-music-theater.html","t":"江西师范大学音乐学院实验剧场","c":"高校与中小学","s":"灯光、音响、舞台机械系统工程"},{"u":"case-gaoan-hospital.html","t":"高安市人民医院","c":"医疗机构","s":"多媒体教学、会议系统工程"}]</script>
+</section>
+<style id="zq-tunnel-css">
+.zq-tunnel{position:relative;height:560vh;background:#15100e;color:#f4ece2}
+.zt-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.zt-canvas{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.zq-tunnel.ready .zt-canvas{opacity:1}
+.zt-canvas canvas{display:block;width:100%!important;height:100%!important}
+.zt-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to left,rgba(21,16,14,.85) 0%,rgba(21,16,14,.4) 24%,rgba(21,16,14,0) 46%),linear-gradient(to top,rgba(21,16,14,.85) 0%,rgba(21,16,14,0) 32%)}
+.zt-idx{margin:0 0 10px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:#c4b4a8;display:flex;align-items:center;justify-content:flex-end;gap:6px}
+.zt-idx b{color:#f4ece2;font-weight:600}
+.zt-idx i{width:56px;height:1px;background:rgba(239,230,218,.4);margin-left:8px}
+.zt-cap,.zt-info{position:absolute;right:var(--pad,40px);bottom:clamp(36px,7vh,72px);width:min(560px,48%);text-align:right;z-index:2;transition:opacity .6s ease,transform .6s ease}
+.zt-cap{opacity:0;transform:translateY(16px);pointer-events:none}
+.zt-cap.on{opacity:1;transform:none}
+.zt-cap h2,.zt-title{margin:0;font-size:clamp(28px,3.6vw,52px);line-height:1.15;font-weight:700;color:#f4ece2}
+.zt-cap p:last-child{margin:12px 0 0;font-size:14px;color:#d9cdc4}
+.zt-info{opacity:0;pointer-events:none}
+.zt-list{position:absolute;top:calc(73px + clamp(20px,4vh,44px));right:var(--pad,40px);display:flex;flex-direction:column;align-items:flex-end;gap:2px;z-index:2;opacity:0;pointer-events:none;transition:opacity .6s ease}
+.zq-tunnel.feat-on .zt-info,.zq-tunnel.feat-on .zt-list{opacity:1;pointer-events:auto}
+.zt-list button{display:flex;align-items:center;gap:10px;background:none;border:0;padding:5px 0;cursor:pointer;color:#c4b4a8;font:inherit;font-size:13px;text-align:right}
+.zt-list button span{max-width:240px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zt-list button i{width:14px;height:1px;background:currentColor;opacity:.6;transition:width .35s ease}
+.zt-list button:hover,.zt-list button:focus-visible,.zt-list button.on{color:#f4ece2}
+.zt-list button.on i{width:40px;opacity:1;background:#e88a7e}
+.zt-meta{margin:10px 0 0;font-size:14px;color:#d9cdc4}
+.zt-act{margin-top:18px;display:flex;justify-content:flex-end}
+.zt-link{color:#f4ece2;font-size:14px;font-weight:600;text-decoration:none;border-bottom:1px solid #e88a7e;padding-bottom:3px}
+.zt-link:hover{color:#e88a7e}
+.zt-info.swap .zt-title,.zt-info.swap .zt-meta{animation:ztIn .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes ztIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.zt-hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);margin:0;display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:#d9cdc4;transition:opacity .4s}
+.zt-hint span{width:1px;height:22px;background:linear-gradient(#efe6da,transparent);animation:ztHint 1.6s ease-in-out infinite}
+@keyframes ztHint{0%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(.2);transform-origin:bottom}}
+.zq-tunnel.feat-on .zt-hint{opacity:0}
+@media (max-width:759px){
+  .zt-list{display:none}
+  .zt-shade{background:linear-gradient(to top,rgba(21,16,14,.95) 0%,rgba(21,16,14,.55) 36%,rgba(21,16,14,0) 58%)}
+  .zt-cap,.zt-info{left:var(--pad,20px);right:var(--pad,20px);width:auto;text-align:left;bottom:56px}
+  .zt-idx,.zt-act{justify-content:flex-start}
+}
+@media (prefers-reduced-motion:reduce){.zt-info.swap .zt-title,.zt-info.swap .zt-meta,.zt-hint span{animation:none}}
+</style>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+
+</main>
+
+<!-- ======================= 页脚 ======================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top foot-v2">
+      <div class="about">
+        <div class="logo"><span class="logo-mark"><img src="images/logo.png" alt=""></span>
+          <span>江西众擎演艺科技发展有限责任公司<small class="fv-en" lang="en">Jiangxi Zhongqing Performing Arts Technology Development Co., Ltd.</small></span></div>
+        <p class="fv-desc">集科技化、数字化、信息化于一身的专业系统集成公司。</p>
+        <p class="fv-motto">诚信 · 创新 · 超越 · 共赢</p>
+      </div>
+      <div class="office">
+        <h4><span>中国大陆总部</span><em>HEADQUARTERS</em></h4>
+        <dl>
+          <div><dt>电话<i>Tel</i></dt><dd><button class="copy-btn" data-copy="0791-83821388">0791-83821388 / 83821288<em>已复制</em></button></dd></div>
+          <div><dt>传真<i>Fax</i></dt><dd><button class="copy-btn" data-copy="0791-83821288">0791-83821288<em>已复制</em></button></dd></div>
+          <div><dt>地址<i>Add</i></dt><dd>江西省南昌市红谷中大道1619号<br>国际金融中心A2902</dd></div>
+          <div><dt>邮编<i>Zipcode</i></dt><dd>330038</dd></div>
+        </dl>
+      </div>
+      <div class="office">
+        <h4><span>驻美办公室</span><em>US OFFICE</em></h4>
+        <dl>
+          <div><dt>电话<i>Tel</i></dt><dd><button class="copy-btn" data-copy="+1-919-903-1910">+1-919-903-1910<em>已复制</em></button></dd></div>
+          <div><dt>地址<i>Add</i></dt><dd>Rabbitbrush St, Durham, NC</dd></div>
+          <div><dt>邮编<i>Zipcode</i></dt><dd>27704</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bottom wrap">
+    <span>© 2026 江西众擎演艺科技发展有限责任公司 · 赣ICP备XXXXXXXX号</span>
+    <a href="#" class="to-top" onclick="scrollTo({top:0,behavior:'smooth'});return false">回到顶部 ↑</a>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+  /* 导航栏滚动变色 */
+  const nav = $('#nav');
+  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* 移动端菜单 */
+  const menuBtn = $('#menuBtn'), menu = $('#mobileMenu');
+  const toggleMenu = (open) => {
+    menu.classList.toggle('open', open);
+    menuBtn.textContent = open ? '关闭' : '菜单';
+    menuBtn.setAttribute('aria-expanded', open);
+    menu.setAttribute('aria-hidden', !open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  menuBtn.addEventListener('click', () => toggleMenu(!menu.classList.contains('open')));
+  $$('a', menu).forEach(a => a.addEventListener('click', () => toggleMenu(false)));
+
+  /* 进场动画 + 数字递增 */
+  const countUp = (el) => {
+    const end = +el.dataset.count, suf = el.dataset.suffix || '', dur = 1400, t0 = performance.now();
+    const step = (t) => {
+      const p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+      el.innerHTML = Math.round(end * e) + (suf ? '<sup>' + suf + '</sup>' : '');
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver((entries) => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add('in');
+    $$('[data-count]', en.target).forEach(countUp);
+    if (en.target.matches('[data-count]')) countUp(en.target);
+    io.unobserve(en.target);
+  }), { threshold: .15 });
+  $$('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 80 + 'ms'; io.observe(el); });
+
+  /* 手风琴（通用） */
+  const setActive = (acc, idx) => $$('.acc-item', acc).forEach((it, i) => it.classList.toggle('active', i === idx));
+  $$('.acc').forEach(acc => $$('.acc-head', acc).forEach((h, i) => h.addEventListener('click', () => {
+    const item = h.parentElement, wasOn = item.classList.contains('active');
+    if (acc.id === 'scenesAcc' && isDesktop()) { jumpToScene(i); return; }
+    setActive(acc, wasOn && acc.id === 'faqAcc' ? -1 : i);
+  })));
+
+  /* 应用场景：随滚动依次展开（仅桌面端） */
+  const scroller = $('#scenesScroller'), scAcc = $('#scenesAcc'), scNo = $('#scNo'), scBar = $('#scBar');
+  const N = scAcc ? $$('.acc-item', scAcc).length : 0;
+  const isDesktop = () => matchMedia('(min-width:821px)').matches;
+  let lastIdx = 0;
+  const sceneTick = () => {
+    if (!scroller || !isDesktop()) return;
+    const r = scroller.getBoundingClientRect();
+    const total = scroller.offsetHeight - innerHeight;
+    const p = Math.min(Math.max(-r.top / total, 0), .9999);
+    const idx = Math.floor(p * N);
+    scBar.style.width = (p * 100) + '%';
+    if (idx !== lastIdx) { lastIdx = idx; setActive(scAcc, idx); scNo.textContent = String(idx + 1).padStart(2, '0'); }
+  };
+  const jumpToScene = (i) => {
+    const total = scroller.offsetHeight - innerHeight;
+    scrollTo({ top: scroller.offsetTop + total * (i + .5) / N, behavior: 'smooth' });
+  };
+  addEventListener('scroll', sceneTick, { passive: true });
+
+  /* 精选案例轮播 */
+  const imgs = $$('#feature .slide-img'), txts = $$('#feature .slide-txt'), fNo = $('#fNo');
+  let cur = 0, timer;
+  const show = (i) => {
+    cur = (i + imgs.length) % imgs.length;
+    imgs.forEach((el, k) => el.classList.toggle('on', k === cur));
+    txts.forEach((el, k) => el.classList.toggle('on', k === cur));
+    fNo.textContent = String(cur + 1).padStart(2, '0');
+  };
+  const auto = () => { clearInterval(timer); timer = setInterval(() => show(cur + 1), 6000); };
+  if (imgs.length) {
+    $('#fPrev').addEventListener('click', () => { show(cur - 1); auto(); });
+    $('#fNext').addEventListener('click', () => { show(cur + 1); auto(); });
+    auto();
+  }
+
+
+  /* 首页探照灯：光圈平滑跟随鼠标；离开时回到默认位置；点击切换大小；手机上跟随手指 */
+  const hero = $('#hero');
+  if (hero) {
+    const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    const R_SMALL = () => Math.max(150, Math.min(innerWidth, innerHeight) * .30);
+    const R_BIG = () => Math.max(260, Math.min(innerWidth, innerHeight) * .58);
+    let big = false, r = R_SMALL(), rT = r;
+    const home = () => { const b = hero.getBoundingClientRect(); return { x: b.width * (innerWidth > 820 ? .62 : .5), y: b.height * .45 }; };
+    let p = home(), t = { ...p }, inside = false;
+    const set = () => {
+      hero.style.setProperty('--x', p.x + 'px'); hero.style.setProperty('--y', p.y + 'px');
+      hero.style.setProperty('--px', p.x + 'px'); hero.style.setProperty('--py', p.y + 'px');
+      hero.style.setProperty('--r', r + 'px');
+    };
+    const loop = () => {
+      const k = reduce ? 1 : .14;
+      p.x += (t.x - p.x) * k; p.y += (t.y - p.y) * k; r += (rT - r) * (reduce ? 1 : .12);
+      /* 鼠标没放上来时，光圈在默认位置轻微漂浮 */
+      if (!inside && !reduce) { const s = performance.now() / 1600; t = home(); t.x += Math.cos(s) * 24; t.y += Math.sin(s * 1.3) * 16; }
+      set(); requestAnimationFrame(loop);
+    };
+    const move = (cx, cy) => { const b = hero.getBoundingClientRect(); t = { x: cx - b.left, y: cy - b.top }; inside = true; };
+    hero.addEventListener('pointermove', e => { move(e.clientX, e.clientY); hero.classList.toggle('on-ui', !!e.target.closest('a,button')); });
+    hero.addEventListener('pointerleave', () => { inside = false; hero.classList.remove('on-ui'); });
+    hero.addEventListener('click', e => { if (e.target.closest('a,button')) return; big = !big; rT = big ? R_BIG() : R_SMALL(); });
+    addEventListener('resize', () => { rT = big ? R_BIG() : R_SMALL(); });
+    set(); loop();
+  }
+
+  /* 点击复制电话 / 邮箱 */
+  $$('.copy-btn').forEach(b => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); } catch (e) {}
+    b.classList.add('copied'); setTimeout(() => b.classList.remove('copied'), 1600);
+  }));
+})();
+</script>
+
+<script type="module" id="zq-tunnel-js">
+import * as THREE from 'three';
+
+/* 成功案例2：卡片隧道框架（滚动驱动，暂不放图片）
+   卡片和精选大卡片目前都是占位面板，之后把图片路径加进数据即可换成照片。
+   ① 从入口看一条向右弯曲、内壁铺满卡片的隧道
+   ② 向下滚动，镜头沿隧道飞入，地面亮起
+   ③ 停在隧道内，左侧浮出精选项目大卡片，右侧是项目列表；继续滚动逐个切换 */
+const host = document.getElementById('zqTunnel');
+const stage = host && host.querySelector('.zt-canvas');
+if (stage) {
+  const FEAT = JSON.parse(host.querySelector('#ztData').textContent);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const BG = 0x15100e;
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.setClearColor(BG, 1);
+  stage.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.Fog(BG, 14, 70);
+  const camera = new THREE.PerspectiveCamera(55, 1, 0.05, 200);
+  scene.add(camera);
+
+  /* ---------- 隧道路径：先直行，再向右弯 ---------- */
+  const curve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0, 0, 6), new THREE.Vector3(0, 0, -12), new THREE.Vector3(3, 0, -28),
+    new THREE.Vector3(13, 0, -42), new THREE.Vector3(28, 0, -50), new THREE.Vector3(48, 0, -53), new THREE.Vector3(75, 0, -54)
+  ], false, 'centripetal');
+  const L = curve.getLength();
+  const UP = new THREE.Vector3(0, 1, 0);
+  const frameAt = (u) => {
+    const P = curve.getPointAt(u), T = curve.getTangentAt(u).normalize();
+    const S = new THREE.Vector3().crossVectors(T, UP).normalize();
+    return { P, T, S };
+  };
+
+  /* ---------- 占位卡片图集（程序绘制，不加载任何图片） ---------- */
+  const COLS = 8, ROWS = 10, TW = 256, TH = 160, PAD = 5;
+  const FONT = getComputedStyle(document.body).fontFamily || 'sans-serif';
+  const atlasCanvas = document.createElement('canvas'); atlasCanvas.width = COLS * TW; atlasCanvas.height = ROWS * TH;
+  const ax = atlasCanvas.getContext('2d');
+  ax.fillStyle = '#0d0a09'; ax.fillRect(0, 0, atlasCanvas.width, atlasCanvas.height);
+  const TONES = [['#3a2c27', '#221a17'], ['#33261f', '#1d1613'], ['#402a25', '#241816'], ['#2f2622', '#1b1513'], ['#3d2f29', '#201916']];
+  for (let i = 0; i < COLS * ROWS; i++) {
+    const x0 = (i % COLS) * TW + PAD, y0 = Math.floor(i / COLS) * TH + PAD, w = TW - PAD * 2, h = TH - PAD * 2;
+    const [c1, c2] = TONES[(i * 7) % TONES.length];
+    const g = ax.createLinearGradient(x0, y0, x0 + w, y0 + h); g.addColorStop(0, c1); g.addColorStop(1, c2);
+    ax.fillStyle = g; ax.fillRect(x0, y0, w, h);
+    ax.strokeStyle = 'rgba(239,230,218,.22)'; ax.lineWidth = 2; ax.strokeRect(x0 + 1, y0 + 1, w - 2, h - 2);
+    // 图片占位符号：一座山 + 一个太阳
+    const cx = x0 + w / 2, cy = y0 + h / 2 + 4;
+    ax.strokeStyle = 'rgba(239,230,218,.28)'; ax.lineWidth = 3; ax.lineJoin = 'round';
+    ax.beginPath(); ax.moveTo(cx - 30, cy + 16); ax.lineTo(cx - 8, cy - 8); ax.lineTo(cx + 6, cy + 6); ax.lineTo(cx + 14, cy - 2); ax.lineTo(cx + 30, cy + 16); ax.closePath(); ax.stroke();
+    ax.beginPath(); ax.arc(cx + 16, cy - 16, 5, 0, Math.PI * 2); ax.stroke();
+    ax.fillStyle = 'rgba(239,230,218,.45)'; ax.font = `500 15px ui-monospace, Menlo, monospace`;
+    ax.fillText(String(i + 1).padStart(2, '0'), x0 + 12, y0 + 24);
+  }
+  const atlas = new THREE.CanvasTexture(atlasCanvas);
+  atlas.colorSpace = THREE.SRGBColorSpace; atlas.anisotropy = 4;
+  const NT = COLS * ROWS;
+
+  /* ---------- 卡片墙（实例化，一次绘制几百张） ---------- */
+  const R = 3.3, CW = 1.62, CH = 1.0;
+  const A0 = -38 * Math.PI / 180, A1 = 218 * Math.PI / 180;
+  const rowsN = Math.floor((A1 - A0) * R / CH);
+  const colsN = Math.floor(L / CW);
+  const count = rowsN * colsN;
+  const mat = new THREE.MeshBasicMaterial({ map: atlas, color: 0xffffff });
+  const tileScale = new THREE.Vector2(1 / COLS, 1 / ROWS);
+  mat.onBeforeCompile = (sh) => {
+    sh.uniforms.uTileScale = { value: tileScale };
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nattribute vec2 aTile;\nuniform vec2 uTileScale;')
+      .replace('#include <uv_vertex>', '#include <uv_vertex>\n#ifdef USE_MAP\n vMapUv = uv * uTileScale + aTile;\n#endif');
+  };
+  const geo = new THREE.PlaneGeometry(CW, CH);
+  const cards = new THREE.InstancedMesh(geo, mat, count);
+  const aTile = new Float32Array(count * 2);
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(1, 1, 1), col = new THREE.Color();
+  let n = 0;
+  for (let c = 0; c < colsN; c++) {
+    const { P, T, S } = frameAt((c + 0.5) / colsN);
+    for (let r = 0; r < rowsN; r++) {
+      const a = A0 + (r + 0.5) * (A1 - A0) / rowsN;
+      const ca = Math.cos(a), sa = Math.sin(a);
+      const radial = new THREE.Vector3().addScaledVector(S, ca).addScaledVector(UP, sa);
+      const pos = P.clone().addScaledVector(radial, R);
+      const flip = ca < -0.01 ? -1 : 1;
+      const Y = new THREE.Vector3().addScaledVector(S, -sa * flip).addScaledVector(UP, ca * flip).normalize();
+      const Z = radial.clone().negate();
+      const X = new THREE.Vector3().crossVectors(Y, Z);
+      m4.makeBasis(X, Y, Z); q.setFromRotationMatrix(m4);
+      m4.compose(pos, q, sc);
+      cards.setMatrixAt(n, m4);
+      const t = (c * 7 + r * 13) % NT;
+      aTile[n * 2] = (t % COLS) / COLS;
+      aTile[n * 2 + 1] = 1 - (Math.floor(t / COLS) + 1) / ROWS;
+      const b = 0.72 + ((c * 31 + r * 17) % 10) / 36;
+      cards.setColorAt(n, col.setRGB(b, b * 0.97, b * 0.95));
+      n++;
+    }
+  }
+  geo.setAttribute('aTile', new THREE.InstancedBufferAttribute(aTile, 2));
+  scene.add(cards);
+
+  /* ---------- 地面：沿隧道铺一条带，停靠处有一圈暖白光 ---------- */
+  const floorY = Math.sin(A0) * R + 0.02;
+  const ribbon = (() => {
+    const segs = 220, half = Math.cos(A0) * R + 0.2, pos = [], idx = [];
+    for (let i = 0; i <= segs; i++) {
+      const { P, S } = frameAt(i / segs);
+      pos.push(P.x - S.x * half, floorY, P.z - S.z * half, P.x + S.x * half, floorY, P.z + S.z * half);
+      if (i < segs) { const k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); }
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
+    return new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0x2b211d, side: THREE.DoubleSide }));
+  })();
+  scene.add(ribbon);
+  const glowTex = (() => {
+    const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
+    const g = x.createRadialGradient(128, 128, 0, 128, 128, 128);
+    g.addColorStop(0, 'rgba(239,230,218,.85)'); g.addColorStop(0.35, 'rgba(239,230,218,.35)'); g.addColorStop(1, 'rgba(239,230,218,0)');
+    x.fillStyle = g; x.fillRect(0, 0, 256, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  })();
+  const U_STOP = 0.3;
+  const glow = new THREE.Mesh(new THREE.PlaneGeometry(7, 7), new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, depthWrite: false, opacity: 0 }));
+  glow.rotation.x = -Math.PI / 2;
+  { const { P } = frameAt(U_STOP + 0.035); glow.position.set(P.x, floorY + 0.01, P.z); }
+  scene.add(glow);
+
+  /* ---------- 精选大卡片（挂在相机上） ---------- */
+  const feat = new THREE.Group(); camera.add(feat);
+  const frame = new THREE.Mesh(new THREE.PlaneGeometry(6.9, 4.32), new THREE.MeshBasicMaterial({ color: 0xefe6da, fog: false, transparent: true, opacity: 0 }));
+  const photo = new THREE.Mesh(new THREE.PlaneGeometry(6.7, 4.12), new THREE.MeshBasicMaterial({ color: 0xffffff, fog: false, transparent: true, opacity: 0 }));
+  photo.position.z = 0.01; feat.add(frame, photo);
+  let narrow = false;
+  const layoutFeat = () => {
+    if (narrow) { feat.position.set(0, 0.5, -4.4); feat.rotation.set(0, 0, 0); feat.scale.setScalar(0.34); }
+    else { feat.position.set(-1.5, -0.05, -3.7); feat.rotation.set(0, 0.3, 0); feat.scale.setScalar(0.5); }
+  };
+  /* 精选大卡片的占位面板（按序号绘制，之后可换成项目照片） */
+  const cache = new Map();
+  const tex = (i) => {
+    if (!cache.has(i)) {
+      const c = document.createElement('canvas'); c.width = 1340; c.height = 824; const x = c.getContext('2d');
+      const g = x.createLinearGradient(0, 0, c.width, c.height); g.addColorStop(0, '#3b2b26'); g.addColorStop(1, '#1c1512');
+      x.fillStyle = g; x.fillRect(0, 0, c.width, c.height);
+      x.strokeStyle = 'rgba(239,230,218,.07)'; x.lineWidth = 2;
+      for (let gx = 67; gx < c.width; gx += 67) { x.beginPath(); x.moveTo(gx, 0); x.lineTo(gx, c.height); x.stroke(); }
+      for (let gy = 69; gy < c.height; gy += 69) { x.beginPath(); x.moveTo(0, gy); x.lineTo(c.width, gy); x.stroke(); }
+      x.strokeStyle = 'rgba(239,230,218,.35)'; x.lineWidth = 6; x.lineJoin = 'round';
+      const cx = c.width / 2, cy = c.height / 2 - 40;
+      x.beginPath(); x.moveTo(cx - 110, cy + 60); x.lineTo(cx - 30, cy - 30); x.lineTo(cx + 20, cy + 20); x.lineTo(cx + 50, cy - 8); x.lineTo(cx + 110, cy + 60); x.closePath(); x.stroke();
+      x.beginPath(); x.arc(cx + 60, cy - 60, 18, 0, Math.PI * 2); x.stroke();
+      x.fillStyle = 'rgba(239,230,218,.6)'; x.textAlign = 'center';
+      x.font = `500 40px ${FONT}`; x.fillText('图片待添加', cx, cy + 150);
+      x.textAlign = 'left'; x.fillStyle = 'rgba(239,230,218,.85)'; x.font = `600 64px ui-monospace, Menlo, monospace`;
+      x.fillText(String(i + 1).padStart(2, '0'), 56, 100);
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+      cache.set(i, Promise.resolve(t));
+    }
+    return cache.get(i);
+  };
+
+  /* ---------- 文字层 ---------- */
+  const list = host.querySelector('.zt-list');
+  const intro = [...host.querySelectorAll('.zt-cap')];
+  const info = host.querySelector('.zt-info');
+  const idxEl = host.querySelector('.zt-idx b'), totEl = host.querySelector('.zt-idx span');
+  const titleEl = host.querySelector('.zt-title'), metaEl = host.querySelector('.zt-meta'), linkEl = host.querySelector('.zt-link');
+  totEl.textContent = String(FEAT.length).padStart(2, '0');
+  const P_IN = 0.18, P_FLY = 0.42;                 // ①看隧道 ②飞入 ③精选
+  const featStart = (i) => P_FLY + (1 - P_FLY) * (i + 0.5) / FEAT.length;
+  const scrollToP = (p) => {
+    const r = host.getBoundingClientRect(), total = host.offsetHeight - innerHeight;
+    scrollTo({ top: scrollY + r.top + total * p, behavior: reduce ? 'auto' : 'smooth' });
+  };
+  FEAT.forEach((f, i) => {
+    const b = document.createElement('button'); b.type = 'button';
+    b.innerHTML = '<span></span><i></i>'; b.querySelector('span').textContent = f.t;
+    b.addEventListener('click', () => scrollToP(featStart(i)));
+    list.appendChild(b);
+  });
+  const items = [...list.children];
+
+  let cur = -1, fade = 0, fadeDir = 0;
+  const setFeat = (i) => {
+    if (i === cur) return;
+    cur = i; fadeDir = -1;
+    items.forEach((b, k) => b.classList.toggle('on', k === i));
+    const f = FEAT[i];
+    info.classList.remove('swap'); void info.offsetWidth; info.classList.add('swap');
+    idxEl.textContent = String(i + 1).padStart(2, '0');
+    titleEl.textContent = f.t; metaEl.textContent = `${f.c} · ${f.s}`; linkEl.href = f.u;
+    tex(i);
+  };
+
+  /* 点大卡片进入案例 */
+  const ray = new THREE.Raycaster(), v2 = new THREE.Vector2(), el = renderer.domElement;
+  const hitFeat = (e) => {
+    if (photo.material.opacity < 0.5) return false;
+    const r = el.getBoundingClientRect();
+    v2.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(v2, camera); return ray.intersectObject(photo).length > 0;
+  };
+  let mx = 0, my = 0;
+  el.addEventListener('pointermove', e => {
+    const r = el.getBoundingClientRect();
+    mx = ((e.clientX - r.left) / r.width) * 2 - 1; my = ((e.clientY - r.top) / r.height) * 2 - 1;
+    if (e.pointerType === 'mouse') el.style.cursor = hitFeat(e) ? 'pointer' : 'default';
+  });
+  el.addEventListener('pointerleave', () => { mx = my = 0; });
+  el.addEventListener('click', e => { if (hitFeat(e) && cur >= 0) location.href = FEAT[cur].u; });
+
+  /* ---------- 尺寸 ---------- */
+  const resize = () => {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    renderer.setSize(w, h, false); camera.aspect = w / h;
+    narrow = w < 760; camera.fov = narrow ? 72 : 55; camera.updateProjectionMatrix();
+    layoutFeat();
+  };
+  new ResizeObserver(resize).observe(stage); resize();
+
+  /* ---------- 相机路线 ---------- */
+  const ease = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const clamp01 = (x) => Math.min(1, Math.max(0, x));
+  const camPos = new THREE.Vector3(), camLook = new THREE.Vector3();
+  const tgtPos = new THREE.Vector3(), tgtLook = new THREE.Vector3();
+  const place = (s, outPos, outLook) => {
+    const e = ease(s);
+    const u = U_STOP * e;
+    const { P, T, S } = frameAt(u);
+    outPos.copy(P).addScaledVector(T, -6.5 * (1 - e)).addScaledVector(S, -1.55 + 1.75 * e).addScaledVector(UP, 0.25 - 1.05 * e);
+    const ul = Math.min(1, u + 0.2 - 0.15 * e);
+    const f = frameAt(ul);
+    outLook.copy(f.P).addScaledVector(f.S, 1.2 - 2.0 * e).addScaledVector(UP, -0.1 - 0.45 * e);
+  };
+  place(0, camPos, camLook);
+
+  /* ---------- 动画 ---------- */
+  let visible = false, raf = 0, started = false, last = performance.now();
+  const progress = () => {
+    const r = host.getBoundingClientRect(), total = host.offsetHeight - innerHeight;
+    return total > 0 ? clamp01(-r.top / total) : 0;
+  };
+  const loop = (now) => {
+    const dt = Math.min((now - last) / 1000, 0.05); last = now;
+    const p = progress();
+    const s = clamp01((p - P_IN) / (P_FLY - P_IN));
+    place(s, tgtPos, tgtLook);
+    const k = reduce ? 1 : 1 - Math.pow(0.0015, dt);
+    camPos.lerp(tgtPos, k); camLook.lerp(tgtLook, k);
+    camera.position.copy(camPos).addScaledVector(UP, -my * 0.08);
+    camera.lookAt(camLook.x + mx * 0.6, camLook.y - my * 0.25, camLook.z);
+    // 文字层
+    intro[0].classList.toggle('on', p < P_IN * 0.9);
+    intro[1].classList.toggle('on', p >= P_IN * 0.9 && p < P_FLY - 0.03);
+    const featOn = p >= P_FLY - 0.03;
+    host.classList.toggle('feat-on', featOn);
+    if (featOn) setFeat(Math.min(FEAT.length - 1, Math.floor(clamp01((p - P_FLY) / (1 - P_FLY)) * FEAT.length)));
+    // 地面光与墙面明暗
+    const fv = clamp01((p - P_FLY + 0.04) / 0.06);
+    glow.material.opacity = 0.15 + 0.75 * s;
+    mat.color.setScalar(1 - 0.42 * fv);
+    // 精选卡片：淡出 → 换图 → 淡入
+    let target = featOn ? 1 : 0;
+    if (fadeDir < 0) {
+      fade -= dt * (reduce ? 99 : 5);
+      if (fade <= 0) { fade = 0; fadeDir = 1; const want = cur; tex(cur).then(t => { if (t && want === cur) { photo.material.map = t; photo.material.needsUpdate = true; } }); }
+    } else if (photo.material.map) {
+      fade += (target - fade) * (reduce ? 1 : Math.min(1, dt * 5));
+    }
+    const vis = Math.min(fade, fv);
+    photo.material.opacity = frame.material.opacity = vis;
+    feat.visible = vis > 0.01;
+    photo.position.x = frame.position.x = (1 - vis) * 0.9;
+    renderer.render(scene, camera);
+    raf = visible && !document.hidden ? requestAnimationFrame(loop) : 0;
+  };
+  const wake = () => { if (!raf && visible && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(loop); } };
+  new IntersectionObserver(es => {
+    visible = es[0].isIntersecting;
+    if (visible && !started) { started = true; tex(0); }
+    wake();
+  }, { rootMargin: '300px' }).observe(host);
+  document.addEventListener('visibilitychange', wake);
+  requestAnimationFrame(() => host.classList.add('ready'));
+}
+</script>
+</body>
+</html>
