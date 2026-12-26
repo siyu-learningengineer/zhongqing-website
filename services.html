@@ -482,6 +482,75 @@ footer{background:radial-gradient(120% 130% at 70% 100%,rgba(122,26,20,.55),rgba
   </div>
 </section>
 
+<!-- ======================= 声音胶片（滚动驱动 · 唱针落下，声音实时合成） ======================= -->
+<section class="zq-rille" id="zqRille" aria-label="滚动影片：唱针落下">
+  <div class="rl-stage">
+    <canvas class="rl-film" role="img" aria-label="唱臂悬停在一张黑胶唱片上方；随着页面滚动，唱针缓缓落下，镜头推近唱针、潜入声槽，再拉远，露出放在灰色背景上的整台黑色唱机。"></canvas>
+    <button class="rl-sound" type="button" aria-pressed="false"><span class="rl-sound-t">声音 关</span><span class="rl-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button>
+
+    <div class="rl-say rl-top rl-shade" data-out=".35,.6">
+      <h2 class="rl-h"><span class="rl-m"><span>房间里，</span></span><span class="rl-m"><span>最安静的那一刻。</span></span></h2>
+      <button class="rl-line rl-on rl-fade" type="button">打开声音</button>
+      <p class="rl-note rl-fade">唱针落下之前。</p>
+    </div>
+    <div class="rl-say rl-top rl-shade" data-in="1.25,1.5" data-out="1.95,2.15">
+      <h2 class="rl-h"><span class="rl-m"><span>一枚钻石，</span></span><span class="rl-m"><span>找到了声槽。</span></span></h2>
+    </div>
+    <div class="rl-say rl-mid" data-in="2.6,2.85" data-out="3.45,3.7">
+      <h2 class="rl-h"><span class="rl-m"><span>这就是一首歌的样子。</span></span></h2>
+    </div>
+    <div class="rl-say rl-top rl-shade" data-in="4.0,4.25" data-out="4.75,5.0">
+      <h2 class="rl-h"><span class="rl-m"><span>半公里长的音乐，</span></span><span class="rl-m"><span>刻在每一面。</span></span></h2>
+      <p class="rl-p rl-fade">唱臂跟随它的每一道转弯。</p>
+    </div>
+    <div class="rl-say rl-top rl-shade rl-end" data-in="5.45,5.85">
+      <h2 class="rl-h"><span class="rl-m"><span>现在，</span></span><span class="rl-m"><span>放点什么吧。</span></span></h2>
+      <p class="rl-p rl-fade">众擎演艺科技 · 声、光、电系统工程</p>
+      <button class="rl-btn rl-fade" type="button" data-jump="0">再看一遍</button>
+    </div>
+  </div>
+</section>
+<style id="zq-rille-css">
+.zq-rille{--red:#d9161b;--rpad:clamp(20px,3vw,52px);--col:clamp(20px,7.6vw,130px);position:relative;height:760vh;height:760svh;background:#1b1b1c;color:#fff}
+.rl-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#2a2a2b}
+.rl-film{position:absolute;inset:0;width:100%;height:100%;display:block}
+.rl-say{position:absolute;inset:0;pointer-events:none;visibility:hidden}
+.rl-shade{background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 46%)}
+.rl-end{background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 46%),linear-gradient(90deg,rgba(0,0,0,.42) 0%,rgba(0,0,0,0) 55%)}
+.rl-top .rl-h,.rl-top .rl-p,.rl-top .rl-btn{position:relative;left:var(--col);max-width:calc(100% - var(--col) - var(--rpad))}
+.rl-top .rl-h{margin:0;padding-top:20.5vh;padding-top:20.5svh}
+.rl-h{font-size:clamp(27px,2.75vw,50px);line-height:1.16;font-weight:400;letter-spacing:-.005em;color:#fff}
+.rl-m{display:block;overflow:hidden;padding-bottom:.08em}
+.rl-m>span{display:block;transform:translateY(110%);will-change:transform}
+.rl-p{margin:.9em 0 0;font-size:clamp(17px,1.4vw,24px);line-height:1.45;color:#ffffffd9}
+.rl-fade{opacity:0}
+.rl-mid{background:linear-gradient(180deg,rgba(0,0,0,0) 62%,rgba(0,0,0,.73) 100%)}
+.rl-mid .rl-h{position:absolute;left:0;right:0;bottom:8%;margin:0;text-align:center;padding:0 var(--rpad)}
+.rl-line{position:absolute;left:var(--rpad);bottom:30px;display:inline-block;padding:8px 0 3px;min-height:44px;background:none;border:0;border-bottom:1.5px solid #fff8;color:#fff;font:inherit;font-size:17px;cursor:pointer;transition:border-color .2s}
+.rl-line:hover{border-color:var(--red)}
+.rl-note{position:absolute;right:var(--rpad);bottom:33px;margin:0;font-size:17px;color:#ffffffd9}
+.rl-btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;margin-top:26px;background:var(--red);color:#fff;border:0;border-radius:999px;font:inherit;font-size:18px;cursor:pointer;transition:background .2s}
+.rl-btn:hover{background:#b30f14}
+.rl-sound{position:absolute;z-index:3;top:calc(73px + 14px);right:var(--rpad);display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.18);border-radius:999px;color:#fff;font:inherit;font-size:15px;cursor:pointer}
+.rl-bars{display:flex;align-items:flex-end;gap:3px;height:14px}
+.rl-bars i{display:block;width:2px;height:14px;background:#fff;transform:scaleY(.15);transform-origin:bottom}
+.sound-on .rl-bars i{background:var(--red)}
+.zq-rille button:focus-visible{outline:2px solid #fff;outline-offset:6px}
+@media (max-width:760px),(orientation:portrait){
+  .rl-top .rl-h,.rl-top .rl-p,.rl-top .rl-btn{left:20px;max-width:calc(100% - 40px)}
+  .rl-top .rl-h{padding-top:100px}
+  .rl-h{font-size:clamp(22px,7.2vw,52px)}
+  .rl-p{font-size:18px}
+  .rl-note{display:none}
+  .rl-shade,.rl-end{background:linear-gradient(180deg,rgba(0,0,0,.67) 0%,rgba(0,0,0,0) 42%)}
+  .rl-mid .rl-h{bottom:11%;padding:0 20px}
+  .rl-sound{top:auto;bottom:24px;right:20px}
+  .rl-line{left:20px;bottom:24px}
+}
+@media (prefers-reduced-motion:reduce){.rl-m>span{will-change:auto}}
+</style>
+
+
 <!-- ======================= 4. 业务领域 ======================= -->
 <section class="section">
   <div class="wrap">
@@ -699,6 +768,412 @@ footer{background:radial-gradient(120% 130% at 70% 100%,rgba(122,26,20,.55),rgba
     try { await navigator.clipboard.writeText(b.dataset.copy); } catch (e) {}
     b.classList.add('copied'); setTimeout(() => b.classList.remove('copied'), 1600);
   }));
+})();
+</script>
+<script id="zq-rille-js">
+/* 业务领域 · 声音胶片（滚动驱动）
+   一段 15 秒的唱机镜头，随页面滚动逐帧播放：唱针落下 → 镜头潜入声槽 → 拉远露出整台唱机。
+   声音全部在浏览器里实时合成（Web Audio，无音频文件），跟随滚动位置变化；访客点“打开声音”后才会发声。 */
+(function () {
+  const host = document.getElementById('zqRille');
+  if (!host) return;
+  const stage = host.querySelector('.rl-stage');
+  const cv = host.querySelector('.rl-film');
+  const cx = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const phoneQ = matchMedia('(max-width: 760px), (orientation: portrait)');
+  const S_MAX = 6.6, FILM_END = 15, TOUCH = 4.5;
+
+  /* ---------- 帧序列 ---------- */
+  const BASE = 'https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/';
+  const IDS = ["bfd9bb18-58b3-4a95-99c0-73f73db47911","ab6bcfbb-9bfa-498c-92f9-567c4d89135c","4f8cbbd9-b5eb-4032-8dbf-25537e97733f","912190a1-2a99-4045-a719-ff586bfbc47c","9ef7c4f8-05f1-467b-8455-4d1337ff8a78","235fd797-0cdb-4398-a1d1-0392dfde531f","b818d95d-3d93-44b9-9a99-7dbf09d2a8b6","cbee30f0-87d7-4e74-baef-6b7d10ca1928","3a585417-e5b4-4d64-8baf-de14972aecce","bebfd79a-d0c6-42c9-955f-d939990b1a5b","dbf51d50-1c5c-4c2c-ab52-9863fe45d43a","646ca428-0c8e-4027-8f19-a17c62024800","188423aa-1d3a-406d-b834-58d74493e6f4","65b6a782-56a3-4933-8b02-2b88359175ca","ae4041c2-ad65-4c9b-9c6c-45ea0039bc22","e686423d-3307-49d4-925e-ba616fafcc2a","0ecbe2c7-2a9a-4860-9a6e-d431fe01756c","0751eab1-6eaa-431f-93ab-14cd54bd29c6","6157c089-aba1-4af0-bc8c-ab3166e88331","6cd9865f-797b-4ae2-b4c6-90c57ca2a021","c34139be-b609-40fe-82de-090b14b9971b","9aa2b52a-1d7c-428e-8a62-8e1eb86ccca6","1591ee0f-6183-49bc-9682-c33245fe418c","df10e6ae-6b4d-4a77-a6fd-e039be11f154","293bf07b-75fb-485d-b414-1c3420e290bd","ccc44be2-a5da-4c40-8919-f7b3e78cfec8","0474d5fb-a910-400a-9ed2-35bd32149f23","52b89d39-d5cd-439a-9ce0-3399bdd20001","b165234c-2f60-41cb-9027-141174fcb730","119a2727-90fa-4f3c-a0da-879a9be463db","e6b79878-1091-4ad3-b047-6b0b8f765744","d5016d5b-9194-438f-a527-55cc92d1a60c","81c5bba2-63d2-430a-a7a8-fe7d9d88627a","5e12ea56-91e2-4c58-a90d-3a88f5b47020","012669a7-2ff8-4685-aa3b-90bc0e4dc33a","df300731-4214-4bec-98f9-d9a7a30739a6","2ce9000c-647d-4f36-a507-2fce42f40d3e","5f2c0ab0-8bdd-41b7-bc29-394157d35edb","40bfb237-5b6d-4bd1-a6a4-8ccf455f937a","3d4a2830-c87e-4d01-9d89-15315167f9e1","a1b36330-6ea6-443b-9c92-f5ae3259a75c","0b320f65-9d79-4711-ab34-aa194b0a01bb","06358fb3-8c04-41e0-992a-5557d093e0c9","3196e82a-7116-48b8-9de1-5e5a1338837d","393581ee-4a48-4392-9fca-f944bf05fe46","84fcf8d5-1307-4645-ad48-98be289a1d8c","05ad880a-0c5a-4953-8a23-ef5bae4f3fca","a79b2d4b-0ee1-40e2-9580-2335e9f754a3","7cf3d806-2ae5-4492-b5f0-d4d6d42cd02d","9faccc3a-afa7-47f1-a96d-f4dc5f2908ce","ad154425-b6b3-48f9-9446-0a074e9adb4d","9dd10772-86b4-4077-8499-c3c51a3678eb","25947556-28e4-48ae-acc5-8fc5459e9aa3","b152b271-a22e-4f83-a719-547893bb4d94","8dbe18fe-a36c-49ff-8fcf-d95ef45ba25a","baeac6a1-8ab5-4e49-b053-53da490e1bec","a0757a92-d752-4b78-bc24-13dd1d0050be","b4d553fd-bd46-4e77-a203-6e9f5c37ec29","8c4da9e8-caa2-4dfc-a0cc-18ed7a4b81fe","b5a46c1c-9d94-4307-a0d7-9b5c27cb7193","3807f67f-ff1b-4d78-83e8-11bdfa21f2ef","9f451b97-6180-4819-8264-c62843cb5ae2","fc4823ee-6e56-4e94-83b3-74c1340248dc","a1cb60cb-b2dc-4275-a79e-fd3cc81f0d7a","ddddb678-fc0f-40a3-b45a-6d0f7d11f079","099dbc41-364e-446e-b613-256d6e06ba1f","705afd9e-8adc-4f12-8ed4-d34fe27bd72f","489e9ca3-38ab-4472-8b11-a6847f136731","50bcb39f-31f6-4412-9d7e-5384e4eb66ac","da8cea3c-c740-4040-bcd9-ca3b764c7de1","4a54b3f4-68bf-4631-a616-054f668bce91","df2efc00-468e-490c-ab01-23abbabfc930","8ae6ca44-4ffa-4820-a76f-f41e20fe59dc","227783e2-0508-49cb-ae91-19ba4c01b163","5e78d8d8-5b57-4cf8-a463-40b0766dfc2c","13858bf7-0787-4ba5-b9f0-b6a9276d8ea9","8440da52-f58d-4ee9-a69c-908e40e9c3d1","47b11087-1ee1-45fd-a802-ac6b9c0923e5","917788ee-3bf4-4997-818c-bfa424d2543b","876865d2-883b-420e-b1be-8a466af4824c","f665b140-15da-4536-b8ca-a2efd890eefb","a49878c4-420d-406b-80e7-4dfc23938933","18c67871-c1dd-4253-8aee-0ac724d93218","83fa0dcf-7f10-4aae-aad6-e45736b13fea","7a5176e3-83f3-4a6e-a472-05f5c4268616","6784cf15-0c34-4d0a-b302-04dfce0143a0","9b6964da-fe79-4cad-973c-f5ea418fe2fb","5b18bf7b-b86c-4fa7-983a-b1c4182798e1","04f1c22c-9e6c-48c7-99e6-2e01ae3079ac","beaab431-2b29-4967-9ef0-68afb92d5097","e232d94f-5be2-433d-a1fd-d2b6c39d0a66","8c154faf-1ba1-4020-a13e-48c7283d2240","a2f410ca-4f5d-4706-8cc6-cb93b8c8fa04","b8101f88-cf02-4558-bb25-d7e6ff4031ba","b253a4a3-a013-431d-85a4-a000e43992cb","4646bd74-7770-48ec-9de1-0649a34f7d2a","d806fd69-273c-4e46-95bd-744936e2e047","872abff1-ad83-427e-87ca-f39632da16cf","98353bd3-8f1a-44df-9b96-ef353029372c","b62e08f7-23b8-4c67-b6b4-ad58d94ec24c","bde61b62-7b7b-4a66-bbf4-a83f5994e84a","a651cda2-1223-4c20-adb6-9e79c82acf46","5833ce1e-b478-400d-a5f0-7c09d5c0df68","e130aab3-123f-494b-af53-f26318b2c8cf","52522305-ec44-490b-bc14-5dcb5b1e8084","b00bfe7f-fa10-414f-a4be-7672bedee638","02aeb527-0402-48a8-a5b1-a29104c6d251","1b79d1b2-08fc-471c-9085-47d21a560e13","206d2bef-54ce-4811-9161-8882d5d87243","6443ca61-0ae6-479f-a317-c4c7b4b199c2","a7e6f51a-a2a5-4c1c-afdd-5aa2aabb2a0a","1b1d9b75-d7f1-420e-835e-85fa6fd010de","09beb813-4bf9-411c-8d16-26f776003138","3cb4c224-b0ed-4ea5-884d-13a2a434a106","37b85673-81e2-44df-befc-8b9795c84421","7f89d386-f696-47d8-a2e9-69bf264d9f06","1b09e108-2301-4815-8faf-faaa00cf3480","a07c3023-480f-41ec-9d8b-a0f3bf605a70","c482602b-e554-4d3a-a424-ac0f13ae6ee4","3c91a532-169f-4977-91ca-38b901d8775b","0444bf09-3c90-43d2-bbb1-41b0fe0801d0","fb1112eb-eefd-4c0b-978a-5c2cfd9f4334","b2061ce5-fb5d-45e8-b965-8aa3fc79e241","bafe7494-fdfe-428f-b5a1-daef3f7b874a","6015c246-ce7b-405e-a7c9-e65d94909421","578901ee-7ddb-4087-8f7d-1741d364e9be","5a0e3bc5-e77f-49bd-b45c-eb71a3f25783","4bba7a42-f17c-4bc5-8702-cc6147feced6","2d54235c-94ac-4975-8800-cedbe9865766","ff9086f0-6451-441e-8076-a95ae77d5865","d210306e-277a-403f-80a9-59efafafe74e","86533489-c712-4de2-857e-6de30c2a576a","9b852060-8c6b-4e30-ad36-9c6de8a5cdc2","a73dc628-a87d-428f-9eb4-681c9f2e4895","6d4cd35d-321e-4a6d-a37d-44338ad1245c","2aad51a2-6336-4937-9e25-4315d37f96ce","85fd4569-03ad-42d0-be37-26378cf90b72","7f8c8137-1952-4dd1-aa6e-a1b936911645","eadf6e74-459b-45d4-8e74-332a2da504d8","09b5e3e8-f501-4cab-a1a8-9f53bb5c2b04","8da31ddf-c79f-44ea-a775-c2d2020b01b6","bd2ad36a-28fc-4ecd-9e24-31cde57337c7","8aee848b-ea4a-49f2-a133-6affa8beb362","9198bff8-aea9-49ce-a5a5-80c06076bd1e","70ba3536-9958-46ec-a5d6-33c2936d7bd0","913cdd5c-2802-4373-b878-9502c11b0c28","573544a8-f6ac-4191-ab3c-afb630c3bf11","afb4dd9d-27d7-429f-b9e0-02262a6cc358","fbb0aa8b-1214-4168-9a89-5e07f5f3b1be","22f3477e-851f-4d59-bc16-0c8639a1f6f4","7e9bed3c-561c-4630-a77b-93911e82300e","f4e320a7-8f73-4c67-84e9-579ec8ea36c1","9f2748b5-b8ff-4420-ac3a-368cc9711f7f","8dc3c130-20f4-4ce2-9ba0-8c868b8b6579","d38fb70b-87be-4548-9109-6315665853ec","91ccbada-364f-45ca-bd3b-65b9081f498e","c43914c7-bebd-4574-ba08-31203badaf77","b84a305e-faa1-4616-9432-057ca20d0bd5","57f98117-9976-47f4-855d-b1cbaebb99ae","81507ef5-8b25-482b-af43-f48bd969f031","d58ec643-9222-4399-b952-8d88f0794d2e","075ac758-8a72-4602-a7ca-bb6caa24ee9c","6b82ccfd-a8ab-4887-a9d6-6d69bb9db3e1","2718fb4f-36dd-43e9-a521-3730926c0e1b","7479fb08-d19e-4400-944a-54e4942b1814","a9c9b104-ac76-4b9d-9778-0732878c40f6","e1ed3063-c4ef-43df-855c-ba6c31d3dfff","1c539d27-cd40-4e73-9cb7-fcd2903bddc3","2de8c51b-11e8-4a5e-a901-dea8d3ec1657","af576c7a-c194-468b-a6db-01db4ab029f7","e1164202-38cc-4eec-bd65-41c66257d221","936c922f-52f9-4d57-8664-b2ca65da1f82","9602e9f0-fc8a-4209-b246-8d1b5a863c3e","bb0e3da2-bc48-403f-bb22-c0f026a3c6a8","637bd62a-797d-49d5-ad73-375f98e6e8bb","d8e692ab-85a2-4f30-85ff-929ef29ed983","9c58293d-e063-4e40-b638-ccb5c1515160","a57997c4-ac7f-4411-b5c2-8ec87cd8272b","1b5fd341-b2a4-401e-9e01-6fefb77dd3c0","1e79b301-0451-477e-8a75-673ef0de6382","4bcbb90d-d6fe-4b22-81ed-c1dcb42734cc","b1429853-bfff-4aa1-87d3-eda94a98d249","a6157e7e-400c-445c-9717-0c5ee7ed6a91","2a832399-e0e0-4453-8502-512cab06b8dc","3e0b0c2e-6bcd-46bc-b4e1-3dd76b763564","03634c2d-ab84-487c-b4ab-81087b4b9124","12fb3f34-0208-4491-9682-7b1e71486480","e839d7a6-18e7-4010-b522-02f439b3cc0b","4880f239-64ba-492e-a867-d08d153a74d1","7ff1651b-6abf-45ad-8dfc-a1a6187ff90b","17bd2ceb-3cd6-4421-a39f-0e729e7de30b","4901b401-c834-48ba-ba40-5782f94bf6d3","46d737e0-5eb7-4012-88d8-150ace791cc6","7200c8b8-c8c6-4995-9d90-f3b078203f78","99394b1c-6398-46df-9c72-000749aceae7","7b6624b6-0303-4ae5-91e5-98089a642314","c3d2268e-dbdc-418a-a0cb-182948f17838","861699a5-b6da-4ba0-891a-f2a71f799ead","6a679ff1-a76a-470b-a341-22fc6bb2ed19","ab71661e-487e-4b6f-9243-29235f6e5ccf","556dd60d-ef88-4296-b782-02254f3a88ea","702a08ee-181f-4a34-a640-4a0332b52172","e95bf57a-2138-4c18-bc15-c1d98a519d4c","3ea2b424-da88-4e21-a859-3617d0811937","aaeb2e43-6dba-4c33-8e1e-bb766c390fa3","e7970f14-1de9-4714-b6a8-3eba2b47a1e3","6c72b873-903a-44aa-b730-085bca5469ba","be44fca9-1909-47ab-a6d5-e3624edd9429","b924ecae-db18-4f15-849e-e819762d93d9","d9544e83-d853-4880-afa3-c349b2977ca3","68882ccc-45c6-41dc-90c8-db897772db09","bfc2fab8-4fe3-4d5c-8a1c-ffc16601ddb5","f09d2c11-f311-4695-8ab5-2846641b3fa9","73459691-2434-4254-910d-487039b66974","a4eb601d-1f61-45e0-a7a2-054ab48dfb8b","ce1c1d71-4819-4092-9f09-582382a95494","cb1fd69b-fb36-4b56-a77a-616ec7618d75","fb7b2a62-3397-4776-9df4-39ab26a08b6c","d47fb3a2-403b-49d7-ae17-626b54eea2da","6c26a509-83bf-4253-9220-ab8ae7aa5c52","452344db-b1d1-49b8-873c-f1872d8bc725","5bbf0583-9df7-4ac2-bbcf-3297cfafbfdb","2a917ab9-3f1a-4600-a3eb-bf89fd43be68","57d979af-f0e8-4bfe-bffe-d9d219a4930d","1d376439-a674-49db-8de5-dc5fe781ff85","a8f363ed-1db7-41da-8495-830caf501366","51a436cf-6529-41cb-b01a-110e1467edd4","3e0af4a5-3255-499d-b4f6-4eee52bdfcb0","9fc17e96-1f80-41a7-a070-abb6c9444062","df3d4b7a-c93b-44d6-b918-06c2fee5d407","fd5d124a-4539-4d51-8f04-f873c70d6fe2","ea739192-d066-4197-9673-1608a38f7e37","d8057a8b-4cb8-484d-b5f2-bc8422b7874b","e8c3bce5-5b49-4900-916b-b97b7b9f5581","582d273b-c218-451c-96fe-43cc4e31c36a","e05b4d60-a3b3-4e6a-beb5-2febeedd76e5","deb049d5-ba3d-4c6e-b9f1-5ec45b56eb77","163d2245-e788-419c-915b-d3bb1eb1716d","b5bc83aa-4d09-4dce-9447-c093981678de","861cacc1-e668-4694-9475-db71bfddec9b","a0720bd6-b800-4a58-bdca-da4fb87e4164","b4001e78-2473-4644-829d-bd4bab7e1a4e","1f57a57e-13f3-4972-89a4-ddc5f193248d","7a4228f2-ef1c-4622-9089-0f0a18210dbb","5f22eba9-3ef4-473a-a88d-302b2592b4a5","71dd141f-8599-4192-87ef-a99938c6064f","4f8ea183-fae9-463c-8dd0-8854ddb8013c","10f0c67c-5d07-4409-8b13-69efd1f3c74a","2be35a7e-2ff6-433a-a613-2441236708ed","90398f96-3963-4e22-850a-e3ca9fbc5e33","d8888b7f-7c23-4dc4-91d1-9d8359e95fb8","c42d4417-8b84-49ee-be17-f4df463fe671","31bf50c4-ea91-4cac-8470-8bca30e2079b","a0702756-b336-4d8b-86f5-5acfc564291f","c90a405a-1219-49fd-b915-d27916da0f96","cfa89325-5ee2-4a63-aa69-cf8f364baec4","77210671-d3fd-4b92-8a6a-90d4b435457f","3974276a-768e-4033-84eb-193b6897c41d","89b40583-1f89-499d-ad19-a19b3c92b8e6","93c99af0-55ba-4b9b-93a6-00eeada68362","e66913c4-88c6-477c-b3a6-5d272fe565ad","ec49669e-5be2-48cd-9b6b-4f1a424597af","65718bf9-c1a3-4c14-8a00-f1a8565cf507","60fa5f9f-691c-40d4-8a3e-91571d1491cf","61958041-47dd-49e4-b3ef-8bccc49696e0","c87696d1-5c5b-48ef-9e78-3f26d8b9c3c4","1a59d11d-c3e4-43e9-8b90-d9bf2d1a39d0","17695c1b-ba4a-4148-8bce-dfaba113667b","efe9cd1d-661c-4e96-8e36-96f21caf3757","7f38a853-bb28-47e5-82b5-d6b967b1f5f5","a1cc0162-00f2-4506-a7a7-2683b7de6ebf","d89ac069-8e71-428a-9232-5c571b033fa6","86c09d6d-a4a6-4cc1-9985-e2b68b035300","636cffe5-5ba4-4363-a593-2c6ddbcbf949","80b0ff78-c249-4083-8f73-650b74e3e088","03f74a44-022b-4d6d-92f8-54ca516f9001","c61f55f9-e0f6-4320-886b-fd79231c1623","b444eb40-e69e-4db3-9d28-749c7d78923b","a7b0d514-7262-4b78-a941-435b126ad1e7","53683e11-af43-422b-9731-8859584f67d2","a9d79284-8fae-494a-bc69-45782b480031","e30d7dc1-2dda-465c-8914-98b255aa8739","630edccf-05c5-4c76-b642-37b10df93620","dfe30a6c-265a-4d60-b73f-db6632c179d3","c96b5dea-5a9f-42b1-9563-78a1ffa7cf78","b43bcdd1-5474-42b8-a76e-1731cb106d8d","64f550e7-9cd3-4eca-a9f2-32adac0c8e6f","103a1005-af80-420e-a997-dc34d2473080","b39d6c2e-3fdf-4f86-a743-7c9befeafe23","b6dea023-fcff-42ba-9234-4ae47b6ad64d","72c89f8d-1cba-4b23-8b4b-bb59e4183c29","12d4c518-8118-4508-b9e4-bc9465a1adde","b1d0a762-a2a5-41a2-a643-465b27d39a47","7e18ba15-0951-4030-800f-1461caa3aa9e","9453bd69-9244-4b97-adcf-2661bef1ed11","50b5895f-68cc-480e-b9af-c6060e9dc3c8","5220fc29-1fa8-4c1c-9cc6-3d9a0ed6ff8c","559c8817-b8ad-4f72-b8ac-2fb80cb2c930","45eee6ca-a027-4e95-bbc3-0ce33cf57002","374c20c8-cdf5-49ca-8172-8e2875628c11","125adac7-4b8c-47e4-9c1a-d793b91add14","e66959ba-2199-49d9-b87d-a7f52452e21d","abff5d6f-2a64-4d13-a339-17422fbaa282","1cacc07d-c6e3-4bf1-aac2-0377133730a9","d37744d3-e3fd-47b9-b7cc-9613e27f4433","01d24629-00d7-4c20-9b53-e8653a53a047","474657ca-5983-43ec-ab68-87100ffc7bcb","4e9b4e2e-5439-4d4c-9ff5-116bbf18f092","66511080-999b-4a58-bf48-39c959e10938","d5bdbfd6-e3ab-427f-864e-78bcef69d7b9","79acc716-0e3c-4ae9-ab3e-bc7c0b4a0912","55cde9e6-9422-4e33-bc06-757d362fa0e0","1c41f2d8-ccad-4099-a1ba-1db3c61a4ab3","9ce2dd02-3772-45b2-a3ef-25d85168c1e8","a616a7cf-b842-4cfe-92b7-bc17bf833fb4","f6241e70-4445-4a83-9a96-1baf4b9bd7b0","627a5c5a-650d-41ec-9a55-3f4382d72979","56286e60-21f3-41ef-996d-487a19c1eda3","dfc1559b-6253-4232-b53e-d1dcd12a0e9a","2e83f2a6-da9f-4be9-b1a3-bd59530a6c3b","1989bcef-36ae-4c4c-b4a7-798785a7ad11","fa4b54d1-29b9-4292-9295-8550ada95223","4a5c1a13-630b-4e47-92a2-34fd1531ec7e","a869102c-adb4-4ff7-90e7-810b865d3882","2a33185c-96ac-4ecd-81e1-273488b01ea6","8896ae42-fff0-4537-b8b9-7dbe660495e9","bfc0fb21-8d18-428d-8b3c-391b37006016","6072e8ad-cf68-426b-b367-6ffcad1898d6","e7b0baa3-508a-4151-851e-be79c7274a18","66016f01-6cd2-4ff6-8a2b-267620520521","4ecdb25a-bbd7-4cf4-a985-cedc13dde8c1","f0234f7f-6fda-4b19-8675-bcc1aa80ccd9","951a0d78-7ab4-4b60-8ad9-7fc7cb3da55a","252cf441-3ad7-48e0-974d-098b6603a27b"];
+  const SRC = [];                                   // 每一帧对应原片第几帧（24fps）
+  for (let f = 0; f <= 36; f += 2) SRC.push(f);
+  for (let f = 37; f <= 342; f++) SRC.push(f);
+  for (let f = 344; f <= 360; f += 2) SRC.push(f);
+  const N = IDS.length;
+  const frameAt = (t) => {                          // 第一个原片帧号 ≥ t×24 的帧
+    const want = t * 24; let lo = 0, hi = N - 1;
+    while (lo < hi) { const m = (lo + hi) >> 1; if (SRC[m] >= want) hi = m; else lo = m + 1; }
+    return lo;
+  };
+
+  /* ---------- 单调三次曲线（不过冲） ---------- */
+  const monotone = (xs, ys) => {
+    const n = xs.length, d = [], m = new Array(n);
+    for (let i = 0; i < n - 1; i++) d.push((ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i]));
+    m[0] = d[0]; m[n - 1] = d[n - 2];
+    for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : 2 / (1 / d[i - 1] + 1 / d[i]);
+    for (let i = 0; i < n - 1; i++) if (d[i] === 0) { m[i] = 0; m[i + 1] = 0; }
+    return (x) => {
+      if (x <= xs[0]) return ys[0];
+      if (x >= xs[n - 1]) return ys[n - 1];
+      let i = 0; while (x > xs[i + 1]) i++;
+      const h = xs[i + 1] - xs[i], u = (x - xs[i]) / h, u2 = u * u, u3 = u2 * u;
+      return (2 * u3 - 3 * u2 + 1) * ys[i] + (u3 - 2 * u2 + u) * h * m[i] + (-2 * u3 + 3 * u2) * ys[i + 1] + (u3 - u2) * h * m[i + 1];
+    };
+  };
+  const linear = (pts) => (x) => {
+    if (x <= pts[0][0]) return pts[0][1];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const [x0, y0] = pts[i], [x1, y1] = pts[i + 1];
+      if (x <= x1) return y0 + (y1 - y0) * (x - x0) / (x1 - x0);
+    }
+    return pts[pts.length - 1][1];
+  };
+  const filmTime = monotone([0, .45, 1.3, 1.95, 2.5, 3.6, 4.15, 4.8, 5.6, 6.6], [0, 1.4, 4.55, 5.3, 6.9, 10.1, 11.7, 12.35, 14.2, 15]);
+  // 手机：不裁切画面，用三条曲线控制取景
+  const pz = (pts) => monotone(pts.map(p => p[0]), pts.map(p => p[1]));
+  const zoomC = pz([[0, .6], [2.2, .6], [4.3, .26], [12.4, .26], [14.2, .86], [15, .86]]);
+  const panC = pz([[0, .42], [2.2, .42], [4.3, .58], [5.4, .6], [6.9, .5], [10.2, .5], [11.7, .64], [12.6, .6], [14.2, .585], [15, .585]]);
+  const lowC = pz([[0, 1], [12.4, 1], [14.2, .62], [15, .62]]);
+
+  /* ---------- 加载 ---------- */
+  const imgs = new Array(N).fill(null);
+  let dirty = true, started = false;
+  const RM_T = [0, 5, 8.6, 12, 15], RM_S = [1, 2.4, 3.9, 5.3];
+  const loadOrder = () => {
+    if (reduce) return RM_T.map(frameAt);
+    const seen = new Set(), out = [];
+    const add = (i) => { if (!seen.has(i)) { seen.add(i); out.push(i); } };
+    add(0); add(N - 1);
+    const steps = phoneQ.matches ? [32, 8, 4, 2] : [32, 8, 4, 2, 1];
+    steps.forEach(st => { for (let i = 0; i < N; i += st) add(i); });
+    return out;
+  };
+  const startLoading = () => {
+    if (started) return; started = true;
+    const q = loadOrder(); let k = 0;
+    const next = () => {
+      if (k >= q.length) return;
+      const i = q[k++], im = new Image();
+      im.decoding = 'async';
+      im.src = BASE + IDS[i] + '.webp';
+      (im.decode ? im.decode() : new Promise((r, j) => { im.onload = r; im.onerror = j; }))
+        .then(() => { imgs[i] = im; dirty = true; wake(); }, () => {})
+        .finally(next);
+    };
+    for (let c = 0; c < 8; c++) next();
+  };
+  const nearest = (i) => {
+    if (imgs[i]) return imgs[i];
+    for (let r = 1; r < N; r++) {
+      if (i - r >= 0 && imgs[i - r]) return imgs[i - r];
+      if (i + r < N && imgs[i + r]) return imgs[i + r];
+    }
+    return null;
+  };
+
+  /* ---------- 绘制 ---------- */
+  let W = 0, H = 0, phone = false;
+  const strip = document.createElement('canvas'); strip.width = 5; strip.height = 1;
+  const band = document.createElement('canvas'); band.width = 5; band.height = 64;
+  const sx = strip.getContext('2d'), bx = band.getContext('2d');
+  // 把画面最外侧 1.2% 的一条挤成 5×1 像素，拉伸填满空白，再用渐变遮罩融进画面前 16%
+  const edge = (im, top, x, y, a, h) => {
+    const iw = im.naturalWidth, ih = im.naturalHeight, sh = Math.max(1, ih * .012);
+    sx.clearRect(0, 0, 5, 1);
+    sx.drawImage(im, 0, top ? 0 : ih - sh, iw, sh, 0, 0, 5, 1);
+    cx.drawImage(strip, x, top ? 0 : y + h, a, top ? y : H - (y + h));
+    bx.globalCompositeOperation = 'source-over'; bx.clearRect(0, 0, 5, 64);
+    bx.drawImage(strip, 0, 0, 5, 64);
+    bx.globalCompositeOperation = 'destination-in';
+    const g = bx.createLinearGradient(0, top ? 0 : 64, 0, top ? 64 : 0);
+    g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    bx.fillStyle = g; bx.fillRect(0, 0, 5, 64);
+    const bh = h * .16;
+    cx.drawImage(band, x, top ? y : y + h - bh, a, bh);
+  };
+  const draw = (t) => {
+    const idx = frameAt(t);
+    const im = nearest(idx);
+    cx.fillStyle = '#2a2a2b'; cx.fillRect(0, 0, W, H);
+    if (!im) return;
+    const iw = im.naturalWidth, ih = im.naturalHeight, ar = iw / ih;
+    if (!phone) {                                   // 电脑：铺满并居中裁切
+      const sc = Math.max(W / iw, H / ih), dw = iw * sc, dh = ih * sc;
+      cx.drawImage(im, (W - dw) / 2, (H - dh) / 2, dw, dh);
+      return;
+    }
+    const zoom = zoomC(t), pan = panC(t), low = lowC(t);
+    const a = Math.min(W / zoom, H * ar), h = a / ar;
+    const x = Math.min(0, Math.max(W - a, W / 2 - pan * a));
+    const y = (H - h) * low;
+    cx.drawImage(im, x, y, a, h);
+    if (y > .5) edge(im, true, x, y, a, h);
+    if (y + h < H - .5) edge(im, false, x, y, a, h);
+  };
+  const resize = () => {
+    phone = phoneQ.matches;
+    const dpr = Math.min(devicePixelRatio || 1, phone ? 2 : 1.5);
+    const r = stage.getBoundingClientRect();
+    W = Math.round(r.width * dpr); H = Math.round(r.height * dpr);
+    cv.width = W; cv.height = H;
+    cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high';
+    dirty = true; wake();
+  };
+  new ResizeObserver(resize).observe(stage);
+
+  /* ---------- 五行文字 ---------- */
+  const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+  const c01 = (x) => Math.min(1, Math.max(0, x));
+  const SAYS = [...host.querySelectorAll('.rl-say')].map(el => {
+    const [a, b] = (el.dataset.in || '').split(',').map(Number);
+    const [c, d] = (el.dataset.out || '').split(',').map(Number);
+    return { el, a, b, c, d, lines: [...el.querySelectorAll('.rl-m > span')], fades: [...el.querySelectorAll('.rl-fade')], last: '' };
+  });
+  const paintSays = (s) => {
+    SAYS.forEach(o => {
+      const pre = isNaN(o.a);                        // 第一行开场就在
+      const e = pre ? 1 : c01((s - o.a) / (o.b - o.a));
+      const out = isNaN(o.c) ? 1 : 1 - c01((s - o.c) / (o.d - o.c));
+      const vis = (pre || s > o.a) && out > 0;
+      const key = vis ? (Math.round(e * 400) + ':' + Math.round(out * 400)) : 'h';
+      if (key === o.last) return; o.last = key;
+      o.el.style.visibility = vis ? 'visible' : 'hidden';
+      o.el.style.opacity = out.toFixed(3);
+      o.lines.forEach((ln, n) => {
+        const p = pre ? 1 : c01((s - (o.a + (o.b - o.a) * .2 * n)) / (o.b - o.a));
+        ln.style.transform = `translateY(${((1 - easeOut(p)) * 110).toFixed(2)}%)`;
+      });
+      const f = c01((e - .5) / .5);
+      o.fades.forEach(el => { el.style.opacity = f.toFixed(3); el.style.pointerEvents = f > .5 && out > .5 ? 'auto' : 'none'; });
+    });
+  };
+
+  /* ---------- 滚动 ---------- */
+  let s = 0, goal = 0;
+  const stageH = () => stage.clientHeight || innerHeight;
+  const readGoal = () => c01(-host.getBoundingClientRect().top / stageH() / S_MAX) * S_MAX;
+  const sToT = (v) => {
+    if (!reduce) return filmTime(v);
+    let k = 0; while (k < RM_S.length && v >= RM_S[k]) k++;
+    return RM_T[k];
+  };
+
+  /* 平滑跳转（“再看一遍”）：任意滚轮 / 触摸 / 按键都会打断 */
+  let jump = 0;
+  const cancelJump = () => { if (jump) { cancelAnimationFrame(jump); jump = 0; } };
+  ['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, cancelJump, { passive: true }));
+  const jumpTo = (screens) => {
+    cancelJump();
+    const top = scrollY + host.getBoundingClientRect().top + screens * stageH();
+    if (reduce) { scrollTo(0, top); return; }
+    const from = scrollY, dist = top - from;
+    const dur = Math.min(5200, 900 + 750 * Math.abs(dist) / stageH()), t0 = performance.now();
+    const step = (now) => {
+      const k = c01((now - t0) / dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      scrollTo(0, from + dist * e);
+      jump = k < 1 ? requestAnimationFrame(step) : 0;
+    };
+    jump = requestAnimationFrame(step);
+  };
+  host.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => jumpTo(+b.dataset.jump)));
+
+  /* ======================= 声音（全部实时合成） ======================= */
+  const A = { on: false, ready: false };
+  const soundBtn = host.querySelector('.rl-sound');
+  const soundTxt = soundBtn.querySelector('.rl-sound-t');
+  const bars = [...soundBtn.querySelectorAll('.rl-bars i')];
+  const onBtn = host.querySelector('.rl-on');
+  const rng = (seed) => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+
+  const makeCrackle = (ac) => {
+    const sr = ac.sampleRate, len = Math.floor(sr * 9), b = ac.createBuffer(2, len, sr);
+    const L = b.getChannelData(0), R = b.getChannelData(1), r = rng(20241226);
+    let lp = 0;
+    for (let i = 0; i < len; i++) { lp += (r() * 2 - 1 - lp) * .08; L[i] = R[i] = lp * .02; }
+    for (let k = 0; k < 210; k++) {
+      const big = r() < .06, at = Math.floor(r() * len), pan = r();
+      const amp = big ? .45 + r() * .45 : .05 + r() * .22;
+      const n = Math.floor(sr * (big ? .002 + r() * .004 : .0003 + r() * .0012));
+      for (let j = 0; j < n * 4; j++) {
+        const v = (r() * 2 - 1) * amp * Math.exp(-j / n), p = (at + j) % len;
+        L[p] += v * (1 - pan); R[p] += v * pan;
+      }
+    }
+    return b;
+  };
+  const makeIR = (ac, sec) => {
+    const sr = ac.sampleRate, len = Math.floor(sr * sec), b = ac.createBuffer(2, len, sr), r = rng(77);
+    for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (r() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
+    return b;
+  };
+
+  /* 曲子：74 bpm，8 小节，轻微摇摆；离线渲染两遍，保留第二遍（循环自带尾音） */
+  const renderTune = async () => {
+    const SR = 44100, BEAT = 60 / 74, BAR = BEAT * 4, LOOP = BAR * 8;
+    const oc = new OfflineAudioContext(2, Math.ceil(SR * LOOP * 2), SR);
+    const bus = oc.createGain(); bus.gain.value = .9;
+    const sat = oc.createWaveShaper(); const curve = new Float32Array(1024);
+    for (let i = 0; i < 1024; i++) { const x = i / 511.5 - 1; curve[i] = Math.tanh(1.6 * x) / Math.tanh(1.6); }
+    sat.curve = curve;
+    const lp = oc.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 8500;
+    bus.connect(sat); sat.connect(lp); lp.connect(oc.destination);
+    const noise = oc.createBuffer(1, SR, SR); { const d = noise.getChannelData(0), r = rng(5); for (let i = 0; i < SR; i++) d[i] = r() * 2 - 1; }
+    const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
+    const at = (pass, bar, beat) => {
+      const fl = Math.floor(beat), fr = beat - fl;
+      return pass * LOOP + bar * BAR + (fl + (fr === .5 ? .62 : fr)) * BEAT;
+    };
+    const ep = (t, m, vel, dur) => {               // 电钢琴：正弦载波 + 快速衰减的调频，带钟声般的起音
+      const f = hz(m), car = oc.createOscillator(), mod = oc.createOscillator(), mg = oc.createGain(), g = oc.createGain(), p = oc.createStereoPanner();
+      car.frequency.value = f; mod.frequency.value = m > 74 ? f * 2 : f;
+      mg.gain.setValueAtTime(f * 2.4, t); mg.gain.exponentialRampToValueAtTime(f * .12, t + .4);
+      mod.connect(mg); mg.connect(car.frequency);
+      const end = t + dur + .45;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vel, t + .006);
+      g.gain.exponentialRampToValueAtTime(vel * .35, t + Math.min(dur, 1.2));
+      g.gain.setTargetAtTime(0, t + dur, .14);
+      p.pan.value = Math.max(-.6, Math.min(.6, (m - 64) / 22));
+      car.connect(g); g.connect(p); p.connect(bus);
+      car.start(t); mod.start(t); car.stop(end); mod.stop(end);
+    };
+    const bass = (t, m, dur) => {
+      const o = oc.createOscillator(), f = oc.createBiquadFilter(), g = oc.createGain();
+      o.type = 'triangle'; o.frequency.value = hz(m); f.type = 'lowpass'; f.frequency.value = 420;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.42, t + .01);
+      g.gain.setTargetAtTime(.25, t + .05, .2); g.gain.setTargetAtTime(0, t + dur, .06);
+      o.connect(f); f.connect(g); g.connect(bus); o.start(t); o.stop(t + dur + .4);
+    };
+    const kick = (t) => {
+      const o = oc.createOscillator(), g = oc.createGain();
+      o.frequency.setValueAtTime(105, t); o.frequency.exponentialRampToValueAtTime(46, t + .12);
+      g.gain.setValueAtTime(.5, t); g.gain.exponentialRampToValueAtTime(.001, t + .32);
+      o.connect(g); g.connect(bus); o.start(t); o.stop(t + .35);
+    };
+    const hiss = (t, freq, q, type, vel, dec) => {
+      const s = oc.createBufferSource(), f = oc.createBiquadFilter(), g = oc.createGain();
+      s.buffer = noise; f.type = type; f.frequency.value = freq; f.Q.value = q;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vel, t + .008); g.gain.exponentialRampToValueAtTime(.0008, t + dec);
+      s.connect(f); f.connect(g); g.connect(bus); s.start(t, (t * 7.31) % .8); s.stop(t + dec + .02);
+    };
+    const CH = [[41, [57, 60, 64, 67]], [40, [55, 59, 62, 67]], [38, [53, 57, 60, 64]], [36, [52, 55, 59, 62]],
+                [41, [57, 60, 64, 69]], [43, [53, 57, 59, 64]], [40, [55, 59, 62, 66]], [45, [55, 60, 61, 64]]];
+    const MEL = [[0, 2.5, 76, 1], [0, 3.5, 79, 1.5], [1, 1.5, 74, 2], [2, .5, 72, 1], [2, 1.5, 76, 1], [2, 2.5, 77, 2], [3, 2, 74, 2.5],
+                 [4, 1.5, 81, 1], [4, 2.5, 79, 1], [4, 3.5, 76, 1.5], [5, 1.5, 77, 2], [6, .5, 74, 1], [6, 1.5, 78, 1.5], [7, 0, 76, 3]];
+    for (let pass = 0; pass < 2; pass++) {
+      CH.forEach(([root, notes], bar) => {
+        notes.forEach((m, k) => ep(at(pass, bar, 0) + k * .013, m, .16, BEAT * 2.4));
+        notes.forEach((m, k) => ep(at(pass, bar, 2.5) + k * .013, m, .085, BEAT * 1.2));
+        bass(at(pass, bar, 0), root, BEAT * 2.2); bass(at(pass, bar, 2.5), root, BEAT * .3); bass(at(pass, bar, 3), root, BEAT * .85);
+        kick(at(pass, bar, 0)); kick(at(pass, bar, 2.5));
+        hiss(at(pass, bar, 1), 2600, .8, 'bandpass', .11, .22); hiss(at(pass, bar, 3), 2600, .8, 'bandpass', .11, .22);
+        for (let e = 0; e < 8; e++) hiss(at(pass, bar, e / 2), 7500, .7, 'highpass', e % 2 ? .028 : .04, .035);
+      });
+      MEL.forEach(([bar, beat, m, len]) => ep(at(pass, bar, beat), m, .2, BEAT * len));
+    }
+    const full = await oc.startRendering();
+    const loopLen = Math.floor(SR * LOOP), out = new AudioBuffer({ numberOfChannels: 2, length: loopLen, sampleRate: SR });
+    for (let c = 0; c < 2; c++) out.copyToChannel(full.getChannelData(c).subarray(loopLen, loopLen * 2), c);
+    return out;
+  };
+
+  const initAudio = () => {
+    const ac = new (window.AudioContext || window.webkitAudioContext)();
+    const master = ac.createGain(); master.gain.value = 0;
+    const comp = ac.createDynamicsCompressor(); comp.threshold.value = -8; comp.ratio.value = 8;
+    const an = ac.createAnalyser(); an.fftSize = 64; an.smoothingTimeConstant = .7;
+    master.connect(comp); comp.connect(an); an.connect(ac.destination);
+    const hum = ac.createGain(); hum.gain.value = 0; hum.connect(master);
+    [[50, 1], [100, .5], [150, .16]].forEach(([f, l]) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; g.gain.value = l; o.connect(g); g.connect(hum); o.start(); });
+    const crack = ac.createGain(); crack.gain.value = 0; crack.connect(master);
+    const cs = ac.createBufferSource(); cs.buffer = makeCrackle(ac); cs.loop = true; cs.connect(crack); cs.start();
+    const tone = ac.createBiquadFilter(); tone.type = 'lowpass'; tone.Q.value = .4; tone.frequency.value = 380;
+    const music = ac.createGain(); music.gain.value = 0;
+    const send = ac.createGain(); send.gain.value = 0;
+    const rev = ac.createConvolver(); rev.buffer = makeIR(ac, 3.2);
+    tone.connect(music); music.connect(master); music.connect(send); send.connect(rev); rev.connect(master);
+    Object.assign(A, { ac, master, an, hum, crack, tone, music, send, bins: new Uint8Array(32) });
+    renderTune().then(buf => {
+      const src = ac.createBufferSource(); src.buffer = buf; src.loop = true; src.connect(tone); src.start();
+      A.ready = true;
+    }).catch(() => {});
+  };
+  const thump = (landing) => {
+    const { ac, master } = A, t = ac.currentTime;
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.frequency.setValueAtTime(landing ? 120 : 80, t); o.frequency.exponentialRampToValueAtTime(38, t + .14);
+    g.gain.setValueAtTime(landing ? .9 : .45, t); g.gain.exponentialRampToValueAtTime(.001, t + .28);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + .3);
+    const len = Math.floor(ac.sampleRate * .06), b = ac.createBuffer(1, len, ac.sampleRate), d = b.getChannelData(0), r = rng(landing ? 3 : 4);
+    for (let i = 0; i < len; i++) d[i] = (r() * 2 - 1) * Math.exp(-i / (len / 6));
+    const n = ac.createBufferSource(), ng = ac.createGain(); n.buffer = b; ng.gain.value = landing ? .35 : .18;
+    n.connect(ng); ng.connect(master); n.start(t);
+  };
+  const MUSIC = linear([[4.5, 0], [5.4, .5], [6.9, 1], [10.2, 1], [11.8, .72], [13, .66], [15, .5]]);
+  const TONE = linear([[4.5, 380], [5.4, 900], [6.9, 15000], [10.2, 15000], [11.8, 7000], [15, 5200]]);
+  const SEND = linear([[5.4, 0], [7.2, .34], [10, .34], [11.8, .06], [15, .03]]);
+  let lastT = 0, inView = false;
+  const mix = (t) => {
+    if (!A.ac) return;
+    const now = A.ac.currentTime, down = t >= TOUCH, k = .05;
+    if (A.on && (lastT < TOUCH) !== (t < TOUCH)) thump(down);
+    A.hum.gain.setTargetAtTime(down ? .012 : .03, now, k);
+    A.crack.gain.setTargetAtTime(down ? (t < 6 ? .55 : t < 7 ? .55 - .25 * (t - 6) : .3) : 0, now, k);
+    A.music.gain.setTargetAtTime(down ? MUSIC(t) : 0, now, k);
+    A.tone.frequency.setTargetAtTime(down ? TONE(t) : 380, now, k);
+    A.send.gain.setTargetAtTime(down ? SEND(t) : 0, now, k);
+    A.master.gain.setTargetAtTime(A.on && inView ? .85 : 0, now, .08);
+  };
+  const paintBars = () => {
+    if (A.on && A.an) {
+      A.an.getByteFrequencyData(A.bins);
+      [1, 2, 4, 7, 12].forEach((b, i) => { bars[i].style.transform = `scaleY(${Math.max(.15, A.bins[b] / 235).toFixed(3)})`; });
+    }
+  };
+  const setSound = (on) => {
+    if (on && !A.ac) initAudio();
+    A.on = on;
+    host.classList.toggle('sound-on', on);
+    soundBtn.setAttribute('aria-pressed', String(on));
+    soundTxt.textContent = on ? '声音 开' : '声音 关';
+    if (onBtn) onBtn.textContent = on ? '声音已开启，向下滚动' : '打开声音';
+    if (!on) bars.forEach(b => { b.style.transform = ''; });
+    const { ac } = A; if (!ac) return;
+    const now = ac.currentTime;
+    if (on) {
+      ac.resume();
+      A.master.gain.cancelScheduledValues(now); A.master.gain.setValueAtTime(A.master.gain.value, now);
+      A.master.gain.linearRampToValueAtTime(inView ? .85 : 0, now + .25);
+      lastT = sToT(s); mix(lastT);
+    } else {
+      A.master.gain.cancelScheduledValues(now); A.master.gain.setValueAtTime(A.master.gain.value, now);
+      A.master.gain.linearRampToValueAtTime(0, now + .25);
+      setTimeout(() => { if (!A.on) ac.suspend(); }, 320);
+    }
+    wake();
+  };
+  soundBtn.addEventListener('click', () => setSound(!A.on));
+  if (onBtn) onBtn.addEventListener('click', () => setSound(!A.on));
+  document.addEventListener('visibilitychange', () => {
+    if (!A.ac) return;
+    if (document.hidden) A.ac.suspend(); else if (A.on) A.ac.resume();
+    wake();
+  });
+
+  /* ---------- 主循环 ---------- */
+  let raf = 0, last = performance.now(), drawnS = -1;
+  const loop = (now) => {
+    const dt = Math.min((now - last) / 1000, .1); last = now;
+    goal = readGoal();
+    if (reduce) s = goal;
+    else { s += (goal - s) * (1 - Math.exp(-dt / .1)); if (Math.abs(goal - s) < .0003) s = goal; }
+    const t = sToT(s);
+    if (dirty || s !== drawnS) { draw(t); paintSays(s); drawnS = s; dirty = false; }
+    if (A.on) { mix(t); paintBars(); }
+    lastT = t;
+    raf = !document.hidden && (inView || s !== goal || dirty) ? requestAnimationFrame(loop) : 0;
+  };
+  function wake() { if (!raf && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(loop); } }
+  new IntersectionObserver(es => { if (es[0].isIntersecting) startLoading(); }, { rootMargin: '150% 0px' }).observe(host);
+  new IntersectionObserver(es => {
+    inView = es[0].isIntersecting;
+    if (A.ac) A.master.gain.setTargetAtTime(A.on && inView ? .85 : 0, A.ac.currentTime, .08);
+    wake();
+  }).observe(host);
+  addEventListener('scroll', wake, { passive: true });
+  resize(); paintSays(0);
 })();
 </script>
 </body>
