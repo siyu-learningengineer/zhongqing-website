@@ -651,6 +651,8 @@ footer{background:radial-gradient(120% 130% at 70% 100%,rgba(122,26,20,.55),rgba
 .zv-pin span{padding:6px 12px;border-radius:999px;background:rgba(20,12,11,.78);border:1px solid rgba(239,230,218,.25);min-height:32px;display:inline-flex;align-items:center}
 .zv-pin:hover span,.zv-pin.on span{background:#efe6da;color:#3e0d0b;border-color:#efe6da}
 .zv-pin.on i{background:#e88a7e}
+.zv-pin.flip{flex-direction:row-reverse}
+.zv-pin.flip i{margin-left:0;margin-right:-7px}
 .zq-venue button:focus-visible,.zq-venue a:focus-visible{outline:2px solid #f4ece2;outline-offset:4px}
 @keyframes zvPing{from{transform:scale(.4);opacity:1}to{transform:scale(1.4);opacity:0}}
 @media (max-width:759px){
@@ -1267,7 +1269,7 @@ if (stage) {
       x.fillStyle = g; x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx + 16, cy + 16); x.lineTo(cx, cy + 32); x.lineTo(cx - 16, cy + 16); x.closePath(); x.fill();
     }
   }, [10, 6]);
-  const wallMat = M(0xc9bfb2, { map: scaleTex, roughness: .65, side: THREE.DoubleSide });
+  const wallMat = M(0xe4ddd2, { map: scaleTex, roughness: .65, side: THREE.DoubleSide });
   [-1, 1].forEach(s => {
     const L = 31.6, Hh = 16, g = new THREE.PlaneGeometry(L, Hh, 80, 40), p = g.attributes.position;
     for (let i = 0; i < p.count; i++) {
@@ -1331,13 +1333,13 @@ if (stage) {
     bm.position.set(x, 12.9, 6.8); inn.add(bm);
     beams.push({ bm, x, ph: k * .7 });
   }
-  systems.push({ anchor: new THREE.Vector3(0, 14.3, 7), mats: [lightMat] });
+  systems.push({ anchor: new THREE.Vector3(3, 12.2, 5.5), mats: [lightMat] });
   // 控制：观众席中区调音 / 控制台
   const deskMat = M(0x1c1616, { roughness: .4, metalness: .3 });
-  const screenMat = new THREE.MeshBasicMaterial({ color: 0x8fb4ff });
+  const screenMat = new THREE.MeshBasicMaterial({ color: 0x3d5b91 });
   const cz = F.z + 21.2, cy = rowsY(21.2, .6, .2, 12);
   box(2.8, .9, 1.3, deskMat, 0, cy + .45, cz, inn);
-  const scr = box(2.4, .5, .05, screenMat, 0, cy + 1.15, cz + .35, inn); scr.rotation.x = -.5;
+  const scr = box(2.0, .32, .05, screenMat, 0, cy + 1.15, cz + .35, inn); scr.rotation.x = -.5;
   systems.push({ anchor: new THREE.Vector3(0, cy + 1.9, cz), mats: [deskMat] });
 
   /* ======================= 交互 ======================= */
@@ -1356,7 +1358,7 @@ if (stage) {
   const fade = host.querySelector('.zv-fade');
   let mode = 'ext', busy = false, portrait = false, pick = -1;
   const extHome = () => portrait ? new THREE.Vector3(30, 16, 92) : new THREE.Vector3(34, 13, 60);
-  const look = { yaw: 0, pitch: -.22, ty: 0, tp: -.22 };
+  const look = { yaw: 0, pitch: -.17, ty: 0, tp: -.17 };
   const IN_POS = new THREE.Vector3(0, 9.1, 23.4);
 
   const anim = (dur, fn) => new Promise(res => {
@@ -1375,7 +1377,7 @@ if (stage) {
     await setFade(true);
     mode = 'in'; host.classList.add('in'); hint.textContent = '拖动环顾观众厅 · 点击标注查看系统';
     goBtn.hidden = true; backBtn.hidden = false;
-    look.yaw = look.ty = 0; look.pitch = look.tp = -.22;
+    look.yaw = look.ty = 0; look.pitch = look.tp = -.17;
     camera.position.set(0, 10, 30); camera.fov = portrait ? 74 : 56; camera.updateProjectionMatrix();
     await setFade(false);
     const s0 = camera.position.clone();
@@ -1435,7 +1437,7 @@ if (stage) {
       v3.copy(s.anchor).project(camera);
       const vis = mode === 'in' && v3.z < 1 && Math.abs(v3.x) < 1.05 && Math.abs(v3.y) < 1.05;
       pins[i].style.visibility = vis ? 'visible' : 'hidden';
-      if (vis) pins[i].style.transform = `translate(${((v3.x + 1) / 2 * w).toFixed(1)}px, ${((1 - v3.y) / 2 * h).toFixed(1)}px)`;
+      if (vis) { const px = (v3.x + 1) / 2 * w, py = (1 - v3.y) / 2 * h, flip = px > w - 260; pins[i].classList.toggle('flip', flip); pins[i].style.transform = `translate(${px.toFixed(1)}px, ${py.toFixed(1)}px) translate(${flip ? '-100%' : '0'}, -50%)`; }
     });
   };
 
