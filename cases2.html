@@ -1357,7 +1357,7 @@ if (stage) {
   const goBtn = host.querySelector('.zv-go'), backBtn = host.querySelector('.zv-back');
   const fade = host.querySelector('.zv-fade');
   let mode = 'ext', busy = false, portrait = false, pick = -1;
-  const extHome = () => portrait ? new THREE.Vector3(30, 16, 92) : new THREE.Vector3(34, 13, 60);
+  const extHome = () => portrait ? new THREE.Vector3(38, 24, 124) : new THREE.Vector3(34, 13, 60);
   const look = { yaw: 0, pitch: -.17, ty: 0, tp: -.17 };
   const IN_POS = new THREE.Vector3(0, 9.1, 23.4);
 
@@ -1389,7 +1389,7 @@ if (stage) {
     await setFade(true);
     mode = 'ext'; host.classList.remove('in'); hint.textContent = '拖动旋转视角 · 点击建筑进入观众厅';
     goBtn.hidden = false; backBtn.hidden = true; setPick(-1);
-    camera.fov = portrait ? 52 : 40; camera.updateProjectionMatrix();
+    camera.fov = portrait ? 58 : 40; camera.updateProjectionMatrix();
     camera.position.copy(extHome()).multiplyScalar(1.25); controls.target.set(0, 7, 0);
     await setFade(false);
     const s0 = camera.position.clone(), s1 = extHome();
@@ -1446,7 +1446,7 @@ if (stage) {
     const w = stage.clientWidth, h = stage.clientHeight;
     renderer.setSize(w, h, false); camera.aspect = w / h;
     portrait = w < h;
-    camera.fov = mode === 'in' ? (portrait ? 74 : 56) : (portrait ? 52 : 40);
+    camera.fov = mode === 'in' ? (portrait ? 74 : 56) : (portrait ? 58 : 40);
     camera.updateProjectionMatrix();
     if (mode === 'ext' && !busy && !resize.done) { camera.position.copy(extHome()); resize.done = true; }
   };
