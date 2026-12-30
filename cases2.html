@@ -599,7 +599,7 @@ footer{background:radial-gradient(120% 130% at 70% 100%,rgba(122,26,20,.55),rgba
 <!-- ======================= 场景 · 剧院与文化艺术中心：红谷滩大剧院（示意 3D 模型，外景 → 观众厅） ======================= -->
 <section class="zq-venue" id="zqVenue" aria-label="场景：江西省展演中心 · 红谷滩大剧院">
   <div class="zv-stage">
-    <div class="zv-canvas" role="img" aria-label="红谷滩大剧院示意模型：外景为带柱廊的长条形建筑，中央两座高塔和两端亭子都是红色坡顶；进入后是红色座椅的扇形观众厅，有楼座、白色弧形墙面和舞台。"></div>
+    <div class="zv-canvas" role="img" aria-label="红谷滩大剧院示意模型：外景为带柱廊的长条形建筑，中央两座高塔和两端亭子都是红色坡顶；进入后是观众厅 3D 模型：流线形的墙面与吊顶、穿孔墙板和舞台。"></div>
     <div class="zv-fade" aria-hidden="true"></div>
     <div class="zv-head">
       <p class="zv-kick">剧院与文化艺术中心</p>
@@ -619,7 +619,7 @@ footer{background:radial-gradient(120% 130% at 70% 100%,rgba(122,26,20,.55),rgba
         <a class="zv-more" href="case-honggutan-theater.html">查看项目详情</a>
       </div>
     </div>
-    <p class="zv-note">示意模型：依据项目外景与观众厅效果图简化建模</p>
+    <p class="zv-note">示意：外景为简化建模，观众厅为参考 3D 模型</p>
   </div>
 </section>
 <style id="zq-venue-css">
@@ -1118,10 +1118,11 @@ if (stage) {
 <script type="module" id="zq-venue-js">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 /* 成功案例2 · 场景：江西省展演中心 · 红谷滩大剧院（示意 3D 模型）
    外景：依据项目外景效果图简化建模，可拖动旋转；点击建筑或“进入场馆”，镜头飞向入口并进入观众厅。
-   观众厅：依据观众厅效果图简化建模，拖动环顾；三个标注对应案例页“建设内容”里的三个系统。 */
+   观众厅：载入 3D 模型 hall-model.glb.gz（gzip 压缩），拖动环顾；三个标注对应案例页“建设内容”里的三个系统。 */
 const host = document.getElementById('zqVenue');
 const stage = host && host.querySelector('.zv-canvas');
 if (stage) {
@@ -1212,135 +1213,37 @@ if (stage) {
   for (let x = -24; x <= 24; x += 8) { const p = new THREE.Mesh(new THREE.PlaneGeometry(10, 6), pool); p.rotation.x = -Math.PI / 2; p.position.set(x, .05, 10.5); ext.add(p); }
   const doorGlow = new THREE.Mesh(new THREE.PlaneGeometry(10, 14), pool); doorGlow.position.set(0, 5, 6.2); ext.add(doorGlow);
 
-  /* ======================= 观众厅 ======================= */
+  /* ======================= 观众厅（3D 模型） ======================= */
   const inn = new THREE.Scene();
-  inn.background = new THREE.Color(0x120c0b);
-  inn.add(new THREE.HemisphereLight(0xffe4cc, 0x2a1210, .75));
-  const F = new THREE.Vector3(0, 0, -8);                      // 扇形观众席的圆心（舞台后方）
-  const TH = 34 * Math.PI / 180, AISLE = [9 * Math.PI / 180, 11.6 * Math.PI / 180];
-  const rowsY = (r, base, step, r0) => base + (r - r0) * step;
-  // 观众席地面（台阶式坡面）
-  const fan = (r0, r1, th, y0, step, mat) => {
-    const nr = 40, nt = 48, pos = [], idx = [];
-    for (let i = 0; i <= nr; i++) for (let j = 0; j <= nt; j++) {
-      const r = r0 + (r1 - r0) * i / nr, t = -th + 2 * th * j / nt;
-      pos.push(F.x + r * Math.sin(t), rowsY(r, y0, step, r0), F.z + r * Math.cos(t));
-    }
-    for (let i = 0; i < nr; i++) for (let j = 0; j < nt; j++) { const a = i * (nt + 1) + j, b = a + nt + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
-    return new THREE.Mesh(g, mat);
-  };
-  inn.add(fan(9.5, 33, 36 * Math.PI / 180, .1, .2, M(0x2b1715)));
-  inn.add(fan(29.6, 37.6, 33 * Math.PI / 180, 6.2, .42, M(0x2b1715)));
-  // 座椅（实例化）
-  const seats = [];
-  const addRows = (r0, r1, th, y0, step, skip) => {
-    for (let r = r0; r <= r1 + .01; r += .95) {
-      const n = Math.floor(r * 2 * th / .58);
-      for (let k = 0; k < n; k++) {
-        const t = -th + (k + .5) * 2 * th / n, at = Math.abs(t);
-        if (at > AISLE[0] && at < AISLE[1]) continue;
-        if (skip && skip(r, t)) continue;
-        seats.push([F.x + r * Math.sin(t), rowsY(r, y0, step, r0), F.z + r * Math.cos(t), t]);
-      }
-    }
-  };
-  addRows(12, 30, TH, .1 + .2 * 2.5, .2, (r, t) => r > 19.5 && r < 23 && Math.abs(t) < .085);
-  addRows(30.6, 37, 32 * Math.PI / 180, 6.2 + .42 * 1, .42);
-  const cushion = new THREE.InstancedMesh(new THREE.BoxGeometry(.5, .14, .46).translate(0, .42, -.02), M(0x8c1a28, { roughness: .9 }), seats.length);
-  const backs = new THREE.InstancedMesh(new THREE.BoxGeometry(.5, .62, .09).translate(0, .78, .22), M(0xa3202f, { roughness: .9 }), seats.length);
-  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), one = new THREE.Vector3(1, 1, 1), col = new THREE.Color();
-  seats.forEach(([x, y, z, t], i) => {
-    q.setFromAxisAngle(up, t); m4.compose(new THREE.Vector3(x, y, z), q, one);
-    cushion.setMatrixAt(i, m4); backs.setMatrixAt(i, m4);
-    const b = .86 + ((i * 37) % 11) / 70; col.setRGB(b, b, b); cushion.setColorAt(i, col); backs.setColorAt(i, col);
-  });
-  inn.add(cushion, backs);
-  // 楼座栏板（白色弧形）+ 灯带
-  const arc = (r, th, h, mat) => new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 64, 1, true, -th, 2 * th), mat);
-  const parapet = arc(29.4, 33 * Math.PI / 180, 1.3, M(0xf1ebe1, { side: THREE.DoubleSide, roughness: .5 })); parapet.position.set(F.x, 6.7, F.z); inn.add(parapet);
-  const band = arc(29.3, 33 * Math.PI / 180, .08, new THREE.MeshBasicMaterial({ color: 0xffe2b8, side: THREE.DoubleSide })); band.position.set(F.x, 6.02, F.z); inn.add(band);
-  // 侧墙：白色波浪鳞片墙
-  const scaleTex = tex(256, 256, (x, w, h) => {
-    x.fillStyle = '#efe7dc'; x.fillRect(0, 0, w, h);
-    for (let r = 0; r < 8; r++) for (let c = 0; c < 9; c++) {
-      const cx = c * 32 + (r % 2 ? 16 : 0), cy = r * 32;
-      const g = x.createLinearGradient(cx, cy, cx, cy + 32); g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(1, 'rgba(170,150,130,.35)');
-      x.fillStyle = g; x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx + 16, cy + 16); x.lineTo(cx, cy + 32); x.lineTo(cx - 16, cy + 16); x.closePath(); x.fill();
-    }
-  }, [10, 6]);
-  const wallMat = M(0xe4ddd2, { map: scaleTex, roughness: .65, side: THREE.DoubleSide });
-  [-1, 1].forEach(s => {
-    const L = 31.6, Hh = 16, g = new THREE.PlaneGeometry(L, Hh, 80, 40), p = g.attributes.position;
-    for (let i = 0; i < p.count; i++) {
-      const u = p.getX(i) / L + .5, v = p.getY(i) / Hh + .5;
-      p.setZ(i, s * (Math.sin(u * Math.PI) * 1.8 + Math.sin(v * 9 + u * 26) * .18));
-    }
-    g.computeVertexNormals();
-    const w = new THREE.Mesh(g, wallMat), ax = s * 11.5, az = 1, bx = s * 24, bz = 30, dx = bx - ax, dz = bz - az;
-    w.position.set((ax + bx) / 2, Hh / 2, (az + bz) / 2);
-    w.rotation.y = Math.atan2(-dz, dx);
-    inn.add(w);
-  });
-  // 后墙与天花
-  const backWall = new THREE.Mesh(new THREE.PlaneGeometry(52, 18), M(0x3a1518, { side: THREE.DoubleSide })); backWall.position.set(0, 9, 30.5); inn.add(backWall);
-  const ceil = new THREE.Mesh(new THREE.PlaneGeometry(80, 60), M(0x1c1312)); ceil.rotation.x = Math.PI / 2; ceil.position.set(0, 16.4, 14); inn.add(ceil);
-  const dl = [];
-  [15, 21, 27, 32].forEach((r, k) => {
-    const g = new THREE.RingGeometry(r - 1, r + 1, 64, 1, Math.PI / 2 - 31 * Math.PI / 180, 62 * Math.PI / 180);
-    const ring = new THREE.Mesh(g, M(0xf3ede4, { side: THREE.DoubleSide, roughness: .5 })); ring.rotation.x = Math.PI / 2; ring.position.set(F.x, 15.6 - k * .15, F.z); inn.add(ring);
-    const n = Math.floor(r * 1.3); for (let i = 0; i < n; i++) { const t = -29 * Math.PI / 180 + i * 58 * Math.PI / 180 / (n - 1); dl.push([F.x + r * Math.sin(t), 15.5 - k * .15, F.z + r * Math.cos(t)]); }
-  });
-  const dots = new THREE.InstancedMesh(new THREE.CircleGeometry(.16, 12).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xfff1da, side: THREE.DoubleSide }), dl.length);
-  dl.forEach((p, i) => dots.setMatrixAt(i, new THREE.Matrix4().makeTranslation(p[0], p[1], p[2]))); inn.add(dots);
-  // 台口、舞台、幕布
-  const sh = new THREE.Shape(); sh.moveTo(-22, 0); sh.lineTo(22, 0); sh.lineTo(22, 17); sh.lineTo(-22, 17); sh.lineTo(-22, 0);
-  const hole = new THREE.Path(); hole.moveTo(-8.5, 1.1); hole.lineTo(8.5, 1.1); hole.lineTo(8.5, 10.4); hole.lineTo(-8.5, 10.4); hole.lineTo(-8.5, 1.1); sh.holes.push(hole);
-  const pros = new THREE.Mesh(new THREE.ShapeGeometry(sh), M(0xe9e1d4, { side: THREE.DoubleSide, roughness: .6 })); pros.position.z = 0; inn.add(pros);
-  box(26, 1.1, 15, M(0x3a2a22, { roughness: .5 }), 0, .55, -7.3, inn);
-  box(26, .05, 2.2, M(0x1a1110), 0, .05, 1.2, inn);
-  const foldTex = tex(512, 64, (x, w, h) => { for (let i = 0; i < w; i++) { const v = .55 + .45 * Math.sin(i / w * Math.PI * 28); x.fillStyle = `rgb(${Math.round(150 * v)},${Math.round(22 * v)},${Math.round(36 * v)})`; x.fillRect(i, 0, 1, h); } });
-  const curtain = M(0xffffff, { map: foldTex, roughness: .9 });
-  box(18, 10, .2, M(0x4a1016), 0, 6, -14.6, inn);
-  const cl = box(3.4, 9.4, .25, curtain, -6.9, 5.8, -.4, inn), cr = box(3.4, 9.4, .25, curtain, 6.9, 5.8, -.4, inn);
-  box(17.4, 1.5, .3, curtain, 0, 9.7, -.35, inn);
-  const stageL = new THREE.SpotLight(0xffd7a8, 420, 0, .34, .7, 2); stageL.position.set(0, 13, 7); stageL.target.position.set(0, 1, -5); inn.add(stageL, stageL.target);
-  const stageL2 = new THREE.SpotLight(0xd9e2ff, 180, 0, .5, .8, 2); stageL2.position.set(-9, 13, 4); stageL2.target.position.set(2, 1, -6); inn.add(stageL2, stageL2.target);
-  const house = new THREE.PointLight(0xffd9b0, 160, 0, 2); house.position.set(0, 14, 16); inn.add(house);
-  const house2 = new THREE.PointLight(0xffd9b0, 120, 0, 2); house2.position.set(0, 12, 30); inn.add(house2);
-  // —— 系统设备 ——
-  const dark = M(0x161112, { roughness: .5, metalness: .2 });
-  const systems = [];
-  // 扩声：台口两侧线阵列音箱
-  const arrays = new THREE.Group(); inn.add(arrays);
-  [-1, 1].forEach(s => {
-    for (let k = 0; k < 8; k++) {
-      const b = box(1.15, .44, .75, dark, s * 10.6, 13.2 - k * .47, 1.6 + k * k * .012, arrays);
-      b.rotation.x = k * .035;
-    }
-    box(1.4, .12, .9, dark, s * 10.6, 13.5, 1.6, arrays);
-  });
-  systems.push({ anchor: new THREE.Vector3(-10.6, 11.4, 1.8), mats: [dark] });
-  // 灯光：观众厅前区面光吊杆 + 灯具 + 光束
-  const lightMat = M(0x221a1a, { roughness: .4, metalness: .5, emissive: 0xffc890, emissiveIntensity: 0 });
-  box(22, .18, .18, M(0x3a3030, { metalness: .6, roughness: .4 }), 0, 13.6, 7, inn);
-  const beams = [];
-  const beamMat = new THREE.MeshBasicMaterial({ color: 0xffd9a8, transparent: true, opacity: .07, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
-  for (let k = 0; k < 9; k++) {
-    const x = -8 + k * 2;
-    const f = new THREE.Mesh(new THREE.CylinderGeometry(.22, .28, .7, 12), lightMat); f.position.set(x, 13.1, 7); f.rotation.x = .5; inn.add(f);
-    const len = 14, bm = new THREE.Mesh(new THREE.CylinderGeometry(.18, 1.6, len, 20, 1, true).translate(0, -len / 2, 0), beamMat);
-    bm.position.set(x, 12.9, 6.8); inn.add(bm);
-    beams.push({ bm, x, ph: k * .7 });
-  }
-  systems.push({ anchor: new THREE.Vector3(3, 12.2, 5.5), mats: [lightMat] });
-  // 控制：观众席中区调音 / 控制台
-  const deskMat = M(0x1c1616, { roughness: .4, metalness: .3 });
-  const screenMat = new THREE.MeshBasicMaterial({ color: 0x3d5b91 });
-  const cz = F.z + 21.2, cy = rowsY(21.2, .6, .2, 12);
-  box(2.8, .9, 1.3, deskMat, 0, cy + .45, cz, inn);
-  const scr = box(2.0, .32, .05, screenMat, 0, cy + 1.15, cz + .35, inn); scr.rotation.x = -.5;
-  systems.push({ anchor: new THREE.Vector3(0, cy + 1.9, cz), mats: [deskMat] });
+  inn.background = new THREE.Color(0x100b0a);
+  inn.add(new THREE.HemisphereLight(0xfff3e6, 0x3a2420, 1.25));
+  const keyL = new THREE.DirectionalLight(0xfff1e2, 1.1); keyL.position.set(-6, 20, 14); inn.add(keyL);
+  const fillL = new THREE.DirectionalLight(0xdfe6ff, .35); fillL.position.set(10, 8, -6); inn.add(fillL);
+  const stageL = new THREE.SpotLight(0xffe2c0, 260, 0, .45, .6, 2); stageL.position.set(0, 11, -4); stageL.target.position.set(0, .6, -14); inn.add(stageL, stageL.target);
+  const house = new THREE.PointLight(0xffe0bd, 90, 0, 2); house.position.set(0, 9, 4); inn.add(house);
+  // 观众区地面：模型里没有这一块，补一块深色地面
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(20.6, 30.3), M(0x2b1816, { roughness: .95 }));
+  floor.rotation.x = -Math.PI / 2; floor.position.set(0, .002, -2.75); inn.add(floor);
+  const hall = new THREE.Group(); hall.rotation.y = -Math.PI / 2; inn.add(hall);
+  const HALL_URL = 'hall-model.glb.gz';
+  // 三个标注：扩声（台口侧音箱）、灯光（舞台上空灯具）、舞台
+  const systems = [
+    { anchor: new THREE.Vector3(-6.1, 6.7, -13.7), names: ['05 - Default', '06 - Default', '02 - Default', '04 - Default'], mats: [] },
+    { anchor: new THREE.Vector3(0, 11.6, -9.9), names: ['SR_098', 'SR_099'], mats: [] },
+    { anchor: new THREE.Vector3(0, 1.2, -13.6), names: ['Mat3d66-8568662-5-11461'], mats: [] }
+  ];
+  let hallP = null;
+  const loadHall = () => hallP || (hallP = (async () => {
+    const res = await fetch(HALL_URL); if (!res.ok) throw new Error('HTTP ' + res.status);
+    let buf = await res.arrayBuffer();
+    const sig = new Uint8Array(buf, 0, 2);
+    if (sig[0] === 0x1f && sig[1] === 0x8b) buf = await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+    const gltf = await new GLTFLoader().parseAsync(buf, '');
+    const byName = {};
+    gltf.scene.traverse(o => { if (o.isMesh && o.material && o.material.name) byName[o.material.name] = o.material; });
+    systems.forEach(s => { s.mats = s.names.map(n => byName[n]).filter(Boolean); });
+    hall.add(gltf.scene);
+  })().catch(err => { hallP = null; throw err; }));
 
   /* ======================= 交互 ======================= */
   const el = renderer.domElement;
@@ -1359,7 +1262,7 @@ if (stage) {
   let mode = 'ext', busy = false, portrait = false, pick = -1;
   const extHome = () => portrait ? new THREE.Vector3(38, 24, 124) : new THREE.Vector3(34, 13, 60);
   const look = { yaw: 0, pitch: -.17, ty: 0, tp: -.17 };
-  const IN_POS = new THREE.Vector3(0, 9.1, 23.4);
+  const IN_POS = new THREE.Vector3(0, 5.2, 10.4);
 
   const anim = (dur, fn) => new Promise(res => {
     if (reduce) { fn(1); res(); return; }
@@ -1375,10 +1278,12 @@ if (stage) {
     const p0 = camera.position.clone(), t0 = controls.target.clone(), p1 = new THREE.Vector3(0, 4.2, 13), t1 = new THREE.Vector3(0, 4.5, 4);
     await anim(1500, k => { const e = ease(k); camera.position.lerpVectors(p0, p1, e); controls.target.lerpVectors(t0, t1, e); camera.lookAt(controls.target); });
     await setFade(true);
+    try { hint.textContent = '正在载入观众厅 3D 模型…'; await loadHall(); }
+    catch (err) { console.warn(err); hint.textContent = '观众厅模型载入失败，请稍后再试'; await setFade(false); controls.enabled = true; busy = false; return; }
     mode = 'in'; host.classList.add('in'); hint.textContent = '拖动环顾观众厅 · 点击标注查看系统';
     goBtn.hidden = true; backBtn.hidden = false;
     look.yaw = look.ty = 0; look.pitch = look.tp = -.17;
-    camera.position.set(0, 10, 30); camera.fov = portrait ? 74 : 56; camera.updateProjectionMatrix();
+    camera.position.set(0, 6.4, 12.1); camera.fov = portrait ? 74 : 56; camera.updateProjectionMatrix();
     await setFade(false);
     const s0 = camera.position.clone();
     await anim(1200, k => { camera.position.lerpVectors(s0, IN_POS, ease(k)); });
@@ -1409,7 +1314,7 @@ if (stage) {
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     if (Math.hypot(dx, dy) > 4) drag.moved = true;
     look.ty = Math.max(-.85, Math.min(.85, drag.yaw - dx * .004));
-    look.tp = Math.max(-.45, Math.min(.2, drag.pitch - dy * .003));
+    look.tp = Math.max(-.45, Math.min(.5, drag.pitch - dy * .003));
   });
   const ray = new THREE.Raycaster(), v2 = new THREE.Vector2();
   const hitBuilding = (e) => {
@@ -1464,18 +1369,15 @@ if (stage) {
       if (!busy) camera.position.copy(IN_POS);
       const dir = new THREE.Vector3(Math.sin(look.yaw) * Math.cos(look.pitch), Math.sin(look.pitch), -Math.cos(look.yaw) * Math.cos(look.pitch));
       camera.lookAt(camera.position.clone().add(dir));
-      beams.forEach(b => { b.bm.rotation.x = .62 + (reduce ? 0 : Math.sin(t * .6 + b.ph) * .05); b.bm.rotation.z = reduce ? 0 : Math.sin(t * .45 + b.ph * 1.3) * .08; });
       const pulse = .5 + .5 * Math.sin(t * 4);
-      lightMat.emissiveIntensity = pick === 1 ? .6 + pulse * 1.2 : .35;
-      dark.emissive.setHex(pick === 0 ? 0x5a3020 : 0x000000); dark.emissiveIntensity = pick === 0 ? .4 + pulse * .8 : 0;
-      deskMat.emissive.setHex(pick === 2 ? 0x5a3020 : 0x000000); deskMat.emissiveIntensity = pick === 2 ? .4 + pulse * .8 : 0;
+      systems.forEach((s, i) => s.mats.forEach(m => { const on = pick === i; m.emissive.setHex(on ? 0x7a2630 : 0x000000); m.emissiveIntensity = on ? .5 + pulse * .9 : 0; }));
     }
     renderer.render(mode === 'ext' ? ext : inn, camera);
     placePins();
     raf = visible && !document.hidden ? requestAnimationFrame(loop) : 0;
   };
   const wake = () => { if (!raf && visible && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(loop); } };
-  new IntersectionObserver(es => { visible = es[0].isIntersecting; wake(); }, { rootMargin: '100px' }).observe(host);
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) loadHall().catch(() => {}); wake(); }, { rootMargin: '100px' }).observe(host);
   document.addEventListener('visibilitychange', wake);
   requestAnimationFrame(() => host.classList.add('ready'));
 }
